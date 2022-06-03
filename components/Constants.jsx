@@ -17,16 +17,10 @@ const CONFIG = {
         "META_TITLE":"Santosh | Blogs"
     },
     CATEGORY_NAMES: {
-        "LIFE": "Life",
         "PRODUCT_MANAGEMENT": "Product Management",
         "HUMAN_TECHNOLOGY": "Human & Technology",
-        "CODING": "Coding",
     },
     CONTENT_CATEGORIES: [
-        {
-            label: "Life",
-            url: "/category/Life"
-        },
         {
             label: "Product Management",
             url: "/category/product-management"
@@ -34,10 +28,6 @@ const CONFIG = {
         {
             label: "Human & Technology",
             url: "/category/human-tech"
-        },
-        {
-            label: "Travel",
-            url: "/category/travel"
         },
     ],
     STATIC_CONTENT: {

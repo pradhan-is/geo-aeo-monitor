@@ -119,15 +119,15 @@ const PostPage = ({ frontMatter: {
               <div className="entry-footer">
                 <i className="bi bi-folder"></i>
                 <ul className="cats">
-                  <li><a href="#">Business</a></li>
+                  <li><a href="#">{category}</a></li>
                 </ul>
 
-                <i className="bi bi-tags"></i>
+                {/* <i className="bi bi-tags"></i>
                 <ul className="tags">
                   <li><a href="#">Creative</a></li>
                   <li><a href="#">Tips</a></li>
                   <li><a href="#">Marketing</a></li>
-                </ul>
+                </ul> */}
               </div>
 
             </article>

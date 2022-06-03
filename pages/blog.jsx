@@ -86,7 +86,8 @@ export default function BlogPage({ posts, popularArticles }) {
 
               <div className="entry-content">
                 <p>
-                {post.frontMatter.description}
+                {post.frontMatter.description}<br/><br/>
+                {post.frontMatter.descriptionLine2}
                 </p>
                 <div className="read-more">
                   <a href={'/blog/' + post.slug}>Read More</a>

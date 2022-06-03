@@ -615,7 +615,7 @@ section {
   font-size: 28px;
   font-weight: bold;
   padding: 0;
-  margin: 0 0 20px 0;
+  /* margin: 0 0 20px 0; */
 }
 .blog .entry .entry-title a {
   color: #012970;
@@ -652,6 +652,7 @@ section {
 }
 .blog .entry .entry-content p {
   line-height: 24px;
+  margin-bottom: 32px;
 }
 .blog .entry .entry-content .read-more {
   -moz-text-align-last: right;
