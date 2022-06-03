@@ -1,0 +1,97 @@
+import path from 'path'
+import matter from 'gray-matter'
+import CONFIG from '../components/Constants'
+import { useState } from 'react'
+
+export default function BlogSidebar({ posts, popularArticles }) {
+  const [category, setCategory] = useState('');
+  const [displayPosts, setDisplayPosts] = useState(posts);
+  let mapCatCount = {};
+  
+  posts.map((post, index) => {
+    const catname = post.frontMatter.category;
+    if(!mapCatCount[catname]){
+      mapCatCount[catname] = 1;
+    }else{
+      mapCatCount[catname] = mapCatCount[catname] + 1;
+    }
+  });
+  const changeCategory = (category) => {
+    setCategory(category);
+    if(category == null || category == '' || !category){
+      setDisplayPosts(posts);
+      return;
+    }
+    console.log(category);
+    setDisplayPosts(
+      posts.filter((post) => {
+        return post.frontMatter.category == category;
+      })
+    );
+  }
+  
+  return (
+    <>
+        <div className="sidebar">
+
+            {/* <h3 className="sidebar-title">Search</h3>
+            <div className="sidebar-item search-form">
+            <form action="">
+                <input type="text" />
+                <button type="submit"><i className="bi bi-search"></i></button>
+            </form>
+            </div> */}
+
+            <h3 className="sidebar-title">Categories</h3>
+            <div className="sidebar-item categories">
+            <ul>
+                {Object.values(CONFIG.CATEGORY_NAMES).map((category, index) => {
+                return <li key={index} onClick={() => changeCategory(category)}><a href="#">{category} 
+                <span>({mapCatCount[category]})</span></a></li>
+                })}
+            </ul>
+            </div>
+
+            {/* <h3 className="sidebar-title">Recent Posts</h3> */}
+            <div className="sidebar-item recent-posts">
+            {/* <div className="post-item clearfix">
+                <img src="assets/img/blog/blog-recent-1.jpg" alt="" />
+                <h4><a href="blog-single.html">Nihil blanditiis at in nihil autem</a></h4>
+                
+            </div>
+
+            <div className="post-item clearfix">
+                <img src="assets/img/blog/blog-recent-2.jpg" alt="" />
+                <h4><a href="blog-single.html">Quidem autem et impedit</a></h4>
+                
+            </div>
+
+            <div className="post-item clearfix">
+                <img src="assets/img/blog/blog-recent-5.jpg" alt="" />
+                <h4><a href="blog-single.html">Et dolores corrupti quae illo quod dolor</a></h4>
+                
+            </div> */}
+
+            </div>
+
+            {/* <h3 className="sidebar-title">Tags</h3>
+            <div className="sidebar-item tags">
+            <ul>
+                <li><a href="#">App</a></li>
+                <li><a href="#">IT</a></li>
+                <li><a href="#">Business</a></li>
+                <li><a href="#">Mac</a></li>
+                <li><a href="#">Design</a></li>
+                <li><a href="#">Office</a></li>
+                <li><a href="#">Creative</a></li>
+                <li><a href="#">Studio</a></li>
+                <li><a href="#">Smart</a></li>
+                <li><a href="#">Tips</a></li>
+                <li><a href="#">Marketing</a></li>
+            </ul>
+            </div> */}
+
+        </div>
+    </>
+  )
+}

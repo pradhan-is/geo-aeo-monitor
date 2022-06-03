@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.santoshpradhan.com
+
+# Sitemaps
+Sitemap: https://www.santoshpradhan.com/sitemap.xml

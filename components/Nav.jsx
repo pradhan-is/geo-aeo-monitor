@@ -1,0 +1,94 @@
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import CONFIG from "./Constants";
+import Logo from './Logo';
+
+const Nav = () => {
+  const router = useRouter();
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  });
+
+  const handleScroll = () => {
+    if (window.scrollY > 70) {
+      document.getElementById("navbar_top").classList.add("fixed-top");
+      // add padding top to show content behind navbar
+      const navbar_height = document.querySelector(".navbar").offsetHeight;
+      // document.body.style.paddingTop = navbar_height + "px";
+    } else {
+      document.getElementById("navbar_top").classList.remove("fixed-top");
+      // remove padding top from body
+      document.body.style.paddingTop = "0";
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener("DOMContentLoaded", function () {
+      window.addEventListener("scroll", function () {});
+    });
+  });
+
+  return (
+    <div>
+      <nav id="navbar_top" className="navbar navbar-expand-lg navbar-light">
+        <div className="container">
+          <Link className="navbar-brand" href={'/'} passHref key={0}>
+            <a className="navbar-brand-link">Hello!</a>
+            {/* <Logo/> */}
+          </Link>
+
+          <button
+            className="navbar-toggler ml-auto hidden-sm-up float-xs-right"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main_nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span className="navbar-toggler-icon"></span>
+          </button>
+          <div className="collapse navbar-collapse" id="main_nav">
+            <ul className="navbar-nav ms-auto">
+              {" "}
+              {/* add className for right float: ms-auto */}
+              <li
+                className={
+                  router.pathname == "/" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.HOME}</a>
+                </Link>
+              </li>
+
+              {/* <li
+                className={
+                  router.pathname == "/services" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/services">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.SERVICES}</a>
+                </Link>
+              </li> */}
+
+              <li
+                className={
+                  router.pathname == "/blog" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/blog">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.BLOG}</a>
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  );
+};
+
+export default Nav;
