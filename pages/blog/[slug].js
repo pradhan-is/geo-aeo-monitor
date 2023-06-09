@@ -56,7 +56,7 @@ export const getStaticPaths = async () => {
 }
 
 const PostPage = ({ frontMatter: {
-   title, metaTitle, thumbnailUrl, thumbnailUrlAlt, imgType, metaDescription,
+   title, metaTitle, thumbnailUrl, thumbnailUrlAlt, imgType, metaDescription, metaKeywords,
    tags, category,
    publishedTime, modifiedTime, updatedTime, date, authorId
   }, mdxSource, posts, path }) => {
@@ -69,6 +69,7 @@ const PostPage = ({ frontMatter: {
           <title>{title}</title>
           <meta name="viewport" content="initial-scale=1.0, width=device-width" />
           <meta name="description" content={metaDescription}></meta>
+          <meta name="keywords" content={metaKeywords}></meta>
           <meta property="og:image" content={`https://www.santoshpradhan.com${thumbnailUrl}`}></meta>
           <meta property="og:image:secure_url" content={`https://www.santoshpradhan.com${thumbnailUrl}`}></meta>
           <meta property="og:image:width" content="800"></meta>
