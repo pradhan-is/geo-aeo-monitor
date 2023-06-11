@@ -43,7 +43,7 @@ const QuizMCQComponent = ({ questions }) => {
                 <div><span className="qa-highlight">Q: </span>{question.question}</div>
                 <div className="options-recap">
                   {question.options.map((option, index) => (
-                    <div>- {option}</div>
+                    <div key={index}>- {option}</div>
                   ))}
                 </div>
                 <div><span className="qa-highlight">A: </span>{question.answer}</div>
