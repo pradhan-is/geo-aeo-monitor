@@ -1,0 +1,1992 @@
+[
+    {
+      "question": "What does CRM stand for?",
+      "options": [
+        "Customer Relationship Management",
+        "Customer Revenue Management",
+        "Customer Retention Management",
+        "Customer Relationship Marketing"
+      ],
+      "answer": "Customer Relationship Management"
+    },
+    {
+      "question": "Which of the following is not a benefit of CRM?",
+      "options": [
+        "Improved customer satisfaction",
+        "Increased sales and revenue",
+        "Reduced marketing efforts",
+        "Decreased customer loyalty"
+      ],
+      "answer": "Decreased customer loyalty"
+    },
+    {
+      "question": "What is the primary goal of CRM?",
+      "options": [
+        "To acquire new customers",
+        "To retain existing customers",
+        "To maximize profits",
+        "To reduce costs"
+      ],
+      "answer": "To retain existing customers"
+    },
+    {
+      "question": "What is the purpose of a CRM system?",
+      "options": [
+        "To manage customer data",
+        "To track sales leads",
+        "To automate marketing campaigns",
+        "All of the above"
+      ],
+      "answer": "All of the above"
+    },
+    {
+        "question": "What does CRM stand for?",
+        "options": [
+        "Customer Relationship Management",
+        "Customer Revenue Management",
+        "Customer Retention Management",
+        "Customer Relationship Marketing"
+        ],
+        "answer": "Customer Relationship Management"
+    },
+    {
+        "question": "Which of the following is not a benefit of CRM?",
+        "options": [
+        "Improved customer satisfaction",
+        "Increased sales and revenue",
+        "Reduced marketing efforts",
+        "Decreased customer loyalty"
+        ],
+        "answer": "Decreased customer loyalty"
+    },
+    {
+        "question": "What is the primary goal of CRM?",
+        "options": [
+        "To acquire new customers",
+        "To retain existing customers",
+        "To maximize profits",
+        "To reduce costs"
+        ],
+        "answer": "To retain existing customers"
+    },
+    {
+        "question": "What is the purpose of a CRM system?",
+        "options": [
+        "To manage customer data",
+        "To track sales leads",
+        "To automate marketing campaigns",
+        "All of the above"
+        ],
+        "answer": "All of the above"
+    },
+    {
+        "question": "Which department in an organization typically uses CRM software?",
+        "options": [
+        "Marketing",
+        "Sales",
+        "Customer Service",
+        "All of the above"
+        ],
+        "answer": "All of the above"
+    },
+    {
+        "question": "What is the main function of a CRM system?",
+        "options": [
+        "To store customer information",
+        "To generate sales reports",
+        "To manage customer interactions",
+        "To analyze marketing campaigns"
+        ],
+        "answer": "To manage customer interactions"
+    },
+    {
+        "question": "What is the purpose of contact management in CRM?",
+        "options": [
+        "To track customer interactions",
+        "To manage customer contact details",
+        "To analyze customer data",
+        "To generate sales forecasts"
+        ],
+        "answer": "To manage customer contact details"
+    },
+    {
+        "question": "What is lead management in CRM?",
+        "options": [
+        "Tracking potential customers",
+        "Managing customer complaints",
+        "Analyzing sales performance",
+        "Generating marketing reports"
+        ],
+        "answer": "Tracking potential customers"
+    },
+    {
+        "question": "What is opportunity management in CRM?",
+        "options": [
+        "Tracking sales leads",
+        "Managing customer feedback",
+        "Analyzing market trends",
+        "Generating financial reports"
+        ],
+        "answer": "Tracking sales leads"
+    },
+    {
+        "question": "What is the purpose of sales forecasting in CRM?",
+        "options": [
+        "To predict customer behavior",
+        "To forecast future sales revenue",
+        "To analyze competitor performance",
+        "To generate customer profiles"
+        ],
+        "answer": "To forecast future sales revenue"
+    },
+    {
+        "question": "What is the goal of customer segmentation in CRM?",
+        "options": [
+        "To identify potential customers",
+        "To categorize customers into groups",
+        "To analyze customer behavior",
+        "To generate personalized recommendations"
+        ],
+        "answer": "To categorize customers into groups"
+    },
+    {
+        "question": "What is the purpose of campaign management in CRM?",
+        "options": [
+        "To track marketing campaigns",
+        "To manage customer complaints",
+        "To analyze sales performance",
+        "To generate financial reports"
+        ],
+        "answer": "To track marketing campaigns"
+    },
+    {
+        "question": "What is customer service management in CRM?",
+        "options": [
+        "Managing customer feedback",
+        "Tracking customer orders",
+        "Analyzing customer data",
+        "Generating sales forecasts"
+        ],
+        "answer": "Managing customer feedback"
+    },
+    {
+        "question": "What is the purpose of analytics in CRM?",
+        "options": [
+        "To analyze customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To analyze customer data"
+    },
+    {
+        "question": "What is the role of social CRM in customer relationship management?",
+        "options": [
+        "To manage social media accounts",
+        "To monitor customer feedback",
+        "To analyze social media data",
+        "All of the above"
+        ],
+        "answer": "All of the above"
+    },
+    {
+        "question": "What is the purpose of loyalty management in CRM?",
+        "options": [
+        "To reward loyal customers",
+        "To manage customer complaints",
+        "To analyze sales performance",
+        "To generate financial reports"
+        ],
+        "answer": "To reward loyal customers"
+    },
+    {
+        "question": "What is the role of mobile CRM in customer relationship management?",
+        "options": [
+        "To access CRM data on mobile devices",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To access CRM data on mobile devices"
+    },
+    {
+        "question": "What is the purpose of feedback management in CRM?",
+        "options": [
+        "To gather customer feedback",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To gather customer feedback"
+    },
+    {
+        "question": "What is the goal of personalization in CRM?",
+        "options": [
+        "To deliver customized experiences",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To deliver customized experiences"
+    },
+    {
+        "question": "What is the purpose of reporting and dashboards in CRM?",
+        "options": [
+        "To provide real-time insights",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To provide real-time insights"
+    },
+    {
+        "question": "What is the role of AI in CRM?",
+        "options": [
+        "To automate repetitive tasks",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To automate repetitive tasks"
+    },
+    {
+        "question": "What is the purpose of integration in CRM?",
+        "options": [
+        "To connect CRM with other systems",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To connect CRM with other systems"
+    },
+    {
+        "question": "What is the goal of CRM analytics?",
+        "options": [
+        "To gain insights from customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To gain insights from customer data"
+    },
+    {
+        "question": "What is the purpose of CRM automation?",
+        "options": [
+        "To streamline business processes",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To streamline business processes"
+    },
+    {
+        "question": "What is the role of cloud CRM in customer relationship management?",
+        "options": [
+        "To store CRM data in the cloud",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To store CRM data in the cloud"
+    },
+    {
+        "question": "What is the purpose of lead scoring in CRM?",
+        "options": [
+        "To prioritize sales leads",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To prioritize sales leads"
+    },
+    {
+        "question": "What is the goal of customer lifecycle management in CRM?",
+        "options": [
+        "To nurture customer relationships",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To nurture customer relationships"
+    },
+    {
+        "question": "What is the purpose of self-service portals in CRM?",
+        "options": [
+        "To provide customers with access to information",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To provide customers with access to information"
+    },
+    {
+        "question": "What is the role of data security in CRM?",
+        "options": [
+        "To protect customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To protect customer data"
+    },
+    {
+        "question": "What is the purpose of customer journey mapping in CRM?",
+        "options": [
+        "To understand customer experiences",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To understand customer experiences"
+    },
+    {
+        "question": "What is the goal of data analytics in CRM?",
+        "options": [
+        "To gain insights from customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To gain insights from customer data"
+    },
+    {
+        "question": "What is the purpose of social listening in CRM?",
+        "options": [
+        "To monitor social media conversations",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To monitor social media conversations"
+    },
+    {
+        "question": "What is the role of data cleansing in CRM?",
+        "options": [
+        "To maintain accurate customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To maintain accurate customer data"
+    },
+    {
+        "question": "What is the purpose of customer advocacy in CRM?",
+        "options": [
+        "To encourage customer loyalty",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To encourage customer loyalty"
+    },
+    {
+        "question": "What is the goal of sales force automation in CRM?",
+        "options": [
+        "To automate sales processes",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To automate sales processes"
+    },
+    {
+        "question": "What is the purpose of customer feedback analysis in CRM?",
+        "options": [
+        "To gain insights from customer feedback",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To gain insights from customer feedback"
+    },
+    {
+        "question": "What is the role of data visualization in CRM?",
+        "options": [
+        "To present data in a visual format",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To present data in a visual format"
+    },
+    {
+        "question": "What is the purpose of territory management in CRM?",
+        "options": [
+        "To assign sales territories to sales reps",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To assign sales territories to sales reps"
+    },
+    {
+        "question": "What is the goal of customer onboarding in CRM?",
+        "options": [
+        "To provide a smooth customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To provide a smooth customer experience"
+    },
+    {
+        "question": "What is the purpose of email marketing in CRM?",
+        "options": [
+        "To communicate with customers via email",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To communicate with customers via email"
+    },
+    {
+        "question": "What is the role of data integration in CRM?",
+        "options": [
+        "To connect data from multiple sources",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To connect data from multiple sources"
+    },
+    {
+        "question": "What is the purpose of customer satisfaction surveys in CRM?",
+        "options": [
+        "To measure customer satisfaction",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To measure customer satisfaction"
+    },
+    {
+        "question": "What is the goal of customer retention in CRM?",
+        "options": [
+        "To keep customers loyal",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To keep customers loyal"
+    },
+    {
+        "question": "What is the purpose of customer lifetime value analysis in CRM?",
+        "options": [
+        "To determine the value of a customer over time",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To determine the value of a customer over time"
+    },
+    {
+        "question": "What is the role of partner relationship management (PRM) in CRM?",
+        "options": [
+        "To manage relationships with partners",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To manage relationships with partners"
+    },
+    {
+        "question": "What is the purpose of contract management in CRM?",
+        "options": [
+        "To manage customer contracts",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To manage customer contracts"
+    },
+    {
+        "question": "What is the goal of customer analytics in CRM?",
+        "options": [
+        "To gain insights from customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To gain insights from customer data"
+    },
+    {
+        "question": "What is the purpose of sales performance management in CRM?",
+        "options": [
+        "To track and improve sales performance",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To track and improve sales performance"
+    },
+    {
+        "question": "What is the role of customer-centricity in CRM?",
+        "options": [
+        "To prioritize customer needs and preferences",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To prioritize customer needs and preferences"
+    },
+    {
+        "question": "What is the purpose of customer database in CRM?",
+        "options": [
+        "To store customer information",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To store customer information"
+    },
+    {
+        "question": "What is the goal of customer feedback management in CRM?",
+        "options": [
+        "To gather and act upon customer feedback",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To gather and act upon customer feedback"
+    },
+    {
+        "question": "What is the purpose of customer complaint management in CRM?",
+        "options": [
+        "To address and resolve customer complaints",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To address and resolve customer complaints"
+    },
+    {
+        "question": "What is the role of omnichannel communication in CRM?",
+        "options": [
+        "To provide seamless customer communication across channels",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To provide seamless customer communication across channels"
+    },
+    {
+        "question": "What is the purpose of customer upselling and cross-selling in CRM?",
+        "options": [
+        "To increase customer purchases",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To increase customer purchases"
+    },
+    {
+        "question": "What is the goal of customer segmentation in CRM?",
+        "options": [
+        "To categorize customers into groups",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To categorize customers into groups"
+    },
+    {
+        "question": "What is the purpose of customer churn analysis in CRM?",
+        "options": [
+        "To identify and prevent customer churn",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To identify and prevent customer churn"
+    },
+    {
+        "question": "What is the role of data governance in CRM?",
+        "options": [
+        "To ensure data quality and compliance",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To ensure data quality and compliance"
+    },
+    {
+        "question": "What is the purpose of sales pipeline management in CRM?",
+        "options": [
+        "To track and manage sales opportunities",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To track and manage sales opportunities"
+    },
+    {
+        "question": "What is the goal of customer engagement in CRM?",
+        "options": [
+        "To foster active customer participation",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To foster active customer participation"
+    },
+    {
+        "question": "What is the purpose of marketing automation in CRM?",
+        "options": [
+        "To automate marketing processes",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To automate marketing processes"
+    },
+    {
+        "question": "What is the role of data privacy in CRM?",
+        "options": [
+        "To protect customer privacy",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To protect customer privacy"
+    },
+    {
+        "question": "What is the purpose of customer service automation in CRM?",
+        "options": [
+        "To automate customer service processes",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To automate customer service processes"
+    },
+    {
+        "question": "What is the goal of customer segmentation in CRM?",
+        "options": [
+        "To categorize customers into groups",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To categorize customers into groups"
+    },
+    {
+        "question": "What is the purpose of customer churn analysis in CRM?",
+        "options": [
+        "To identify and prevent customer churn",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To identify and prevent customer churn"
+    },
+    {
+        "question": "What is the role of data governance in CRM?",
+        "options": [
+        "To ensure data quality and compliance",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To ensure data quality and compliance"
+    },
+    {
+        "question": "What is the purpose of sales pipeline management in CRM?",
+        "options": [
+        "To track and manage sales opportunities",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To track and manage sales opportunities"
+    },
+    {
+        "question": "What is the goal of customer engagement in CRM?",
+        "options": [
+        "To foster active customer participation",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To foster active customer participation"
+    },
+    {
+        "question": "What is the purpose of marketing automation in CRM?",
+        "options": [
+        "To automate marketing processes",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To automate marketing processes"
+    },
+    {
+        "question": "What is the role of data privacy in CRM?",
+        "options": [
+        "To protect customer privacy",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To protect customer privacy"
+    },
+    {
+        "question": "What is the purpose of customer service automation in CRM?",
+        "options": [
+        "To automate customer service processes",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To automate customer service processes"
+    },
+    {
+        "question": "What is the goal of customer satisfaction measurement in CRM?",
+        "options": [
+        "To assess customer satisfaction levels",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To assess customer satisfaction levels"
+    },
+    {
+        "question": "What is the purpose of contact center integration in CRM?",
+        "options": [
+        "To integrate contact center systems with CRM",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To integrate contact center systems with CRM"
+    },
+    {
+        "question": "What is the role of mobile CRM in customer relationship management?",
+        "options": [
+        "To provide CRM functionality on mobile devices",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To provide CRM functionality on mobile devices"
+    },
+    {
+        "question": "What is the purpose of customer sentiment analysis in CRM?",
+        "options": [
+        "To analyze customer emotions and opinions",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To analyze customer emotions and opinions"
+    },
+    {
+        "question": "What is the goal of customer loyalty programs in CRM?",
+        "options": [
+        "To foster customer loyalty",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To foster customer loyalty"
+    },
+    {
+        "question": "What is the purpose of customer persona development in CRM?",
+        "options": [
+        "To create representative customer profiles",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To create representative customer profiles"
+    },
+    {
+        "question": "What is the role of customer service escalation processes in CRM?",
+        "options": [
+        "To handle and resolve escalated customer issues",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To handle and resolve escalated customer issues"
+    },
+    {
+        "question": "What is the purpose of customer referral programs in CRM?",
+        "options": [
+        "To encourage customers to refer others",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To encourage customers to refer others"
+    },
+    {
+        "question": "What is the goal of customer knowledge management in CRM?",
+        "options": [
+        "To capture and share customer knowledge",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To capture and share customer knowledge"
+    },
+    {
+        "question": "What is the purpose of customer community platforms in CRM?",
+        "options": [
+        "To facilitate customer interaction and collaboration",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To facilitate customer interaction and collaboration"
+    },
+    {
+        "question": "What is the role of social media integration in CRM?",
+        "options": [
+        "To connect CRM with social media platforms",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To connect CRM with social media platforms"
+    },
+    {
+        "question": "What is the purpose of customer journey mapping in CRM?",
+        "options": [
+        "To visualize and improve the customer journey",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To visualize and improve the customer journey"
+    },
+    {
+        "question": "What is the goal of customer self-service in CRM?",
+        "options": [
+        "To empower customers to find information and resolve issues on their own",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To empower customers to find information and resolve issues on their own"
+    },
+    {
+        "question": "What is the purpose of customer data cleansing in CRM?",
+        "options": [
+        "To clean and remove errors from customer data",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To clean and remove errors from customer data"
+    },
+    {
+        "question": "What is the role of customer experience management in CRM?",
+        "options": [
+        "To optimize and improve the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To optimize and improve the customer experience"
+    },
+    {
+        "question": "What is the purpose of lead scoring in CRM?",
+        "options": [
+        "To prioritize and score leads based on their potential",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To prioritize and score leads based on their potential"
+    },
+    {
+        "question": "What is the goal of customer empowerment in CRM?",
+        "options": [
+        "To give customers control and autonomy in their interactions",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To give customers control and autonomy in their interactions"
+    },
+    {
+        "question": "What is the purpose of customer analytics in CRM?",
+        "options": [
+        "To analyze customer data and gain insights",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To analyze customer data and gain insights"
+    },
+    {
+        "question": "What is the role of customer feedback in CRM?",
+        "options": [
+        "To collect and utilize customer opinions and suggestions",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To collect and utilize customer opinions and suggestions"
+    },
+    {
+        "question": "What is the purpose of customer journey analytics in CRM?",
+        "options": [
+        "To track and analyze customer touchpoints and interactions",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To track and analyze customer touchpoints and interactions"
+    },
+    {
+        "question": "What is the goal of customer onboarding in CRM?",
+        "options": [
+        "To ensure a smooth and successful transition for new customers",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To ensure a smooth and successful transition for new customers"
+    },
+    {
+        "question": "What is the purpose of customer lifetime value (CLV) analysis in CRM?",
+        "options": [
+        "To determine the value a customer brings over their lifetime",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To determine the value a customer brings over their lifetime"
+    },
+    {
+        "question": "What is the role of customer data integration in CRM?",
+        "options": [
+        "To consolidate and integrate customer data from multiple sources",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To consolidate and integrate customer data from multiple sources"
+    },
+    {
+        "question": "What is the purpose of customer win-back strategies in CRM?",
+        "options": [
+        "To re-engage and regain lost customers",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To re-engage and regain lost customers"
+    },
+    {
+        "question": "What is the goal of customer advocacy programs in CRM?",
+        "options": [
+        "To encourage and leverage customer advocacy",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To encourage and leverage customer advocacy"
+    },
+    {
+        "question": "What is the purpose of customer win/loss analysis in CRM?",
+        "options": [
+        "To analyze the factors behind customer wins and losses",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To analyze the factors behind customer wins and losses"
+    },
+    {
+        "question": "What is the role of sales forecasting in CRM?",
+        "options": [
+        "To predict future sales performance",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To predict future sales performance"
+    },
+    {
+        "question": "What is the purpose of customer satisfaction surveys in CRM?",
+        "options": [
+        "To measure and evaluate customer satisfaction levels",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To measure and evaluate customer satisfaction levels"
+    },
+    {
+        "question": "What is the goal of customer personalization in CRM?",
+        "options": [
+        "To deliver personalized experiences and recommendations",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To deliver personalized experiences and recommendations"
+    },
+    {
+        "question": "What is the purpose of customer data analytics in CRM?",
+        "options": [
+        "To analyze and derive insights from customer data",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To analyze and derive insights from customer data"
+    },
+    {
+        "question": "What is the role of customer feedback management in CRM?",
+        "options": [
+        "To collect, analyze, and act upon customer feedback",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To collect, analyze, and act upon customer feedback"
+    },
+    {
+        "question": "What is the purpose of customer touchpoints in CRM?",
+        "options": [
+        "To identify and manage the various points of customer interaction",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To identify and manage the various points of customer interaction"
+    },
+    {
+        "question": "What is the goal of customer data management in CRM?",
+        "options": [
+        "To ensure accurate and up-to-date customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To ensure accurate and up-to-date customer data"
+    },
+    {
+        "question": "What is the purpose of customer interaction tracking in CRM?",
+        "options": [
+        "To monitor and record customer interactions and touchpoints",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To monitor and record customer interactions and touchpoints"
+    },
+    {
+        "question": "What is the role of customer segmentation in CRM?",
+        "options": [
+        "To categorize customers into distinct groups",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To categorize customers into distinct groups"
+    },
+    {
+        "question": "What is the purpose of customer data privacy in CRM?",
+        "options": [
+        "To protect and secure customer data",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To protect and secure customer data"
+    },
+    {
+        "question": "What is the goal of customer retention in CRM?",
+        "options": [
+        "To retain and nurture existing customers",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To retain and nurture existing customers"
+    },
+    {
+        "question": "What is the purpose of customer experience personalization in CRM?",
+        "options": [
+        "To tailor and customize the customer experience",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To tailor and customize the customer experience"
+    },
+    {
+        "question": "What is the role of sales performance analysis in CRM?",
+        "options": [
+        "To evaluate and improve sales performance",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To evaluate and improve sales performance"
+    },
+    {
+        "question": "What is the purpose of customer communication management in CRM?",
+        "options": [
+        "To manage and streamline customer communications",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To manage and streamline customer communications"
+    },
+    {
+        "question": "What is the goal of customer data enrichment in CRM?",
+        "options": [
+        "To enhance and augment customer data with additional information",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To enhance and augment customer data with additional information"
+    },
+    {
+        "question": "What is the purpose of customer churn analysis in CRM?",
+        "options": [
+        "To identify and understand customer churn or attrition",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To identify and understand customer churn or attrition"
+    },
+    {
+        "question": "What is the role of customer support in CRM?",
+        "options": [
+        "To provide assistance and resolve customer issues",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To provide assistance and resolve customer issues"
+    },
+    {
+        "question": "What is the purpose of customer relationship marketing in CRM?",
+        "options": [
+        "To build and nurture long-term customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To build and nurture long-term customer relationships"
+    },
+    {
+        "question": "What is the goal of customer engagement in CRM?",
+        "options": [
+        "To actively involve and interact with customers",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To actively involve and interact with customers"
+    },
+    {
+        "question": "What is the purpose of customer service in CRM?",
+        "options": [
+        "To provide support and assistance to customers",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To provide support and assistance to customers"
+    },
+    {
+        "question": "What is the role of customer data storage in CRM?",
+        "options": [
+        "To securely store and organize customer data",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To securely store and organize customer data"
+    },
+    {
+        "question": "What is the purpose of customer relationship optimization in CRM?",
+        "options": [
+        "To continuously improve and optimize customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To continuously improve and optimize customer relationships"
+    },
+    {
+        "question": "What is the goal of customer touchpoint analysis in CRM?",
+        "options": [
+        "To assess and optimize customer touchpoints",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To assess and optimize customer touchpoints"
+    },
+    {
+        "question": "What is the purpose of customer segmentation in CRM?",
+        "options": [
+        "To categorize customers into distinct groups",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To categorize customers into distinct groups"
+    },
+    {
+        "question": "What is the role of customer satisfaction in CRM?",
+        "options": [
+        "To measure and improve customer satisfaction levels",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To measure and improve customer satisfaction levels"
+    },
+    {
+        "question": "What is the purpose of customer relationship intelligence in CRM?",
+        "options": [
+        "To gather and utilize intelligence about customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To gather and utilize intelligence about customer relationships"
+    },
+    {
+        "question": "What is the goal of customer acquisition in CRM?",
+        "options": [
+        "To attract and acquire new customers",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To attract and acquire new customers"
+    },
+    {
+        "question": "What is the purpose of customer interaction history in CRM?",
+        "options": [
+        "To track and maintain a record of customer interactions",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To track and maintain a record of customer interactions"
+    },
+    {
+        "question": "What is the role of customer loyalty programs in CRM?",
+        "options": [
+        "To foster and reward customer loyalty",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To foster and reward customer loyalty"
+    },
+    {
+        "question": "What is the purpose of customer relationship analytics in CRM?",
+        "options": [
+        "To analyze and derive insights from customer relationship data",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To analyze and derive insights from customer relationship data"
+    },
+    {
+        "question": "What is the goal of customer engagement metrics in CRM?",
+        "options": [
+        "To measure and evaluate customer engagement",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To measure and evaluate customer engagement"
+    },
+    {
+        "question": "What is the purpose of customer relationship automation in CRM?",
+        "options": [
+        "To automate and streamline customer relationship management processes",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To automate and streamline customer relationship management processes"
+    },
+    {
+        "question": "What is the role of customer touchpoint mapping in CRM?",
+        "options": [
+        "To identify and map out customer touchpoints",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To identify and map out customer touchpoints"
+    },
+    {
+        "question": "What is the purpose of customer relationship monitoring in CRM?",
+        "options": [
+        "To monitor and track customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To monitor and track customer relationships"
+    },
+    {
+        "question": "What is the goal of customer loyalty in CRM?",
+        "options": [
+        "To foster and retain loyal customers",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To foster and retain loyal customers"
+    },
+    {
+        "question": "What is the purpose of customer relationship enhancement in CRM?",
+        "options": [
+        "To enhance and strengthen customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To enhance and strengthen customer relationships"
+    },
+    {
+        "question": "What is the role of customer data analysis in CRM?",
+        "options": [
+        "To analyze and derive insights from customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To analyze and derive insights from customer data"
+    },
+    {
+        "question": "What is the purpose of customer relationship optimization in CRM?",
+        "options": [
+        "To continuously improve and optimize customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To continuously improve and optimize customer relationships"
+    },
+    {
+        "question": "What is the goal of customer touchpoint optimization in CRM?",
+        "options": [
+        "To optimize and improve customer touchpoints",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To optimize and improve customer touchpoints"
+    },
+    {
+        "question": "What is the purpose of customer relationship tracking in CRM?",
+        "options": [
+        "To track and monitor customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To track and monitor customer relationships"
+    },
+    {
+        "question": "What is the role of customer satisfaction management in CRM?",
+        "options": [
+        "To measure, manage, and improve customer satisfaction",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To measure, manage, and improve customer satisfaction"
+    },
+    {
+        "question": "What is the purpose of customer relationship personalization in CRM?",
+        "options": [
+        "To personalize and customize customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To personalize and customize customer relationships"
+    },
+    {
+        "question": "What is the goal of customer experience management in CRM?",
+        "options": [
+        "To manage and enhance the overall customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To manage and enhance the overall customer experience"
+    },
+    {
+        "question": "What is the purpose of customer relationship tracking in CRM?",
+        "options": [
+        "To monitor and track customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To monitor and track customer relationships"
+    },
+    {
+        "question": "What is the role of customer feedback in CRM?",
+        "options": [
+        "To collect and utilize customer feedback for improvement",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To collect and utilize customer feedback for improvement"
+    },
+    {
+        "question": "What is the purpose of customer relationship reporting in CRM?",
+        "options": [
+        "To generate reports and insights on customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To generate reports and insights on customer relationships"
+    },
+    {
+        "question": "What is the goal of customer experience optimization in CRM?",
+        "options": [
+        "To optimize and improve the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To optimize and improve the customer experience"
+    },
+    {
+        "question": "What is the purpose of customer relationship collaboration in CRM?",
+        "options": [
+        "To collaborate and coordinate efforts for effective customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To collaborate and coordinate efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the role of customer data integration in CRM?",
+        "options": [
+        "To integrate and consolidate customer data from various sources",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To integrate and consolidate customer data from various sources"
+    },
+    {
+        "question": "What is the purpose of customer relationship forecasting in CRM?",
+        "options": [
+        "To forecast and predict customer behavior and trends",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To forecast and predict customer behavior and trends"
+    },
+    {
+        "question": "What is the goal of customer experience measurement in CRM?",
+        "options": [
+        "To measure and evaluate the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To measure and evaluate the customer experience"
+    },
+    {
+        "question": "What is the purpose of customer relationship coordination in CRM?",
+        "options": [
+        "To coordinate and align efforts for effective customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To coordinate and align efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the role of customer data cleansing in CRM?",
+        "options": [
+        "To clean and remove inaccuracies from customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To clean and remove inaccuracies from customer data"
+    },
+    {
+        "question": "What is the purpose of customer relationship measurement in CRM?",
+        "options": [
+        "To measure and assess the strength of customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To measure and assess the strength of customer relationships"
+    },
+    {
+        "question": "What is the goal of customer journey mapping in CRM?",
+        "options": [
+        "To map and understand the customer journey",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To map and understand the customer journey"
+    },
+    {
+        "question": "What is the purpose of customer relationship automation in CRM?",
+        "options": [
+        "To automate and streamline customer relationship management processes",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To automate and streamline customer relationship management processes"
+    },
+    {
+        "question": "What is the role of customer feedback analysis in CRM?",
+        "options": [
+        "To analyze and derive insights from customer feedback",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To analyze and derive insights from customer feedback"
+    },
+    {
+        "question": "What is the purpose of customer relationship coordination in CRM?",
+        "options": [
+        "To coordinate and align efforts for effective customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To coordinate and align efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the goal of customer experience personalization in CRM?",
+        "options": [
+        "To personalize and customize the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To personalize and customize the customer experience"
+    },
+    {
+        "question": "What is the purpose of customer relationship segmentation in CRM?",
+        "options": [
+        "To segment and categorize customers based on specific criteria",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To segment and categorize customers based on specific criteria"
+    },
+    {
+        "question": "What is the role of customer satisfaction surveys in CRM?",
+        "options": [
+        "To collect and measure customer satisfaction through surveys",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To collect and measure customer satisfaction through surveys"
+    },
+    {
+        "question": "What is the purpose of customer relationship collaboration in CRM?",
+        "options": [
+        "To collaborate and coordinate efforts for effective customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To collaborate and coordinate efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the goal of customer journey optimization in CRM?",
+        "options": [
+        "To optimize and improve the customer journey",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To optimize and improve the customer journey"
+    },
+    {
+        "question": "What is the purpose of customer relationship tracking in CRM?",
+        "options": [
+        "To monitor and track customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To monitor and track customer relationships"
+    },
+    {
+        "question": "What is the role of customer data privacy in CRM?",
+        "options": [
+        "To ensure the privacy and security of customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To ensure the privacy and security of customer data"
+    },
+    {
+        "question": "What is the purpose of customer relationship reporting in CRM?",
+        "options": [
+        "To generate reports and insights on customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To generate reports and insights on customer relationships"
+    },
+    {
+        "question": "What is the goal of customer experience measurement in CRM?",
+        "options": [
+        "To measure and evaluate the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To measure and evaluate the customer experience"
+    },
+    {
+        "question": "What is the purpose of customer relationship coordination in CRM?",
+        "options": [
+        "To coordinate and align efforts for effective customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To coordinate and align efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the role of customer data cleansing in CRM?",
+        "options": [
+        "To clean and remove inaccuracies from customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To clean and remove inaccuracies from customer data"
+    },
+    {
+        "question": "What is the purpose of customer relationship measurement in CRM?",
+        "options": [
+        "To measure and assess the strength of customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To measure and assess the strength of customer relationships"
+    },
+    {
+        "question": "What is the goal of customer journey mapping in CRM?",
+        "options": [
+        "To map and understand the customer journey",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To map and understand the customer journey"
+    },
+    {
+        "question": "What is the purpose of customer relationship automation in CRM?",
+        "options": [
+        "To automate and streamline customer relationship management processes",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To automate and streamline customer relationship management processes"
+    },
+    {
+        "question": "What is the role of customer feedback analysis in CRM?",
+        "options": [
+        "To analyze and derive insights from customer feedback",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To analyze and derive insights from customer feedback"
+    },
+    {
+        "question": "What is the purpose of customer relationship coordination in CRM?",
+        "options": [
+        "To coordinate and align efforts for effective customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To coordinate and align efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the goal of customer experience personalization in CRM?",
+        "options": [
+        "To personalize and customize the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To personalize and customize the customer experience"
+    },
+    {
+        "question": "What is the purpose of customer relationship segmentation in CRM?",
+        "options": [
+        "To segment and categorize customers based on specific criteria",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To segment and categorize customers based on specific criteria"
+    },
+    {
+        "question": "What is the role of customer satisfaction surveys in CRM?",
+        "options": [
+        "To collect and measure customer satisfaction through surveys",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To collect and measure customer satisfaction through surveys"
+    },
+    {
+        "question": "What is the purpose of customer relationship collaboration in CRM?",
+        "options": [
+        "To collaborate and coordinate efforts for effective customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To collaborate and coordinate efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the goal of customer journey optimization in CRM?",
+        "options": [
+        "To optimize and improve the customer journey",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To optimize and improve the customer journey"
+    },
+    {
+        "question": "What is the purpose of customer relationship tracking in CRM?",
+        "options": [
+        "To monitor and track customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To monitor and track customer relationships"
+    },
+    {
+        "question": "What is the role of customer data privacy in CRM?",
+        "options": [
+        "To ensure the privacy and security of customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To ensure the privacy and security of customer data"
+    },
+    {
+        "question": "What is the purpose of customer relationship reporting in CRM?",
+        "options": [
+        "To generate reports and insights on customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To generate reports and insights on customer relationships"
+    },
+    {
+        "question": "What is the goal of customer experience measurement in CRM?",
+        "options": [
+        "To measure and evaluate the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To measure and evaluate the customer experience"
+    },
+    {
+        "question": "What is the purpose of customer relationship coordination in CRM?",
+        "options": [
+        "To coordinate and align efforts for effective customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To coordinate and align efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the role of customer data cleansing in CRM?",
+        "options": [
+        "To clean and remove inaccuracies from customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To clean and remove inaccuracies from customer data"
+    },
+    {
+        "question": "What is the purpose of customer relationship measurement in CRM?",
+        "options": [
+        "To measure and assess the strength of customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To measure and assess the strength of customer relationships"
+    },
+    {
+        "question": "What is the goal of customer journey mapping in CRM?",
+        "options": [
+        "To map and understand the customer journey",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To map and understand the customer journey"
+    },
+    {
+        "question": "What is the purpose of customer relationship automation in CRM?",
+        "options": [
+        "To automate and streamline customer relationship management processes",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To automate and streamline customer relationship management processes"
+    },
+    {
+        "question": "What is the role of customer feedback analysis in CRM?",
+        "options": [
+        "To analyze and derive insights from customer feedback",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To analyze and derive insights from customer feedback"
+    },
+    {
+        "question": "What is the purpose of customer relationship coordination in CRM?",
+        "options": [
+        "To coordinate and align efforts for effective customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To coordinate and align efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the goal of customer experience personalization in CRM?",
+        "options": [
+        "To personalize and customize the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To personalize and customize the customer experience"
+    },
+    {
+        "question": "What is the purpose of customer relationship segmentation in CRM?",
+        "options": [
+        "To segment and categorize customers based on specific criteria",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To segment and categorize customers based on specific criteria"
+    },
+    {
+        "question": "What is the role of customer satisfaction surveys in CRM?",
+        "options": [
+        "To collect and measure customer satisfaction through surveys",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To collect and measure customer satisfaction through surveys"
+    },
+    {
+        "question": "What is the purpose of customer relationship collaboration in CRM?",
+        "options": [
+        "To collaborate and coordinate efforts for effective customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To collaborate and coordinate efforts for effective customer relationships"
+    },
+    {
+        "question": "What is the goal of customer journey optimization in CRM?",
+        "options": [
+        "To optimize and improve the customer journey",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To optimize and improve the customer journey"
+    },
+    {
+        "question": "What is the purpose of customer relationship tracking in CRM?",
+        "options": [
+        "To monitor and track customer relationships",
+        "To analyze customer behavior",
+        "To generate sales forecasts",
+        "To manage customer contact details"
+        ],
+        "answer": "To monitor and track customer relationships"
+    },
+    {
+        "question": "What is the role of customer data privacy in CRM?",
+        "options": [
+        "To ensure the privacy and security of customer data",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To ensure the privacy and security of customer data"
+    },
+    {
+        "question": "What is the purpose of customer relationship reporting in CRM?",
+        "options": [
+        "To generate reports and insights on customer relationships",
+        "To analyze market trends",
+        "To generate financial reports",
+        "To manage customer complaints"
+        ],
+        "answer": "To generate reports and insights on customer relationships"
+    },
+    {
+        "question": "What is the goal of customer experience measurement in CRM?",
+        "options": [
+        "To measure and evaluate the customer experience",
+        "To track customer interactions",
+        "To generate sales reports",
+        "To manage customer contact details"
+        ],
+        "answer": "To measure and evaluate the customer experience"
+    }
+]

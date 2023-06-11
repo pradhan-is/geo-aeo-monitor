@@ -23,7 +23,7 @@ export default function DigitalMarketingBasicsQuiz() {
   };
 
   const pageMeta = {
-    META_TITLE: "Digital Marketing Basics Quiz",
+    META_TITLE: "CRM Basics Quiz",
     META_DESCRIPTION: "Digital Marketing Basics Quiz - Check your knowledge on Digital Marketing"
   }
 
@@ -49,7 +49,7 @@ export default function DigitalMarketingBasicsQuiz() {
             {questions.length > 0 ? (
               <QuizMCQComponent questions={questions} />
             ) : (
-              <p>Loading2...</p>
+              <p>Loading...</p>
             )}
           </div>
         </div>
