@@ -2,7 +2,6 @@ import Head from 'next/head'
 import About from '../components/About'
 import Values from '../components/Values'
 import Timeline from '../components/Timeline'
-// import Newsletter from '../components/Newsletter'
 import CONFIG from '../components/Constants'
 
 export default function Home({ posts, popularArticles }) {
@@ -56,7 +55,6 @@ export default function Home({ posts, popularArticles }) {
     <About />
     <Values />
     <Timeline />
-    {/* <Newsletter /> */}
     {/* <Count />
     <Contact /> */}
     </>
