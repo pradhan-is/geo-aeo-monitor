@@ -1,0 +1,1203 @@
+[
+    {
+      "question": "Which of the following is NOT a digital marketing channel?",
+      "options": [
+        "Email marketing",
+        "Social media marketing",
+        "Print advertising",
+        "Search engine optimization"
+      ],
+      "answer": "Print advertising"
+    },
+    {
+      "question": "What is the purpose of A/B testing in digital marketing?",
+      "options": [
+        "To measure website traffic",
+        "To optimize email campaigns",
+        "To analyze social media engagement",
+        "To test different variations of a webpage or campaign element"
+      ],
+      "answer": "To test different variations of a webpage or campaign element"
+    },
+    {
+      "question": "What does SEO stand for in digital marketing?",
+      "options": [
+        "Search Engine Organization",
+        "Social Engagement Optimization",
+        "Search Engine Optimization",
+        "Social Engagement Organization"
+      ],
+      "answer": "Search Engine Optimization"
+    },
+    {
+      "question": "What is the main goal of content marketing?",
+      "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To increase website traffic",
+        "To improve search engine rankings"
+      ],
+      "answer": "To build brand awareness"
+    },
+    {
+      "question": "What is the purpose of a conversion rate in digital marketing?",
+      "options": [
+        "To measure the number of website visitors",
+        "To calculate the revenue generated from online sales",
+        "To determine the effectiveness of a marketing campaign",
+        "To analyze the bounce rate of a website"
+      ],
+      "answer": "To determine the effectiveness of a marketing campaign"
+    },
+    {
+      "question": "Which social media platform is known for its character limit of 280 characters per tweet?",
+      "options": [
+        "Facebook",
+        "Instagram",
+        "LinkedIn",
+        "Twitter"
+      ],
+      "answer": "Twitter"
+    },
+    {
+      "question": "What is the term used to describe the process of attracting website visitors and converting them into customers?",
+      "options": [
+        "Lead generation",
+        "Sales funnel",
+        "Conversion optimization",
+        "Customer retention"
+      ],
+      "answer": "Conversion optimization"
+    },
+    {
+      "question": "What is the purpose of a call-to-action (CTA) in digital marketing?",
+      "options": [
+        "To capture email addresses",
+        "To increase social media followers",
+        "To drive website visitors to take a specific action",
+        "To improve search engine rankings"
+      ],
+      "answer": "To drive website visitors to take a specific action"
+    },
+    {
+      "question": "What is the term used to describe the process of optimizing a website to rank higher in search engine results?",
+      "options": [
+        "Pay-per-click advertising",
+        "Social media marketing",
+        "Content marketing",
+        "Search engine optimization"
+      ],
+      "answer": "Search engine optimization"
+    },
+    {
+      "question": "Which digital marketing metric measures the percentage of website visitors who leave without taking any action?",
+      "options": [
+        "Bounce rate",
+        "Click-through rate",
+        "Conversion rate",
+        "Engagement rate"
+      ],
+      "answer": "Bounce rate"
+    },
+    {
+        "question": "What is the purpose of social media engagement in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To increase website traffic",
+        "To improve search engine rankings"
+        ],
+        "answer": "To build brand awareness"
+    },
+    {
+        "question": "Which of the following is an example of earned media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Social media posts"
+    },
+    {
+        "question": "What is the term used to describe the process of optimizing a website's content and HTML source code to improve its visibility on search engine result pages?",
+        "options": [
+        "Content marketing",
+        "On-page SEO",
+        "Off-page SEO",
+        "Email marketing"
+        ],
+        "answer": "On-page SEO"
+    },
+    {
+        "question": "Which of the following is a key factor in determining the quality score of a Google Ads campaign?",
+        "options": [
+        "Click-through rate (CTR)",
+        "Number of ads in the campaign",
+        "Website traffic volume",
+        "Social media followers"
+        ],
+        "answer": "Click-through rate (CTR)"
+    },
+    {
+        "question": "What is the purpose of a landing page in digital marketing?",
+        "options": [
+        "To showcase products and services",
+        "To capture leads or encourage conversions",
+        "To display customer testimonials",
+        "To share blog articles"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "What is the term used to describe the process of sending a series of pre-written marketing emails to a specific audience?",
+        "options": [
+        "Email marketing",
+        "Social media marketing",
+        "Drip campaign",
+        "Influencer marketing"
+        ],
+        "answer": "Drip campaign"
+    },
+    {
+        "question": "Which of the following is an example of a key performance indicator (KPI) in digital marketing?",
+        "options": [
+        "Number of Facebook likes",
+        "Website bounce rate",
+        "Time spent on social media",
+        "Number of blog comments"
+        ],
+        "answer": "Website bounce rate"
+    },
+    {
+        "question": "What is the purpose of a customer relationship management (CRM) system in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To track website analytics",
+        "To automate email marketing campaigns",
+        "To manage customer data and interactions"
+        ],
+        "answer": "To manage customer data and interactions"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting specific keywords or phrases to improve a website's search engine rankings?",
+        "options": [
+        "Keyword stuffing",
+        "Link building",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "Keyword research"
+    },
+    {
+        "question": "Which of the following is an example of a social media engagement metric?",
+        "options": [
+        "Number of website visitors",
+        "Number of email subscribers",
+        "Number of social media followers",
+        "Number of blog posts"
+        ],
+        "answer": "Number of social media followers"
+    },
+    {
+        "question": "What is the purpose of influencer marketing in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To increase website traffic",
+        "To improve search engine rankings"
+        ],
+        "answer": "To build brand awareness"
+    },
+    {
+        "question": "Which of the following is an example of owned media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Email newsletters"
+    },
+    {
+        "question": "What is the term used to describe the process of acquiring high-quality backlinks from external websites to improve a website's search engine rankings?",
+        "options": [
+        "Content marketing",
+        "On-page SEO",
+        "Off-page SEO",
+        "Email marketing"
+        ],
+        "answer": "Off-page SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of an email marketing campaign?",
+        "options": [
+        "Click-through rate (CTR)",
+        "Number of social media followers",
+        "Website traffic volume",
+        "Number of blog comments"
+        ],
+        "answer": "Click-through rate (CTR)"
+    },
+    {
+        "question": "What is the purpose of a thank you page in digital marketing?",
+        "options": [
+        "To showcase products and services",
+        "To capture leads or encourage conversions",
+        "To display customer testimonials",
+        "To share blog articles"
+        ],
+        "answer": "To display customer testimonials"
+    },
+    {
+        "question": "What is the term used to describe the practice of leveraging influential individuals to promote a product or service?",
+        "options": [
+        "Email marketing",
+        "Social media marketing",
+        "Influencer marketing",
+        "Content marketing"
+        ],
+        "answer": "Influencer marketing"
+    },
+    {
+        "question": "Which of the following is an example of a conversion metric in digital marketing?",
+        "options": [
+        "Number of Facebook likes",
+        "Website bounce rate",
+        "Time spent on social media",
+        "Number of completed purchases"
+        ],
+        "answer": "Number of completed purchases"
+    },
+    {
+        "question": "What is the purpose of marketing automation in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To track website analytics",
+        "To automate email marketing campaigns",
+        "To manage customer data and interactions"
+        ],
+        "answer": "To automate email marketing campaigns"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's HTML source code, structure, and content to improve its visibility on search engine result pages?",
+        "options": [
+        "Keyword stuffing",
+        "On-page SEO",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "On-page SEO"
+    },
+    {
+        "question": "Which of the following is an example of a social media reach metric?",
+        "options": [
+        "Number of website visitors",
+        "Number of email subscribers",
+        "Number of social media followers",
+        "Number of blog posts"
+        ],
+        "answer": "Number of social media followers"
+    },
+    {
+        "question": "What is the purpose of A/B testing in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To increase website traffic",
+        "To optimize campaign performance"
+        ],
+        "answer": "To optimize campaign performance"
+    },
+    {
+        "question": "Which of the following is an example of paid media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Paid advertisements"
+    },
+    {
+        "question": "What is the term used to describe the process of optimizing a website's technical aspects to improve its search engine visibility?",
+        "options": [
+        "Technical SEO",
+        "On-page SEO",
+        "Off-page SEO",
+        "Email marketing"
+        ],
+        "answer": "Technical SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of a social media campaign?",
+        "options": [
+        "Click-through rate (CTR)",
+        "Number of website visitors",
+        "Website traffic volume",
+        "Number of blog comments"
+        ],
+        "answer": "Click-through rate (CTR)"
+    },
+    {
+        "question": "What is the purpose of a call-to-action (CTA) in digital marketing?",
+        "options": [
+        "To showcase products and services",
+        "To capture leads or encourage conversions",
+        "To display customer testimonials",
+        "To share blog articles"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "What is the term used to describe the practice of delivering personalized content to specific individuals based on their behavior, interests, or demographics?",
+        "options": [
+        "Segmentation",
+        "Social media marketing",
+        "Personalization",
+        "Content marketing"
+        ],
+        "answer": "Personalization"
+    },
+    {
+        "question": "Which of the following is an example of a retention metric in digital marketing?",
+        "options": [
+        "Number of Facebook likes",
+        "Website bounce rate",
+        "Customer lifetime value (CLTV)",
+        "Number of completed purchases"
+        ],
+        "answer": "Customer lifetime value (CLTV)"
+    },
+    {
+        "question": "What is the purpose of a customer journey map in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To track website analytics",
+        "To understand customer touchpoints and interactions",
+        "To automate email marketing campaigns"
+        ],
+        "answer": "To understand customer touchpoints and interactions"
+    },
+    {
+        "question": "What is the term used to describe the process of optimizing a website's content and structure to appear in featured snippets on search engine result pages?",
+        "options": [
+        "Snippet optimization",
+        "Voice search optimization",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "Snippet optimization"
+    },
+    {
+        "question": "Which of the following is an example of a social media engagement metric?",
+        "options": [
+        "Number of website visitors",
+        "Number of email subscribers",
+        "Number of social media followers",
+        "Number of blog posts"
+        ],
+        "answer": "Number of social media followers"
+    },
+    {
+        "question": "What is the purpose of landing pages in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "Which of the following is an example of earned media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Social media posts"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's visibility and ranking in local search results?",
+        "options": [
+        "Local SEO",
+        "On-page SEO",
+        "Off-page SEO",
+        "Email marketing"
+        ],
+        "answer": "Local SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of a content marketing campaign?",
+        "options": [
+        "Click-through rate (CTR)",
+        "Number of website visitors",
+        "Website traffic volume",
+        "Number of blog comments"
+        ],
+        "answer": "Number of blog comments"
+    },
+    {
+        "question": "What is the purpose of lead magnets in digital marketing?",
+        "options": [
+        "To showcase products and services",
+        "To capture leads or encourage conversions",
+        "To display customer testimonials",
+        "To share blog articles"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting specific individuals or accounts in B2B marketing?",
+        "options": [
+        "Inbound marketing",
+        "Outbound marketing",
+        "Account-based marketing",
+        "Content marketing"
+        ],
+        "answer": "Account-based marketing"
+    },
+    {
+        "question": "Which of the following is an example of a engagement metric in digital marketing?",
+        "options": [
+        "Number of Facebook likes",
+        "Website bounce rate",
+        "Number of social media shares",
+        "Number of completed purchases"
+        ],
+        "answer": "Number of social media shares"
+    },
+    {
+        "question": "What is the purpose of marketing analytics in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To track website analytics",
+        "To automate email marketing campaigns",
+        "To manage customer data and interactions"
+        ],
+        "answer": "To track website analytics"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's visibility and ranking in voice-based search queries?",
+        "options": [
+        "Voice search optimization",
+        "On-page SEO",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "Voice search optimization"
+    },
+    {
+        "question": "Which of the following is an example of a conversion rate metric in digital marketing?",
+        "options": [
+        "Number of website visitors",
+        "Conversion rate",
+        "Time spent on social media",
+        "Number of blog posts"
+        ],
+        "answer": "Conversion rate"
+    },
+    {
+        "question": "What is the purpose of a marketing funnel in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "Which of the following is an example of owned media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Email newsletters"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's visibility and ranking in organic search results?",
+        "options": [
+        "Organic SEO",
+        "On-page SEO",
+        "Off-page SEO",
+        "Email marketing"
+        ],
+        "answer": "Organic SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of a pay-per-click (PPC) advertising campaign?",
+        "options": [
+        "Click-through rate (CTR)",
+        "Number of website visitors",
+        "Website traffic volume",
+        "Number of blog comments"
+        ],
+        "answer": "Click-through rate (CTR)"
+    },
+    {
+        "question": "What is the purpose of content marketing in digital marketing?",
+        "options": [
+        "To showcase products and services",
+        "To capture leads or encourage conversions",
+        "To display customer testimonials",
+        "To share blog articles"
+        ],
+        "answer": "To showcase products and services"
+    },
+    {
+        "question": "What is the term used to describe the practice of promoting a product or service through influential individuals or organizations?",
+        "options": [
+        "Influencer marketing",
+        "Email marketing",
+        "Social media marketing",
+        "Content marketing"
+        ],
+        "answer": "Influencer marketing"
+    },
+    {
+        "question": "Which of the following is an example of an acquisition metric in digital marketing?",
+        "options": [
+        "Number of Facebook likes",
+        "Website bounce rate",
+        "Customer acquisition cost (CAC)",
+        "Number of completed purchases"
+        ],
+        "answer": "Customer acquisition cost (CAC)"
+    },
+    {
+        "question": "What is the purpose of customer relationship management (CRM) in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To track website analytics",
+        "To automate email marketing campaigns",
+        "To manage customer data and interactions"
+        ],
+        "answer": "To manage customer data and interactions"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's content and structure to appear in local search results?",
+        "options": [
+        "Local search optimization",
+        "On-page SEO",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "Local search optimization"
+    },
+    {
+        "question": "Which of the following is an example of an engagement metric in digital marketing?",
+        "options": [
+        "Number of website visitors",
+        "Average session duration",
+        "Number of social media followers",
+        "Number of blog posts"
+        ],
+        "answer": "Average session duration"
+    },
+    {
+        "question": "What is the purpose of social media marketing in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To build brand awareness"
+    },
+    {
+        "question": "Which of the following is an example of paid media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Paid advertisements"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's visibility and ranking through external factors like backlinks?",
+        "options": [
+        "Off-page SEO",
+        "On-page SEO",
+        "Technical SEO",
+        "Content marketing"
+        ],
+        "answer": "Off-page SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of an email marketing campaign?",
+        "options": [
+        "Open rate",
+        "Number of website visitors",
+        "Website traffic volume",
+        "Number of blog comments"
+        ],
+        "answer": "Open rate"
+    },
+    {
+        "question": "What is the purpose of influencer marketing in digital marketing?",
+        "options": [
+        "To showcase products and services",
+        "To capture leads or encourage conversions",
+        "To display customer testimonials",
+        "To leverage the influence of influential individuals"
+        ],
+        "answer": "To leverage the influence of influential individuals"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting individuals based on their online behavior and interests?",
+        "options": [
+        "Behavioral targeting",
+        "Contextual targeting",
+        "Demographic targeting",
+        "Geographic targeting"
+        ],
+        "answer": "Behavioral targeting"
+    },
+    {
+        "question": "Which of the following is an example of a retention metric in digital marketing?",
+        "options": [
+        "Number of social media followers",
+        "Customer lifetime value (CLV)",
+        "Customer acquisition cost (CAC)",
+        "Number of completed purchases"
+        ],
+        "answer": "Customer lifetime value (CLV)"
+    },
+    {
+        "question": "What is the purpose of marketing automation in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To track website analytics",
+        "To automate email marketing campaigns",
+        "To manage customer data and interactions"
+        ],
+        "answer": "To automate email marketing campaigns"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's visibility and ranking for specific keywords?",
+        "options": [
+        "Keyword optimization",
+        "On-page SEO",
+        "Technical SEO",
+        "Content syndication"
+        ],
+        "answer": "Keyword optimization"
+    },
+    {
+        "question": "Which of the following is an example of a conversion metric in digital marketing?",
+        "options": [
+        "Number of website visitors",
+        "Conversion rate",
+        "Time spent on social media",
+        "Number of blog posts"
+        ],
+        "answer": "Conversion rate"
+    },
+    {
+        "question": "What is the purpose of search engine optimization (SEO) in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To improve search engine rankings"
+    },
+    {
+        "question": "Which of the following is an example of earned media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Social media posts"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's content and structure for better search engine visibility?",
+        "options": [
+        "On-page SEO",
+        "Off-page SEO",
+        "Technical SEO",
+        "Content marketing"
+        ],
+        "answer": "On-page SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of a social media marketing campaign?",
+        "options": [
+        "Engagement rate",
+        "Number of website visitors",
+        "Website traffic volume",
+        "Number of blog comments"
+        ],
+        "answer": "Engagement rate"
+    },
+    {
+        "question": "What is the purpose of content marketing in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting specific demographics or characteristics of an audience?",
+        "options": [
+        "Demographic targeting",
+        "Behavioral targeting",
+        "Contextual targeting",
+        "Geographic targeting"
+        ],
+        "answer": "Demographic targeting"
+    },
+    {
+        "question": "Which of the following is an example of an engagement metric in digital marketing?",
+        "options": [
+        "Number of social media followers",
+        "Average session duration",
+        "Customer acquisition cost (CAC)",
+        "Number of completed purchases"
+        ],
+        "answer": "Average session duration"
+    },
+    {
+        "question": "What is the purpose of email marketing in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To automate email marketing campaigns",
+        "To track website analytics",
+        "To manage customer data and interactions"
+        ],
+        "answer": "To automate email marketing campaigns"
+    },
+    {
+        "question": "What is the term used to describe the practice of delivering personalized content to users based on their location?",
+        "options": [
+        "Geographic targeting",
+        "Local search optimization",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "Geographic targeting"
+    },
+    {
+        "question": "Which of the following is an example of a conversion metric in digital marketing?",
+        "options": [
+        "Number of website visitors",
+        "Conversion rate",
+        "Time spent on social media",
+        "Number of blog posts"
+        ],
+        "answer": "Conversion rate"
+    },
+    {
+        "question": "What is the purpose of pay-per-click (PPC) advertising in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "Which of the following is an example of owned media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Email newsletters"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's technical aspects to improve search engine visibility?",
+        "options": [
+        "Technical SEO",
+        "On-page SEO",
+        "Off-page SEO",
+        "Content marketing"
+        ],
+        "answer": "Technical SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of a content marketing strategy?",
+        "options": [
+        "Conversion rate",
+        "Number of website visitors",
+        "Website traffic volume",
+        "Number of social media followers"
+        ],
+        "answer": "Conversion rate"
+    },
+    {
+        "question": "What is the purpose of affiliate marketing in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To generate immediate sales"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting individuals based on the context of the content they are consuming?",
+        "options": [
+        "Contextual targeting",
+        "Demographic targeting",
+        "Behavioral targeting",
+        "Geographic targeting"
+        ],
+        "answer": "Contextual targeting"
+    },
+    {
+        "question": "Which of the following is an example of a brand awareness metric in digital marketing?",
+        "options": [
+        "Number of completed purchases",
+        "Customer lifetime value (CLV)",
+        "Customer acquisition cost (CAC)",
+        "Number of social media followers"
+        ],
+        "answer": "Number of social media followers"
+    },
+    {
+        "question": "What is the purpose of social listening in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To automate email marketing campaigns",
+        "To track website analytics",
+        "To monitor brand mentions and customer sentiments"
+        ],
+        "answer": "To monitor brand mentions and customer sentiments"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing website content to appear in local search results?",
+        "options": [
+        "Local search optimization",
+        "Geographic targeting",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "Local search optimization"
+    },
+    {
+        "question": "Which of the following is an example of a lead generation metric in digital marketing?",
+        "options": [
+        "Average session duration",
+        "Conversion rate",
+        "Time spent on social media",
+        "Number of blog posts"
+        ],
+        "answer": "Conversion rate"
+    },
+    {
+        "question": "What is the purpose of content syndication in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To distribute content to a wider audience"
+        ],
+        "answer": "To distribute content to a wider audience"
+    },
+    {
+        "question": "Which of the following is an example of paid media in digital marketing?",
+        "options": [
+        "Social media posts",
+        "Email newsletters",
+        "Website banners",
+        "Organic search results"
+        ],
+        "answer": "Website banners"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's authority and reputation through external factors?",
+        "options": [
+        "Off-page SEO",
+        "On-page SEO",
+        "Technical SEO",
+        "Content marketing"
+        ],
+        "answer": "Off-page SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of an email marketing campaign?",
+        "options": [
+        "Conversion rate",
+        "Number of website visitors",
+        "Website traffic volume",
+        "Number of social media followers"
+        ],
+        "answer": "Conversion rate"
+    },
+    {
+        "question": "What is the purpose of influencer marketing in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To build brand awareness"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting individuals based on their online behaviors and preferences?",
+        "options": [
+        "Behavioral targeting",
+        "Contextual targeting",
+        "Demographic targeting",
+        "Geographic targeting"
+        ],
+        "answer": "Behavioral targeting"
+    },
+    {
+        "question": "Which of the following is an example of a customer retention metric in digital marketing?",
+        "options": [
+        "Customer acquisition cost (CAC)",
+        "Conversion rate",
+        "Customer lifetime value (CLV)",
+        "Number of blog comments"
+        ],
+        "answer": "Customer lifetime value (CLV)"
+    },
+    {
+        "question": "What is the purpose of marketing automation in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To automate email marketing campaigns",
+        "To track website analytics",
+        "To optimize paid advertising campaigns"
+        ],
+        "answer": "To automate email marketing campaigns"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting individuals based on their geographic location?",
+        "options": [
+        "Geographic targeting",
+        "Local search optimization",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "Geographic targeting"
+    },
+    {
+        "question": "Which of the following is an example of a customer acquisition metric in digital marketing?",
+        "options": [
+        "Average session duration",
+        "Conversion rate",
+        "Time spent on social media",
+        "Number of website visitors"
+        ],
+        "answer": "Number of website visitors"
+    },
+    {
+        "question": "What is the purpose of A/B testing in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To test and optimize marketing campaigns"
+        ],
+        "answer": "To test and optimize marketing campaigns"
+    },
+    {
+        "question": "Which of the following is an example of earned media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Social media posts"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's content and structure to improve search engine rankings?",
+        "options": [
+        "On-page SEO",
+        "Technical SEO",
+        "Off-page SEO",
+        "Content marketing"
+        ],
+        "answer": "On-page SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of a social media marketing campaign?",
+        "options": [
+        "Conversion rate",
+        "Number of website visitors",
+        "Engagement rate",
+        "Number of email subscribers"
+        ],
+        "answer": "Engagement rate"
+    },
+    {
+        "question": "What is the purpose of remarketing in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting individuals based on their demographic information?",
+        "options": [
+        "Demographic targeting",
+        "Behavioral targeting",
+        "Contextual targeting",
+        "Geographic targeting"
+        ],
+        "answer": "Demographic targeting"
+    },
+    {
+        "question": "Which of the following is an example of a customer engagement metric in digital marketing?",
+        "options": [
+        "Conversion rate",
+        "Bounce rate",
+        "Customer lifetime value (CLV)",
+        "Number of social media followers"
+        ],
+        "answer": "Bounce rate"
+    },
+    {
+        "question": "What is the purpose of marketing analytics in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To automate email marketing campaigns",
+        "To track website analytics",
+        "To optimize paid advertising campaigns"
+        ],
+        "answer": "To track website analytics"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting individuals based on their search queries and keywords?",
+        "options": [
+        "Keyword research",
+        "Geographic targeting",
+        "Local search optimization",
+        "Content syndication"
+        ],
+        "answer": "Keyword research"
+    },
+    {
+        "question": "Which of the following is an example of a customer satisfaction metric in digital marketing?",
+        "options": [
+        "Customer acquisition cost (CAC)",
+        "Conversion rate",
+        "Net Promoter Score (NPS)",
+        "Number of blog comments"
+        ],
+        "answer": "Net Promoter Score (NPS)"
+    },
+    {
+        "question": "What is the purpose of call-to-action (CTA) in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To improve search engine rankings"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "Which of the following is an example of owned media in digital marketing?",
+        "options": [
+        "Paid advertisements",
+        "Social media posts",
+        "Email newsletters",
+        "Website banners"
+        ],
+        "answer": "Email newsletters"
+    },
+    {
+        "question": "What is the term used to describe the practice of optimizing a website's technical aspects for better search engine visibility?",
+        "options": [
+        "Technical SEO",
+        "On-page SEO",
+        "Off-page SEO",
+        "Content marketing"
+        ],
+        "answer": "Technical SEO"
+    },
+    {
+        "question": "Which of the following is a key metric in analyzing the performance of a content marketing campaign?",
+        "options": [
+        "Conversion rate",
+        "Number of website visitors",
+        "Average session duration",
+        "Number of email subscribers"
+        ],
+        "answer": "Average session duration"
+    },
+    {
+        "question": "What is the purpose of social media advertising in digital marketing?",
+        "options": [
+        "To generate immediate sales",
+        "To build brand awareness",
+        "To capture leads or encourage conversions",
+        "To test and optimize marketing campaigns"
+        ],
+        "answer": "To capture leads or encourage conversions"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting individuals based on their current context and environment?",
+        "options": [
+        "Contextual targeting",
+        "Demographic targeting",
+        "Behavioral targeting",
+        "Geographic targeting"
+        ],
+        "answer": "Contextual targeting"
+    },
+    {
+        "question": "Which of the following is an example of a customer loyalty metric in digital marketing?",
+        "options": [
+        "Customer acquisition cost (CAC)",
+        "Conversion rate",
+        "Customer lifetime value (CLV)",
+        "Number of social media followers"
+        ],
+        "answer": "Customer lifetime value (CLV)"
+    },
+    {
+        "question": "What is the purpose of marketing attribution in digital marketing?",
+        "options": [
+        "To manage social media accounts",
+        "To automate email marketing campaigns",
+        "To track website analytics",
+        "To measure the impact of marketing efforts"
+        ],
+        "answer": "To measure the impact of marketing efforts"
+    },
+    {
+        "question": "What is the term used to describe the practice of targeting individuals based on their physical location?",
+        "options": [
+        "Geographic targeting",
+        "Local search optimization",
+        "Keyword research",
+        "Content syndication"
+        ],
+        "answer": "Geographic targeting"
+    },
+    {
+        "question": "Which of the following is an example of a customer advocacy metric in digital marketing?",
+        "options": [
+        "Conversion rate",
+        "Bounce rate",
+        "Net Promoter Score (NPS)",
+        "Number of blog comments"
+        ],
+        "answer": "Net Promoter Score (NPS)"
+    }      
+]
+  
