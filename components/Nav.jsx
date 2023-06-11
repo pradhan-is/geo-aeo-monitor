@@ -83,6 +83,16 @@ const Nav = () => {
                   <a className="nav-link">{CONFIG.STATIC_CONTENT.BLOG}</a>
                 </Link>
               </li>
+
+              <li
+                className={
+                  router.pathname == "/quiz" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/quiz">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.QUIZ}</a>
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

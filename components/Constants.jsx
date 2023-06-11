@@ -17,8 +17,8 @@ const CONFIG = {
         "META_TITLE":"Santosh | Blogs"
     },
     CATEGORY_NAMES: {
-        "PRODUCT_MANAGEMENT": "Product Management",
-        "HUMAN_TECHNOLOGY": "Human & Technology",
+        "DIGITAL_MARKETING": "Digital Marketing",
+        "MY_STORY": "My Story",
     },
     CONTENT_CATEGORIES: [
         {
@@ -33,6 +33,7 @@ const CONFIG = {
     STATIC_CONTENT: {
         "BLOG": "Blog",
         "HOME": "Home",
+        "QUIZ": "Quiz",
         "BIO": "About Us",
         "SERVICES": "Services",
         "NEWS_LETTER_SUBSCRIBE": "Subscribe to Newsletter",
