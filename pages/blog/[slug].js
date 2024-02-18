@@ -40,7 +40,6 @@ export const getStaticPaths = async () => {
         slug: filename.split('.')[0]
       }
     })
-    console.log(posts);
 
     const { data: frontMatter, content } = matter(markdownWithMeta)
     const mdxSource = await serialize(content)

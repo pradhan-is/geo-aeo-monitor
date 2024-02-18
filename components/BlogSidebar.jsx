@@ -22,7 +22,6 @@ export default function BlogSidebar({ posts, popularArticles }) {
       setDisplayPosts(posts);
       return;
     }
-    console.log(category);
     setDisplayPosts(
       posts.filter((post) => {
         return post.frontMatter.category == category;

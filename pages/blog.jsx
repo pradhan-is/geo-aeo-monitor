@@ -28,7 +28,6 @@ export default function BlogPage({ posts, popularArticles }) {
       setDisplayPosts(posts);
       return;
     }
-    console.log(category);
     setDisplayPosts(
       posts.filter((post) => {
         return post.frontMatter.category == category;

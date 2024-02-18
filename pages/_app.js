@@ -16,6 +16,7 @@ function MyApp({ Component, pageProps }) {
   return (
     <>
       <Script type="text/javascript" src="/js/bootstrap.js"></Script>
+      <Script type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-T9F3FZW"></Script>
       <Script type="text/javascript" src="/js/gtm.js"></Script>
       <Head>
         <title>{CONFIG.APP_NAME}</title>
