@@ -1,16 +1,18 @@
 const CONFIG = {
     "APP_NAME": "Santosh",
     "APP_LOGO_BRAND": "Santosh",
-    "APP_COPYRIGHT": "© 2020 Copyright: santoshpradhan.com",
+    "NAV_HEADER": "< skp.is />",
+    "APP_COPYRIGHT": "© 2020 Copyright: skp.is",
     "CONTACT_PHONE_1": "",
     "CONTACT_EMAIL_1": "ipradhansk@gmail.com",
     "META_OG_SITENAME": "Santosh Pradhan",
     "META_OG_TYPE_WEBSITE": "Website",
     "META_OG_TYPE_ARTICLE": "article",
-    "HOST_URL":"https://www.santoshpradhan.com/",
+    "HOST_URL":"https://www.skp.is/",
     "HOME_PAGE": {
         "META_DESCRIPTION":"All about Technology and Product. Passionate about solving Customer problems with Engineering.",
-        "META_TITLE":"Santosh Pradhan"
+        "META_TITLE":"Santosh Pradhan",
+        "HERO_TITLE":"Digital Marketing Technology"
     },
     "BLOGS_PAGE": {
         "META_DESCRIPTION":"Blog about technology, product and business",

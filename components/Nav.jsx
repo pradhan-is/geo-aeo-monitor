@@ -36,7 +36,7 @@ const Nav = () => {
       <nav id="navbar_top" className="navbar navbar-expand-lg navbar-light">
         <div className="container">
           <Link className="navbar-brand" href={'/'} passHref key={0}>
-            <a className="navbar-brand-link">Hello!</a>
+            <a className="navbar-brand-link">{CONFIG.NAV_HEADER}</a>
             {/* <Logo/> */}
           </Link>
 

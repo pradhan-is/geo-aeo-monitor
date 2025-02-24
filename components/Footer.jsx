@@ -98,15 +98,13 @@ const Footer = ({ text }) => {
   <div className="container">
     <div className="row gy-4">
       <div className="col-lg-5 col-md-12 footer-info">
-        <Link href="/" className="logo d-flex align-items-center">
-          <a className="nav-link">Santosh Pradhan</a>
+        <Link href="/" className="logo d-flex align-items-left">
+          <a className="nav-link">Santosh KP</a>
         </Link>
         {/* <p>Connect with me on Social Media.</p> */}
         <div className="social-links mt-3">
-          <a href="https://www.twitter.com/ipradhansk" className="twitter" target="_blank" rel="noreferrer"><i className="bi bi-twitter"></i></a>
-          <a href="https://www.facebook.com/ipradhansk" className="facebook" target="_blank" rel="noreferrer"><i className="bi bi-facebook"></i></a>
-          <a href="https://www.instagram.com/ipradhansk" className="instagram" target="_blank" rel="noreferrer"><i className="bi bi-instagram"></i></a>
-          <a href="https://www.linkedin.com/in/ipradhansk" className="linkedin" target="_blank" rel="noreferrer"><i className="bi bi-linkedin"></i></a>
+          <a href="https://www.twitter.com/ipradhans" className="twitter" target="_blank" rel="noreferrer"><i className="bi bi-twitter"></i></a>
+          <a href="https://www.linkedin.com/in/ipradhans" className="linkedin" target="_blank" rel="noreferrer"><i className="bi bi-linkedin"></i></a>
         </div>
       </div>
 
@@ -123,45 +121,10 @@ const Footer = ({ text }) => {
         </Link> */}
       </div>
 
-      {/* <div className="col-lg-2 col-6 footer-links">
-        <h4>Our Services</h4>
-        <ul>
-          <li><i className="bi bi-chevron-right"></i> 
-            <Link href="/services">
-              <a className="nav-link">Web Design</a>
-            </Link>
-          </li>
-          <li><i className="bi bi-chevron-right"></i> 
-            <Link href="/services">
-              <a className="nav-link">Web Development</a>
-            </Link>
-          </li>
-          <li><i className="bi bi-chevron-right"></i> 
-            <Link href="/services">
-              <a className="nav-link">App Development</a>
-            </Link>
-          </li>
-          <li><i className="bi bi-chevron-right"></i> 
-            <Link href="/services">
-              <a className="nav-link">Product Management</a>
-            </Link>
-          </li>
-          <li><i className="bi bi-chevron-right"></i> 
-            <Link href="/services">
-              <a className="nav-link">Marketing</a>
-            </Link>
-          </li>
-        </ul>
-      </div> */}
-
       <div className="col-lg-3 col-md-12 footer-contact text-center text-md-start">
         <h4>Contact Me</h4>
         <p>
-          {/* Lavanya <br/>
-          Bhubaneswar, ODISHA 754025<br/>
-          India <br/><br/> */}
-          {/* <strong>Phone:</strong> {CONFIG.CONTACT_PHONE_1}<br/> */}
-          <strong>Email:</strong> ipradhansk@gmail.com<br/>
+          <strong>Email:</strong> who@skp.is<br/>
         </p>
 
       </div>

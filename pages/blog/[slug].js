@@ -69,8 +69,8 @@ const PostPage = ({ frontMatter: {
           <meta name="viewport" content="initial-scale=1.0, width=device-width" />
           <meta name="description" content={metaDescription}></meta>
           <meta name="keywords" content={metaKeywords}></meta>
-          <meta property="og:image" content={`https://www.santoshpradhan.com${thumbnailUrl}`}></meta>
-          <meta property="og:image:secure_url" content={`https://www.santoshpradhan.com${thumbnailUrl}`}></meta>
+          <meta property="og:image" content={`https://www.skp.is${thumbnailUrl}`}></meta>
+          <meta property="og:image:secure_url" content={`https://www.skp.is${thumbnailUrl}`}></meta>
           <meta property="og:image:width" content="800"></meta>
           <meta property="og:image:height" content="450"></meta>
           {tags.map(tag => {
@@ -91,7 +91,7 @@ const PostPage = ({ frontMatter: {
           <meta property="article:modified_time" content={modifiedTime}></meta>
           <meta property="og:updated_time" content={updatedTime}></meta>
           <meta name="robots" content="index, follow"></meta>
-          <link rel="canonical" href={`https://www.santoshpradhan.com${router.asPath}`}></link>
+          <link rel="canonical" href={`https://www.skp.is${router.asPath}`}></link>
         </Head>
         <section id="blog" className="blog blog-section">
       <div className="container" data-aos="fade-up">
