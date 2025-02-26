@@ -1,0 +1,10 @@
+.news-header h1 {
+    color: #012970;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+    text-decoration: underline tomato;
+    text-decoration-line: underline;
+    text-decoration-color: #90C3C8;
+    text-decoration-thickness: 4px;
+}

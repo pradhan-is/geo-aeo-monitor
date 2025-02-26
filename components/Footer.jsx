@@ -99,7 +99,7 @@ const Footer = ({ text }) => {
     <div className="row gy-4">
       <div className="col-lg-5 col-md-12 footer-info">
         <Link href="/" className="logo d-flex align-items-left">
-          <a className="nav-link">Santosh KP</a>
+          <a>Santosh KP</a>
         </Link>
         {/* <p>Connect with me on Social Media.</p> */}
         <div className="social-links mt-3">

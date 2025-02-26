@@ -1,15 +1,22 @@
 import Head from 'next/head'
-import About from '../components/About'
-import Values from '../components/Values'
-import Timeline from '../components/Timeline'
 import CONFIG from '../components/Constants'
-import Link from 'next/link'
+import Hero from '../components/Hero'
+import HomeMasterLayout from '../components/HomeMasterLayout'
 import { useState } from "react"
 import useLocalStorage from "../components/LocalStorage"
-import Hero from '../components/Hero'
 
 export default function Home({ posts, popularArticles }) {
-  
+  const [localFullName, setLocalFullName] = useLocalStorage("fullName", "")
+  const [localInterest, setLocalInterest] = useLocalStorage("interest", "")
+  const [userFullName, setUserFullName] = useState(localFullName);
+  const [userInterest, setUserInterest] = useState(localInterest);
+
+  // When user submits the form, save the favorite number to the local storage
+  const saveToLocalStorage = e => {
+    e.preventDefault()
+    setLocalFullName(userFullName)
+    setLocalInterest(userInterest ? userInterest : 'martech')
+  }
 
   return (
     <>
@@ -27,10 +34,15 @@ export default function Home({ posts, popularArticles }) {
         <meta property="og:locale" content="en_US"></meta>
         <link rel="canonical" href={CONFIG.HOST_URL}></link>
       </Head>
-    < Hero />
-    {/* <About />
-    <Values />
-    <Timeline /> */}
+      < Hero 
+        userFullName={userFullName} 
+        userInterest={userInterest}
+        saveToLocalStorage={saveToLocalStorage} 
+        localFullName={localFullName}
+        localInterest={localInterest}
+        setUserFullName={setUserFullName} 
+        setUserInterest={setUserInterest} />
+      < HomeMasterLayout userFullName={userFullName} userInterest={userInterest} />
     </>
   )
 }

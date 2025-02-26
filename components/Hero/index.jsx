@@ -1,20 +1,10 @@
 import { useState } from "react"
-import useLocalStorage from "../components/LocalStorage"
+import useLocalStorage from "../LocalStorage"
 import Link from 'next/link'
-import CONFIG from './Constants'
+import CONFIG from '../Constants'
 
-const About = ({}) => {
-  const [localFullName, setLocalFullName] = useLocalStorage("fullName", "")
-  const [localInterest, setLocalInterest] = useLocalStorage("interest", "")
-  const [userFullName, setUserFullName] = useState(localFullName);
-  const [userInterest, setUserInterest] = useState(localInterest);
-
-  // When user submits the form, save the favorite number to the local storage
-  const saveToLocalStorage = e => {
-    e.preventDefault()
-    setLocalFullName(userFullName)
-    setLocalInterest(userInterest ? userInterest : 'martech')
-  }
+const Hero = ({ userFullName, userInterest, setUserFullName, 
+  setUserInterest, localFullName, localInterest, saveToLocalStorage }) => {
   return (
     <section id="hero" className="hero d-flex align-items-center">
       <div className="container">
@@ -76,7 +66,7 @@ const About = ({}) => {
                   <select name="persona" id="persona" className='hero-input-select' value={userInterest}  onChange={e => setUserInterest(e.target.value)}>
                     <option value="martech">Martech Enthusiast</option>
                     <option value="recruitment">Recruiter</option>
-                    <option value="casual">Casual browser</option>
+                    <option value="casual">Casual Browser</option>
                   </select>
                 </h3>
                 <div data-aos="fade-up" data-aos-delay="600">
@@ -96,4 +86,4 @@ const About = ({}) => {
     </section>
     )
 }
-export default About
+export default Hero
