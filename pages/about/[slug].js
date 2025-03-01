@@ -7,9 +7,9 @@ import path from 'path'
 import matter from 'gray-matter'
 import SyntaxHighlighter from 'react-syntax-highlighter'
 import BlogSidebar from '../../components/BlogSidebar.jsx'
-import CONFIG from '../../components/Constants'
-import AUTHORS from '../../components/Authors'
-import H2 from '../../components/Blog/H2'
+import CONFIG from '../../components/Constants.jsx'
+import AUTHORS from '../../components/Authors.jsx'
+import H2 from '../../components/Blog/H2.jsx'
 
 export const getStaticPaths = async () => {
     const files = fs.readdirSync(path.join('posts'))

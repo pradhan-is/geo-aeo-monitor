@@ -54,7 +54,7 @@ const Nav = () => {
             <ul className="navbar-nav ms-auto">
               {" "}
               {/* add className for right float: ms-auto */}
-              <li
+              {/* <li
                 className={
                   router.pathname == "/" ? "nav-item active" : "nav-item"
                 }
@@ -62,7 +62,7 @@ const Nav = () => {
                 <Link href="/">
                   <a className="nav-link">{CONFIG.STATIC_CONTENT.HOME}</a>
                 </Link>
-              </li>
+              </li> */}
 
               {/* <li
                 className={
@@ -76,21 +76,71 @@ const Nav = () => {
 
               <li
                 className={
-                  router.pathname == "/blog" ? "nav-item active" : "nav-item"
+                  router.pathname == "/architecture" ? "nav-item active" : "nav-item"
                 }
               >
-                <Link href="/blog">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.BLOG}</a>
+                <Link href="/architecture">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.ARCHITECTURE}</a>
                 </Link>
               </li>
 
               <li
                 className={
-                  router.pathname == "/quiz" ? "nav-item active" : "nav-item"
+                  router.pathname == "/framework" ? "nav-item active" : "nav-item"
                 }
               >
-                <Link href="/quiz">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.QUIZ}</a>
+                <Link href="/framework">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.FRAMEWORKS}</a>
+                </Link>
+              </li>
+
+              <li
+                className={
+                  router.pathname == "/technology" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/technology">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.TECHNOLOGY}</a>
+                </Link>
+              </li>
+
+              <li
+                className={
+                  router.pathname == "/trend" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/trend">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.TREMDS}</a>
+                </Link>
+              </li>
+
+              <li
+                className={
+                  router.pathname == "/poc" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/poc">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.POC}</a>
+                </Link>
+              </li>
+
+              {/* <li
+                className={
+                  router.pathname == "/blog" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/blog">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.WHITE_PAPERS}</a>
+                </Link>
+              </li> */}
+
+              <li
+                className={
+                  router.pathname == "/about" ? "nav-item active" : "nav-item"
+                }
+              >
+                <Link href="/about">
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT.ABOUT_ME}</a>
                 </Link>
               </li>
             </ul>

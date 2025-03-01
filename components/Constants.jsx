@@ -34,6 +34,13 @@ const CONFIG = {
     ],
     STATIC_CONTENT: {
         "BLOG": "Blog",
+        "ARCHITECTURE": "Architecture",
+        "FRAMEWORKS": "Frameworks",
+        "TECHNOLOGY": "Technology",
+        "TREMDS": "Trends",
+        "POC": "PoCs",
+        "WHITE_PAPERS": "Whitepapers",
+        "ABOUT_ME": "About Me",
         "HOME": "Home",
         "QUIZ": "Quiz",
         "BIO": "About Us",

@@ -1,7 +1,5 @@
-import { useState } from "react"
-import useLocalStorage from "../LocalStorage"
 import Link from 'next/link'
-import CONFIG from '../Constants'
+import CONFIG from '../../Constants'
 
 const Hero = ({ userFullName, userInterest, setUserFullName, 
   setUserInterest, localFullName, localInterest, saveToLocalStorage }) => {
@@ -14,15 +12,22 @@ const Hero = ({ userFullName, userInterest, setUserFullName,
             <h1 data-aos="fade-up">{CONFIG.HOME_PAGE.HERO_TITLE}</h1>
             
             <div className="hash-tag">
-              <Link href="/blog/" >
+              <Link href="#solution-architecture" >
                 <a className="">#architecture</a>
               </Link>
-              <Link href="/blog/" >
-                <a className="">#frameworks</a>
+              <Link href="#frameworks" >
+                <a className="">#framework</a>
               </Link>
-              <Link href="/blog/" >
+              <Link href="#technology-tools" >
                 <a className="">#technology</a>
               </Link>
+              <Link href="#technology-trends" >
+                <a className="">#trend</a>
+              </Link>
+              {/* <Link href="#technology-trends" >
+                <a className="">#proof-of-concept</a>
+              </Link> */}
+              and more...
             </div>
             <div className="hero-separator"></div>
             {localFullName ? 

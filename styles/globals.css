@@ -28,6 +28,9 @@ a {
   margin-left: 8px;
   transition: 0.3s;
 }
+.hero .hash-tag {
+  color: #012970;
+}
 .hero .hash-tag a {
   color: #012970;
   background: #eee;
@@ -35,6 +38,8 @@ a {
   margin-right: 12px;
   font-size: 1.25rem;
   border-radius: 8px;
+  margin-top: .4rem;
+  display: inline-block;
 }
 .hero .hash-tag a:hover {
   color: #fff;
@@ -48,7 +53,6 @@ a {
 .hero h1 {
   color: #012970;
   font-weight: bold;
-  margin-bottom: 12px;
 }
 .hero h3.hero-intro {
   font-size: 0.9rem;

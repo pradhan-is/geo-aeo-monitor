@@ -46,7 +46,7 @@ export default function BlogPage({ posts, popularArticles }) {
       <meta property="og:description" content={CONFIG.BLOGS_PAGE.META_DESCRIPTION}></meta>
       <meta property="og:type" content={CONFIG.META_OG_TYPE_WEBSITE}></meta>
       <meta property="og:site_name" content={CONFIG.META_OG_SITENAME}></meta>
-      <meta property="og:url" content={`${CONFIG.HOST_URL}/blog`}></meta>
+      <meta property="og:url" content={`${CONFIG.HOST_URL}/architecture`}></meta>
       <meta property="og:locale" content="en_US"></meta>
       <meta name="robots" content="index, follow"></meta>
       <link rel="canonical" href={CONFIG.HOST_URL}></link>
@@ -64,7 +64,7 @@ export default function BlogPage({ posts, popularArticles }) {
             : <></>}
 
           {displayPosts.map((post, index) => (
-            <Link href={'/blog/' + post.slug} passHref key={index}>
+            <Link href={'/architecture/' + post.slug} passHref key={index}>
             <article className="entry" key={index}>
 
               <div className="entry-img">
@@ -72,7 +72,7 @@ export default function BlogPage({ posts, popularArticles }) {
               </div>
 
               <h2 className="entry-title">
-                <a href={'/blog/' + post.slug}>{post.frontMatter.title}</a>
+                <a href={'/architecture/' + post.slug}>{post.frontMatter.title}</a>
               </h2>
 
               <div className="entry-meta">
@@ -89,7 +89,7 @@ export default function BlogPage({ posts, popularArticles }) {
                 {post.frontMatter.descriptionLine2}
                 </p>
                 <div className="read-more">
-                  <a href={'/blog/' + post.slug}>Read More</a>
+                  <a href={'/architecture/' + post.slug}>Read More</a>
                 </div>
               </div>
 

@@ -1,15 +1,20 @@
 import Head from 'next/head'
 import CONFIG from '../components/Constants'
-import Hero from '../components/Hero'
+import Hero from '../components/HomeMasterLayout/Hero'
 import HomeMasterLayout from '../components/HomeMasterLayout'
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import useLocalStorage from "../components/LocalStorage"
 
 export default function Home({ posts, popularArticles }) {
   const [localFullName, setLocalFullName] = useLocalStorage("fullName", "")
   const [localInterest, setLocalInterest] = useLocalStorage("interest", "")
-  const [userFullName, setUserFullName] = useState(localFullName);
-  const [userInterest, setUserInterest] = useState(localInterest);
+  const [userFullName, setUserFullName] = useState();
+  const [userInterest, setUserInterest] = useState();
+
+  useEffect(() => {
+    setUserFullName(localFullName);
+    setUserInterest(localInterest);
+  }, [localFullName, localInterest])
 
   // When user submits the form, save the favorite number to the local storage
   const saveToLocalStorage = e => {

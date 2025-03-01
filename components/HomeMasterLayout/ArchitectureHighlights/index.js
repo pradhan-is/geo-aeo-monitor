@@ -1,14 +1,15 @@
 import styles from './news.module.css'
-import ArticleCard from '../ArticleCard'
+import ArticleCard from '../../ArticleCard'
+import CONFIG from '../../Constants'
 
 const News = ({ text }) => {
     return (
-<section id="values" className="values">
+<section id="solution-architecture" className="solution-architecture">
 
   <div className="container" data-aos="fade-up">
 
     <header className={styles["news-header"]}>
-      <h1>Frameworks</h1>
+      <h1>{CONFIG.STATIC_CONTENT.ARCHITECTURE}</h1>
     </header>
 
     <div className="row gx-0">

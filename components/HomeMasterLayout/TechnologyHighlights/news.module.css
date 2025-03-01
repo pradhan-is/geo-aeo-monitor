@@ -7,4 +7,5 @@
     text-decoration-line: underline;
     text-decoration-color: #90C3C8;
     text-decoration-thickness: 4px;
+    text-underline-offset: 4px;
 }
