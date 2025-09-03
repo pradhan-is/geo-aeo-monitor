@@ -11,7 +11,7 @@ const CONFIG = {
     "HOST_URL":"https://www.skp.is/",
     "HOME_PAGE": {
         "META_DESCRIPTION":"All about Technology and Product. Passionate about solving Customer problems with Engineering.",
-        "META_TITLE":"Santosh Pradhan",
+        "META_TITLE":"Santosh Pradhan - Digital Marketing Technology Solutions Architect",
         "HERO_TITLE":"Digital Marketing Technology"
     },
     "BLOGS_PAGE": {
