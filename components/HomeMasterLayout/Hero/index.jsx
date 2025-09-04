@@ -8,21 +8,18 @@ const Hero = ({ userFullName, userInterest, setUserFullName,
       <div className="container">
         <div className="row">
           <div className="col-lg-12 d-flex flex-column justify-content-center">
-            <h2 data-aos="fade-up">Learn, Build & Scale</h2>
+            <h2 data-aos="fade-up">{CONFIG.HOME_PAGE.HERO_SLOGAN}</h2>
             <h1 data-aos="fade-up">{CONFIG.HOME_PAGE.HERO_TITLE}</h1>
             
             <div className="hash-tag">
               <Link href="#solution-architecture" >
-                <a className="">#architecture</a>
+                <a className="">✓ Customer Experience Strategy</a>
               </Link>
               <Link href="#frameworks" >
-                <a className="">#framework</a>
+                <a className="">✓ Marketing Technology Stack Optimization</a>
               </Link>
               <Link href="#technology-tools" >
-                <a className="">#technology</a>
-              </Link>
-              <Link href="#technology-trends" >
-                <a className="">#trend</a>
+                <a className="">✓ Digital Transformation</a>
               </Link>
               {/* <Link href="#technology-trends" >
                 <a className="">#proof-of-concept</a>
@@ -30,7 +27,20 @@ const Hero = ({ userFullName, userInterest, setUserFullName,
               and more...
             </div>
             <div className="hero-separator"></div>
-            {localFullName ? 
+            
+            <div data-aos="fade-up" data-aos-delay="600">
+                <span className="btn-get-started scrollto d-inline-flex align-items-center justify-content-center align-self-center" onClick={saveToLocalStorage}>
+                  <span>Free Consultation </span>
+                  <i className="bi bi-arrow-right"></i>
+                </span>
+                
+                <span className="btn-get-started secondary scrollto d-inline-flex align-items-center justify-content-center align-self-center" onClick={saveToLocalStorage}>
+                  <span>Services </span>
+                  <i className="bi bi-arrow-right"></i>
+                </span>
+            </div>
+
+            {/* {localFullName ? 
             <>
               <div className="hero-bubble left">
                 <h3 className="hero-intro">
@@ -65,8 +75,6 @@ const Hero = ({ userFullName, userInterest, setUserFullName,
                 <h3 className="hero-intro">My name is 
                   <input type='text' placeholder='your name' className='hero-input-text' 
                     value={userFullName} onChange={e => setUserFullName(e.target.value)}></input> 
-                  {/* & my email address is 
-                  <input type='text' placeholder='your email' className='hero-input-text'></input>  */}
                   . I am a 
                   <select name="persona" id="persona" className='hero-input-select' value={userInterest}  onChange={e => setUserInterest(e.target.value)}>
                     <option value="martech">Martech Enthusiast</option>
@@ -84,7 +92,7 @@ const Hero = ({ userFullName, userInterest, setUserFullName,
                 </div>
                 <div className="hero-warn">ℹ On click, your data is saved on your browser local storage. No data is stored on a server, or shared with third-party 😉</div>
               </div>
-              </>}
+              </>} */}
           </div>
         </div>
       </div>

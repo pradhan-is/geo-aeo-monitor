@@ -1,0 +1,59 @@
+.content {
+    background-color: #f6f9ff;
+    margin-bottom: 1rem;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 2px 12px 0px;
+    margin-top: 2rem;
+}
+.short-summary {
+    margin-left: 1rem;
+}
+/* @media (max-width: 480px) { 
+    .short-summary {
+        margin-left: 0;
+    }
+ } */
+.content .text-container {
+    padding: 1rem;
+}
+.content h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4154f1;
+    text-transform: uppercase;
+  }
+  .content h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #012970;
+  }
+  .content p {
+    margin: 15px 0 30px 0;
+    line-height: 24px;
+  }
+  .content .btn-read-more {
+    line-height: 0;
+    padding: 15px 40px;
+    border-radius: 4px;
+    transition: 0.5s;
+    color: #fff;
+    background: #4154f1;
+    box-shadow: 0px 5px 25px rgba(65, 84, 241, 0.3);
+  }
+  .content .btn-read-more span {
+    font-family: "Nunito", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .content .btn-read-more i {
+    margin-left: 5px;
+    font-size: 18px;
+    transition: 0.3s;
+  }
+  .content .btn-read-more:hover i {
+    transform: translateX(5px);
+  }
+
+  .card-img {
+    max-width: 12rem;
+  }

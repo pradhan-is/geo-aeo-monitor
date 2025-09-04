@@ -1,4 +1,7 @@
 import About from './About'
+import Services from './Services'
+import Contact from './Contact'
+import Certifications from './Certifications'
 import Values from "./Values"
 import Timeline from './Timeline'
 import News from "./News"
@@ -9,7 +12,11 @@ import TechnologyHighlights from './TechnologyHighlights';
 const HeroMasterLayout = ({ userFullName, userInterest }) => {
   return (
     <>
-        {(!userInterest) || userInterest != 'recruitment' ?
+      < About />
+      < Services />
+      < Certifications />
+      < Contact />
+        {/* {(!userInterest) || userInterest != 'recruitment' ?
         <>
             < ArchitectureHighlights />
             < FrameworkHighlights />
@@ -17,10 +24,9 @@ const HeroMasterLayout = ({ userFullName, userInterest }) => {
             < News />
         </>
         : <>
-            < About />
             < Values />
             < Timeline />
-        </>}
+        </>} */}
     </>
   )
 }

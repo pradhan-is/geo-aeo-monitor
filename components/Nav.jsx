@@ -60,7 +60,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.HOME}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].HOME}</a>
                 </Link>
               </li> */}
 
@@ -70,7 +70,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/services">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.SERVICES}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].SERVICES}</a>
                 </Link>
               </li> */}
 
@@ -80,7 +80,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/architecture">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.ARCHITECTURE}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].ARCHITECTURE}</a>
                 </Link>
               </li>
 
@@ -90,7 +90,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/framework">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.FRAMEWORKS}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].FRAMEWORKS}</a>
                 </Link>
               </li>
 
@@ -100,7 +100,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/technology">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.TECHNOLOGY}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].TECHNOLOGY}</a>
                 </Link>
               </li>
 
@@ -110,7 +110,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/trend">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.TREMDS}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].TREMDS}</a>
                 </Link>
               </li>
 
@@ -120,7 +120,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/poc">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.POC}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].POC}</a>
                 </Link>
               </li>
 
@@ -130,7 +130,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/blog">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.WHITE_PAPERS}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].WHITE_PAPERS}</a>
                 </Link>
               </li> */}
 
@@ -140,7 +140,7 @@ const Nav = () => {
                 }
               >
                 <Link href="/about">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT.ABOUT_ME}</a>
+                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].ABOUT_ME}</a>
                 </Link>
               </li>
             </ul>

@@ -9,7 +9,7 @@ const News = ({ text }) => {
   <div className="container" data-aos="fade-up">
 
     <header className={styles["news-header"]}>
-      <h1>{CONFIG.STATIC_CONTENT.TECHNOLOGY}</h1>
+      <h1>{CONFIG.STATIC_CONTENT["en"].TECHNOLOGY}</h1>
     </header>
 
     <div className="row gx-0">

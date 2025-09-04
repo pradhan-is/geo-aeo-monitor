@@ -38,6 +38,9 @@ export default function Home({ posts, popularArticles }) {
         <meta name="robots" content="index, follow"></meta>
         <meta property="og:locale" content="en_US"></meta>
         <link rel="canonical" href={CONFIG.HOST_URL}></link>
+        <script type="application/ld+json">
+          {JSON.stringify(CONFIG.HOME_SCHEMA)}
+        </script>
       </Head>
       < Hero 
         userFullName={userFullName} 
