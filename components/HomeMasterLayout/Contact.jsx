@@ -8,7 +8,7 @@ const Contact = ({ text }) => {
       <div className="container" data-aos="fade-up">
         <div className="row gx-0">
           <h2>Get in Touch</h2>
-          <p>Ready to transform your marketing technology? Let's discuss your project.</p>
+          <p>Ready to transform your marketing technology? Lets discuss your project.</p>
           <div className="col-lg-6 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200">
             <div className='contact-name'>Santosh Pradhan
               <a href="mailto:hello@skp.is" className="envelope" target="_blank" rel="noreferrer"><i className="bi bi-envelope-fill"></i></a>

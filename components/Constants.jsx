@@ -51,6 +51,7 @@ const CONFIG = {
             "NEWS_LETTER_BENEFITS": "Get access to most recent blogs and tips.",
             "SERVICES": [
                 {
+                    "id": "1",
                     "category": "Strategy",
                     "service": "Customer Experience",
                     "desciption":"Design and implement customer experience strategies that drive engagement and conversion across all touchpoints.",
@@ -60,6 +61,7 @@ const CONFIG = {
                         "Data management and segmentation"
                     ]
                 },{
+                    "id": "2",
                     "category": "Optimization",
                     "service": "MarTech Stack Optimization",
                     "desciption":"Audit, optimize, and integrate your marketing technology stack for maximum efficiency and ROI.",
@@ -69,6 +71,7 @@ const CONFIG = {
                         "Performance measurement"
                     ]
                 },{
+                    "id": "3",
                     "category": "Transformation",
                     "service": "Digital Transformation",
                     "desciption":"Guide your organization through digital transformation initiatives with focus on marketing technology and processes.",
@@ -84,6 +87,7 @@ const CONFIG = {
             ],
             "CERTIFICATIONS": [
                 {
+                    "id": "1",
                     "provider": "Salesforce",
                     "technology": "Marketing Cloud",
                     "items": [
@@ -93,6 +97,7 @@ const CONFIG = {
                         "Marketing Cloud Developer"
                     ]
                 },{
+                    "id": "2",
                     "provider": "Salesforce",
                     "technology": "Core Platform",
                     "items": [
@@ -100,6 +105,7 @@ const CONFIG = {
                         "System Architect"
                     ]
                 },{
+                    "id": "3",
                     "provider": "Salesforce",
                     "technology": "Consulting & Analytics",
                     "items": [

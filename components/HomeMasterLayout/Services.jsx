@@ -9,7 +9,7 @@ const Services = ({ text }) => {
         <div className="row gx-0">
           <h2>Services</h2>
           {SERVICES ? SERVICES.map((service) => (
-            <div className="col-lg-4 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200">
+            <div className="col-lg-4 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200" key={service.id}>
               <ServiceCard service={service} />
             </div>
           )) : <></>}

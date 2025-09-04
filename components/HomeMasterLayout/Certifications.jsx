@@ -12,14 +12,14 @@ const Certifications = ({ text }) => {
           <h2>Certifications & Recognitions</h2>
           <h3>Certifications</h3>
           {CERTIFICATIONS ? CERTIFICATIONS.map((certification) => (
-            <div className="col-lg-4 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200">
+            <div className="col-lg-4 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200" key={certification.id}>
               <CertificationCard certification={certification} />
             </div>
           )) : <></>}
         </div>
         <h3>Recognitions</h3>
           {RECOGNITIONS ? RECOGNITIONS.map((recognition) => (
-            <div className="col-lg-4 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200">
+            <div className="col-lg-4 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200" key={recognition}>
               🏆 {recognition} <br/>
             </div>
           )) : <></>}
