@@ -138,8 +138,7 @@ const CONFIG = {
             { "@type": "EducationalOccupationalCredential", "name": "Salesforce Marketing Cloud Champion", "dateCreated": "2020", "expires": "2022" },
             { "@type": "EducationalOccupationalCredential", "name": "Salesforce Certified Marketing Cloud Consultant" }
         ],
-        "knowsAbout": ["Marketing Technology", "Salesforce", "Salesforce Marketing Cloud", "Customer Experience", "Digital Transformation", "Marketing Automation"],
-        "areaServed": [{ "@type": "City", "name": "Munich" }, { "@type": "State", "name": "Bavaria" }, { "@type": "Country", "name": "Germany" }]
+        "knowsAbout": ["Marketing Technology", "Salesforce", "Salesforce Marketing Cloud", "Customer Experience", "Digital Transformation", "Marketing Automation"]
     }
 }
 export default CONFIG
