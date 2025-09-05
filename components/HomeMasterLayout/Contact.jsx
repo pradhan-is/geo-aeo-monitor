@@ -18,7 +18,7 @@ const Contact = ({ text }) => {
             <div className='contact-location'>📍 Munich, Germany</div>
           </div>
           <div className="col-lg-6 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200">
-            1
+            
           </div>
         </div>
       </div>
