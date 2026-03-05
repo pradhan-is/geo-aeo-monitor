@@ -1,14 +1,14 @@
 const CONFIG = {
     "APP_NAME": "Santosh",
     "APP_LOGO_BRAND": "Santosh",
-    "NAV_HEADER": "< skp.is />",
-    "APP_COPYRIGHT": "© 2020 Copyright: skp.is",
+    "NAV_HEADER": "< pradhan.is />",
+    "APP_COPYRIGHT": "© 2020 Copyright: pradhan.is",
     "CONTACT_PHONE_1": "",
     "CONTACT_EMAIL_1": "ipradhansk@gmail.com",
     "META_OG_SITENAME": "Santosh Pradhan",
     "META_OG_TYPE_WEBSITE": "Website",
     "META_OG_TYPE_ARTICLE": "article",
-    "HOST_URL": "https://www.skp.is/",
+    "HOST_URL": "https://www.pradhan.is/",
     "HOME_PAGE": {
         "META_DESCRIPTION": "All about Technology and Product. Passionate about solving Customer problems with Engineering.",
         "META_TITLE": "Santosh Pradhan - Digital Marketing Technology Solutions Architect",
@@ -122,8 +122,8 @@ const CONFIG = {
         "alternateName": "Santosh Kumar Pradhan",
         "jobTitle": "Digital Marketing Technology (MarTech) Solutions Architect",
         "description": "MarTech Solutions Architect specializing in customer experience, digital marketing and digital transformation consulting.",
-        "url": "https://skp.is",
-        "email": "hello@skp.is",
+        "url": "https://pradhan.is",
+        "email": "hello@pradhan.is",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Munich",

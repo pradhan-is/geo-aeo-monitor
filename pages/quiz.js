@@ -14,7 +14,7 @@ export default function Quiz() {
         ></meta>
         <meta
           property="og:image"
-          content="https://www.skp.is/img/profile.png"
+          content="https://www.pradhan.is/img/profile.png"
         ></meta>
         <meta property="og:title" content={CONFIG.HOME_PAGE.META_TITLE}></meta>
         <meta

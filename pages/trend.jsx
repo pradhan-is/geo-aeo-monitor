@@ -41,7 +41,7 @@ export default function BlogPage({ posts, popularArticles }) {
       <title>{CONFIG.BLOGS_PAGE.META_TITLE}</title>
       <meta name="viewport" content="initial-scale=1.0, width=device-width" />
       <meta name="description" content={CONFIG.BLOGS_PAGE.META_DESCRIPTION}></meta>
-      <meta property="og:image" content="https://www.skp.is/img/values-1.png"></meta>
+      <meta property="og:image" content="https://www.pradhan.is/img/values-1.png"></meta>
       <meta property="og:title" content={CONFIG.BLOGS_PAGE.META_TITLE}></meta>
       <meta property="og:description" content={CONFIG.BLOGS_PAGE.META_DESCRIPTION}></meta>
       <meta property="og:type" content={CONFIG.META_OG_TYPE_WEBSITE}></meta>

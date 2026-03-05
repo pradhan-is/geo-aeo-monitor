@@ -124,7 +124,7 @@ const Footer = ({ text }) => {
       <div className="col-lg-3 col-md-12 footer-contact text-center text-md-start">
         <h4>Contact Me</h4>
         <p>
-          <strong>Email:</strong> who@skp.is<br/>
+          <strong>Email:</strong> who@pradhan.is<br/>
         </p>
 
       </div>

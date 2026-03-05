@@ -11,7 +11,7 @@ const Contact = ({ text }) => {
           <p>Ready to transform your marketing technology? Lets discuss your project.</p>
           <div className="col-lg-6 col-md-12 d-flex flex-column justify-content-top" data-aos="fade-up" data-aos-delay="200">
             <div className='contact-name'>Santosh Pradhan
-              <a href="mailto:hello@skp.is" className="envelope" target="_blank" rel="noreferrer"><i className="bi bi-envelope-fill"></i></a>
+              <a href="mailto:hello@pradhan.is" className="envelope" target="_blank" rel="noreferrer"><i className="bi bi-envelope-fill"></i></a>
               <a href="https://www.linkedin.com/in/ipradhans" className="linkedin" target="_blank" rel="noreferrer"><i className="bi bi-linkedin"></i></a>
             </div>
             <div className='contact-role'>MarTech Solutions Architect</div>

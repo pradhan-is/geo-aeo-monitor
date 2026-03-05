@@ -33,7 +33,7 @@ export default function DigitalMarketingBasicsQuiz() {
         <title>Digital Marketing Quiz</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <meta name="description" content={pageMeta.META_DESCRIPTION}></meta>
-        <meta property="og:image" content="https://www.skp.is/img/profile.png"></meta>
+        <meta property="og:image" content="https://www.pradhan.is/img/profile.png"></meta>
         <meta property="og:title" content={pageMeta.META_TITLE}></meta>
         <meta property="og:description" content={pageMeta.META_DESCRIPTION}></meta>
         <meta property="og:type" content={CONFIG.META_OG_TYPE_WEBSITE}></meta>

@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://www.skp.is
+Host: https://www.pradhan.is
 
 # Sitemaps
-Sitemap: https://www.skp.is/sitemap.xml
+Sitemap: https://www.pradhan.is/sitemap.xml

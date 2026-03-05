@@ -29,7 +29,7 @@ export default function Home({ posts, popularArticles }) {
         <title>{CONFIG.HOME_PAGE.META_TITLE}</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <meta name="description" content={CONFIG.HOME_PAGE.META_DESCRIPTION}></meta>
-        <meta property="og:image" content="https://www.skp.is/img/profile.png"></meta>
+        <meta property="og:image" content="https://www.pradhan.is/img/profile.png"></meta>
         <meta property="og:title" content={CONFIG.HOME_PAGE.META_TITLE}></meta>
         <meta property="og:description" content={CONFIG.HOME_PAGE.META_DESCRIPTION}></meta>
         <meta property="og:type" content={CONFIG.META_OG_TYPE_WEBSITE}></meta>

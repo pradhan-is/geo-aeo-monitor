@@ -1,4 +1,4 @@
-const siteUrl = 'https://www.skp.is';
+const siteUrl = 'https://www.pradhan.is';
 
 module.exports = {
     siteUrl,
