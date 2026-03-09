@@ -6,22 +6,6 @@ import { useState, useEffect } from "react"
 import useLocalStorage from "../components/LocalStorage"
 
 export default function Home({ posts, popularArticles }) {
-  const [localFullName, setLocalFullName] = useLocalStorage("fullName", "")
-  const [localInterest, setLocalInterest] = useLocalStorage("interest", "")
-  const [userFullName, setUserFullName] = useState();
-  const [userInterest, setUserInterest] = useState();
-
-  useEffect(() => {
-    setUserFullName(localFullName);
-    setUserInterest(localInterest);
-  }, [localFullName, localInterest])
-
-  // When user submits the form, save the favorite number to the local storage
-  const saveToLocalStorage = e => {
-    e.preventDefault()
-    setLocalFullName(userFullName)
-    setLocalInterest(userInterest ? userInterest : 'martech')
-  }
 
   return (
     <>
@@ -42,15 +26,8 @@ export default function Home({ posts, popularArticles }) {
           {JSON.stringify(CONFIG.HOME_SCHEMA)}
         </script>
       </Head>
-      < Hero 
-        userFullName={userFullName} 
-        userInterest={userInterest}
-        saveToLocalStorage={saveToLocalStorage} 
-        localFullName={localFullName}
-        localInterest={localInterest}
-        setUserFullName={setUserFullName} 
-        setUserInterest={setUserInterest} />
-      < HomeMasterLayout userFullName={userFullName} userInterest={userInterest} />
+      < Hero />
+      < HomeMasterLayout/>
     </>
   )
 }

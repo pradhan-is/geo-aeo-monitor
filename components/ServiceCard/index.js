@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import styles from './article-card.module.css'
 
 const ArticleCard = ({ service }) => {    // type can be 'highlight' or blank
@@ -14,6 +15,9 @@ const ArticleCard = ({ service }) => {    // type can be 'highlight' or blank
                     ))}
                     </ul>
                 : <></>}
+                <h3><Link href={service.url} target="_blank" rel="noopener noreferrer">
+                   → Download / Learn More
+                </Link></h3>
             </div>
         </div>
     </>

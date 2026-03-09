@@ -85,7 +85,7 @@ const PostPage = ({ frontMatter: {
           <meta property="og:url" content={`${CONFIG.HOST_URL}/blog`}></meta>
           <meta property="og:locale" content="en_US"></meta>
           <meta property="article:section" content={category}></meta>
-          <meta property="article:publisher" content="https://www.linkedin.com/in/ipradhansk/"></meta>
+          <meta property="article:publisher" content="https://www.linkedin.com/in/pradhan-is/"></meta>
           
           <meta property="article:published_time" content={publishedTime}></meta>
           <meta property="article:modified_time" content={modifiedTime}></meta>

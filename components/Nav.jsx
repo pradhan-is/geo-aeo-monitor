@@ -74,6 +74,7 @@ const Nav = () => {
                 </Link>
               </li> */}
 
+{/* TO UNCOMMENT 
               <li
                 className={
                   router.pathname == "/architecture" ? "nav-item active" : "nav-item"
@@ -124,16 +125,6 @@ const Nav = () => {
                 </Link>
               </li>
 
-              {/* <li
-                className={
-                  router.pathname == "/blog" ? "nav-item active" : "nav-item"
-                }
-              >
-                <Link href="/blog">
-                  <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].WHITE_PAPERS}</a>
-                </Link>
-              </li> */}
-
               <li
                 className={
                   router.pathname == "/about" ? "nav-item active" : "nav-item"
@@ -143,6 +134,7 @@ const Nav = () => {
                   <a className="nav-link">{CONFIG.STATIC_CONTENT["en"].ABOUT_ME}</a>
                 </Link>
               </li>
+*/}
             </ul>
           </div>
         </div>

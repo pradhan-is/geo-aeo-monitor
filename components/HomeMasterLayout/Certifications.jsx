@@ -3,7 +3,6 @@ import CONFIG from '../Constants'
 
 const Certifications = ({ text }) => {
   const CERTIFICATIONS = CONFIG.STATIC_CONTENT["en"]["CERTIFICATIONS"];
-  console.log('CONFIG.STATIC_CONTENT',CERTIFICATIONS);
   const RECOGNITIONS = CONFIG.STATIC_CONTENT["en"]["RECOGNITIONS"];
   return (
     <section id="services" className="about certification">

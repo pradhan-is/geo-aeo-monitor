@@ -1,32 +1,17 @@
 import About from './About'
 import Services from './Services'
+import Frameworks from './Frameworks'
 import Contact from './Contact'
 import Certifications from './Certifications'
-import Values from "./Values"
-import Timeline from './Timeline'
-import News from "./News"
-import ArchitectureHighlights from './ArchitectureHighlights'
-import FrameworkHighlights from './FrameworkHighlights'
-import TechnologyHighlights from './TechnologyHighlights';
 
 const HeroMasterLayout = ({ userFullName, userInterest }) => {
   return (
     <>
-      < About />
+      < Frameworks />
+      {/* < About />
       < Services />
       < Certifications />
-      < Contact />
-        {/* {(!userInterest) || userInterest != 'recruitment' ?
-        <>
-            < ArchitectureHighlights />
-            < FrameworkHighlights />
-            < TechnologyHighlights />
-            < News />
-        </>
-        : <>
-            < Values />
-            < Timeline />
-        </>} */}
+      < Contact /> */}
     </>
   )
 }

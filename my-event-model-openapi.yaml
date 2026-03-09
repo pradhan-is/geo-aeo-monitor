@@ -1,0 +1,6 @@
+openapi: "3.0.3"
+info:
+  title: "my-event-model"
+  version: "1.0.0"
+paths:
+  # No API nodes found.

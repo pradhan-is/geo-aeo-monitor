@@ -12,8 +12,8 @@ const CONFIG = {
     "HOME_PAGE": {
         "META_DESCRIPTION": "All about Technology and Product. Passionate about solving Customer problems with Engineering.",
         "META_TITLE": "Santosh Pradhan - Digital Marketing Technology Solutions Architect",
-        "HERO_TITLE": "Data-Driven Marketing Technology",
-        "HERO_SLOGAN": "Transforming Customer Experience Through"
+        "HERO_TITLE": "Data-driven & automated digital marketing",
+        "HERO_SLOGAN": "Transform Customer Experience with"
     },
     "BLOGS_PAGE": {
         "META_DESCRIPTION": "Blog about technology, product and business",
@@ -49,7 +49,7 @@ const CONFIG = {
             "SERVICES": "Services",
             "NEWS_LETTER_SUBSCRIBE": "Subscribe to Newsletter",
             "NEWS_LETTER_BENEFITS": "Get access to most recent blogs and tips.",
-            "SERVICES": [
+            "SERVICES_LIST": [
                 {
                     "id": "1",
                     "category": "Strategy",
@@ -80,6 +80,18 @@ const CONFIG = {
                         "Team training and enablement",
                         "Process optimization"
                     ]
+                }
+            ],
+            "FRAMEWORKS_LIST": [
+                {
+                    "id": "1",
+                    "category": "Visualization",
+                    "service": "EventModeler",
+                    "desciption":"Visual Event Storming / DDD canvas built into VS Code. Diagrams are plain .eventmodel.json files that live in your repo alongside your code.",
+                    "items": ["Event Modelling",
+                        "Customer journey visualization"
+                    ],
+                    "url": "https://marketplace.visualstudio.com/items?itemName=pradhan.eventmodeler"
                 }
             ],
             "RECOGNITIONS": [

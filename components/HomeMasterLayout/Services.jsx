@@ -2,7 +2,7 @@ import ServiceCard from '../ServiceCard'
 import CONFIG from '../Constants'
 
 const Services = ({ text }) => {
-  const SERVICES = CONFIG.STATIC_CONTENT["en"]["SERVICES"];
+  const SERVICES = CONFIG.STATIC_CONTENT["en"]["SERVICES_LIST"];
   return (
     <section id="services" className="about">
       <div className="container" data-aos="fade-up">
