@@ -10,13 +10,13 @@ const CONFIG = {
     "HOST_URL": "https://www.pradhan.is",
     "HOME_PAGE": {
         "META_TITLE": "Santosh Pradhan — MarTech Solutions Architect, Munich",
-        "META_DESCRIPTION": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS in Munich, Germany. 14+ years designing customer data ecosystems — CDP, MarTech modernisation, data governance, and AI-driven marketing.",
-        "HERO_EYEBROW": "Solutions Architect · MarTech · Munich, Germany",
+        "META_DESCRIPTION": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS in Munich. 14 years at the intersection of marketing, data, and technology — designing the systems that turn customer intelligence into competitive advantage.",
+        "HERO_EYEBROW": "MarTech Strategist & Solutions Architect · Munich",
         "HERO_TAGLINE": "Architect by background.\nBuilder by nature.",
-        "HERO_BIO": "14+ years designing customer data ecosystems that connect IT and Marketing — from data collection to activation to revenue impact.",
+        "HERO_BIO": "For 14 years I've worked where marketing and technology collide — designing the data ecosystems that turn customer intelligence into a competitive advantage.",
         "HERO_CTA_PRIMARY": "Read the blog",
         "HERO_CTA_SECONDARY": "studio@pradhan.is",
-        "HERO_STATS": ["ZEISS Group", "CDP & MarTech", "14+ years", "Munich"],
+        "HERO_STATS": ["ZEISS · SIXT · Deloitte", "CDP & MarTech", "14 years", "Munich"],
     },
     "BLOGS_PAGE": {
         "META_DESCRIPTION": "MarTech insights, CDP architecture, Salesforce & Adobe deep dives, and AI-driven marketing — by Santosh Pradhan.",
@@ -27,26 +27,60 @@ const CONFIG = {
         "MY_STORY": "My Story",
     },
     ABOUT: {
-        INTRO: "I help large enterprises design customer data ecosystems that actually work — where data flows seamlessly from collection to activation to revenue impact.",
-        CURRENT: "Currently building scalable, privacy-first customer data solutions at ZEISS that connect IT and Marketing.",
+        INTRO: "Across Deloitte, SIXT, and now ZEISS, I've seen the same pattern repeat: enterprises with sophisticated MarTech stacks and underperforming marketing. The problem is almost never the tools.",
+        CURRENT: "Currently at ZEISS Group, building privacy-first customer data solutions that connect IT and Marketing — and doing the organisational work to make that connection stick.",
         EXPERTISE: [
             "Customer Data Platform design & implementation",
-            "Enterprise MarTech stack modernisation",
-            "Data governance & activation at scale",
+            "Enterprise MarTech stack modernisation & rationalisation",
+            "Data governance, quality & activation at scale",
             "Vendor evaluation & technology strategy",
+            "Composable & privacy-first architecture design",
         ],
-        EXPLORING: "Actively exploring AI-driven marketing, composable architectures, and how to make data engineering accessible to marketing teams.",
+        EXPLORING: "Actively exploring how AI changes the customer data layer — and how to make data engineering genuinely accessible to marketing teams, not just engineering ones.",
+        OPEN_FOR: [
+            "CDP strategy & architecture reviews",
+            "MarTech stack audits & modernisation roadmaps",
+            "AI readiness for marketing organisations",
+            "Post-cookie first-party data strategy",
+            "Composable MarTech architecture design",
+        ],
         STATS: [
-            { num: "14+", label: "Years consulting" },
+            { num: "14+", label: "Years in enterprise MarTech" },
             { num: "15+", label: "Salesforce certifications" },
-            { num: "3", label: "Years Marketing Champion" },
+            { num: "3×", label: "Marketing Cloud Champion" },
         ]
     },
+    PERSPECTIVE: [
+        {
+            claim: "Most companies don't have a MarTech problem. They have a data architecture problem.",
+            detail: "After 14 years, this is the pattern: the stack isn't the issue. How data flows through it — and who owns that flow — is."
+        },
+        {
+            claim: "A CDP without governance is just another silo with a better name.",
+            detail: "Technology can't solve an organisational problem. Data quality is a people and process challenge first, a platform challenge second."
+        },
+        {
+            claim: "The IT–Marketing divide costs enterprises more than their entire tool budget.",
+            detail: "The most expensive line in most MarTech investments isn't any single vendor. It's the friction between the people who own the data and the people who need to use it."
+        },
+        {
+            claim: "The post-cookie world is the best thing to happen to first-party data strategy.",
+            detail: "Losing third-party data is forcing companies to build direct customer relationships they should have been investing in for years. That's a correction, not a crisis."
+        },
+        {
+            claim: "AI in marketing is only as good as the pipelines feeding it.",
+            detail: "LLMs and ML models are powerful. But if your customer data is fragmented, stale, or ungoverned, you're scaling bad decisions — just faster."
+        },
+        {
+            claim: "Personalisation at scale fails at the data layer, not the activation layer.",
+            detail: "You can deploy the world's best campaign engine. If your identity resolution is broken, you're delivering precision messaging to the wrong person."
+        },
+    ],
     PHILOSOPHY: [
-        { principle: "Data quality > tool quantity", rationale: "The best stack in the world fails on dirty data. Get the foundation right before adding more tools." },
-        { principle: "Architecture > certifications", rationale: "Systems thinking and design judgement matter more than badge counts. Build for the long term." },
-        { principle: "Outcomes > features", rationale: "Every implementation decision should trace back to a business outcome. Features are a means, not the end." },
-        { principle: "Collaboration > silos", rationale: "The hardest problems in MarTech are organisational, not technical. Break the IT/Marketing divide." },
+        { principle: "Data quality > tool quantity", rationale: "The most sophisticated stack in the world fails on dirty data. Every MarTech project should begin with a data audit, not a vendor shortlist." },
+        { principle: "Architecture > certifications", rationale: "Systems thinking and design judgement compound over time. Badges measure knowledge at a point in time. How you think about the problem is what separates good architects from great ones." },
+        { principle: "Outcomes > features", rationale: "Every platform sells capabilities. Every implementation should be judged by business results. If a feature doesn't trace back to a measurable outcome, it's a distraction." },
+        { principle: "Collaboration > silos", rationale: "The hardest problems in MarTech are organisational, not technical. The most important architectural decision is often who owns what — not which platform to choose." },
     ],
     EXPERIENCE: [
         {
@@ -146,7 +180,7 @@ const CONFIG = {
                     "id": "1",
                     "category": "Architecture",
                     "service": "CDP Design & Implementation",
-                    "desciption": "Design and implement Customer Data Platforms that unify first-party data, enforce privacy, and activate audiences across every channel.",
+                    "desciption": "Most CDP projects fail not because of the platform — but because the data model, identity strategy, and governance weren't designed before the contract was signed.",
                     "items": [
                         "CDP vendor evaluation & selection",
                         "Data model and identity resolution design",
@@ -158,11 +192,11 @@ const CONFIG = {
                     "id": "2",
                     "category": "Modernisation",
                     "service": "MarTech Stack Optimisation",
-                    "desciption": "Audit, rationalise and modernise your marketing technology stack to reduce cost, eliminate redundancy, and maximise ROI.",
+                    "desciption": "The average enterprise runs hundreds of MarTech tools. The goal isn't fewer tools — it's the right connections between them. Start with an audit that tells you what to cut and what to fix.",
                     "items": [
                         "MarTech stack assessment & audit",
-                        "Integration strategy and implementation",
-                        "Data flow and pipeline optimisation",
+                        "Integration strategy and data flow design",
+                        "Pipeline optimisation and technical debt reduction",
                         "Build vs buy vs partner evaluation"
                     ]
                 },
@@ -170,24 +204,24 @@ const CONFIG = {
                     "id": "3",
                     "category": "Strategy",
                     "service": "Data Governance & Activation",
-                    "desciption": "Establish data governance frameworks that ensure quality, consistency and compliance — so your data is always ready to activate.",
+                    "desciption": "Data governance isn't a compliance task. It's the foundation that determines whether your marketing data is trustworthy enough to act on — at speed and at scale.",
                     "items": [
-                        "Data quality strategy",
+                        "Data quality strategy and measurement",
                         "Governance frameworks and ownership models",
-                        "Marketing data activation at scale",
-                        "Measurement and attribution design"
+                        "Marketing data activation architecture",
+                        "Measurement, attribution and reporting design"
                     ]
                 },
                 {
                     "id": "4",
                     "category": "Advisory",
                     "service": "Technology Strategy & Vendor Evaluation",
-                    "desciption": "Independent advisory on technology roadmaps, vendor selection, and digital transformation — with no vendor bias.",
+                    "desciption": "Independent, vendor-neutral advisory on where to invest, what to retire, and how to build a technology roadmap your IT and Marketing teams will both believe in.",
                     "items": [
                         "RFP and vendor evaluation frameworks",
-                        "Composable architecture strategy",
-                        "AI readiness for marketing teams",
-                        "Change management and team enablement"
+                        "Composable and headless architecture strategy",
+                        "AI readiness assessment for marketing organisations",
+                        "Organisational change management and enablement"
                     ]
                 }
             ],

@@ -1,14 +1,15 @@
 import About from './About'
-import Services from './Services'
+import Perspective from './Perspective'
 import Philosophy from './Philosophy'
+import Services from './Services'
 import Experience from './Experience'
 import Frameworks from './Frameworks'
-import Certifications from './Certifications'
 
 const HomeMasterLayout = () => {
   return (
     <>
       <About />
+      <Perspective />
       <Philosophy />
       <Services />
       <Experience />
