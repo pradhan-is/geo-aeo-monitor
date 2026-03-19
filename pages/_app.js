@@ -20,7 +20,6 @@ function MyApp({ Component, pageProps }) {
       <Script type="text/javascript" src="/js/gtm.js"></Script>
       <Head>
         <title>{CONFIG.APP_NAME}</title>
-        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" />
       </Head>
     
       <Nav />

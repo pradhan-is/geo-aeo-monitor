@@ -46,6 +46,11 @@ const Nav = () => {
                 <a className="nav-link">Writing</a>
               </Link>
             </li>
+            <li className={router.pathname === "/applications" ? "nav-item active" : "nav-item"}>
+              <Link href="/applications">
+                <a className="nav-link">Applications</a>
+              </Link>
+            </li>
             <li className="nav-item">
               <a
                 className="nav-link nav-link-external"
