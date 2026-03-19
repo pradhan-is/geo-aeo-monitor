@@ -10,13 +10,13 @@ const CONFIG = {
     "HOST_URL": "https://www.pradhan.is",
     "HOME_PAGE": {
         "META_TITLE": "Santosh Pradhan — MarTech Solutions Architect, Munich",
-        "META_DESCRIPTION": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS in Munich. 14 years at the intersection of marketing, data, and technology — designing the systems that turn customer intelligence into competitive advantage.",
+        "META_DESCRIPTION": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS in Munich. He designs the systems that connect customer intelligence to marketing execution — turning fragmented data into coherent, personalised experiences.",
         "HERO_EYEBROW": "MarTech Strategist & Solutions Architect · Munich",
         "HERO_TAGLINE": "Architect by background.\nBuilder by nature.",
-        "HERO_BIO": "For 14 years I've worked where marketing and technology collide — designing the data ecosystems that turn customer intelligence into a competitive advantage.",
+        "HERO_BIO": "I design the systems that connect customer intelligence to marketing execution — helping enterprises turn fragmented data into experiences that are actually personal.",
         "HERO_CTA_PRIMARY": "Read the blog",
         "HERO_CTA_SECONDARY": "studio@pradhan.is",
-        "HERO_STATS": ["ZEISS · SIXT · Deloitte", "CDP & MarTech", "14 years", "Munich"],
+        "HERO_STATS": ["ZEISS · SIXT · Deloitte", "Enterprise MarTech", "15+ Salesforce certs", "Munich"],
     },
     "BLOGS_PAGE": {
         "META_DESCRIPTION": "MarTech insights, CDP architecture, Salesforce & Adobe deep dives, and AI-driven marketing — by Santosh Pradhan.",
@@ -27,22 +27,22 @@ const CONFIG = {
         "MY_STORY": "My Story",
     },
     ABOUT: {
-        INTRO: "Across Deloitte, SIXT, and now ZEISS, I've seen the same pattern repeat: enterprises with sophisticated MarTech stacks and underperforming marketing. The problem is almost never the tools.",
-        CURRENT: "Currently at ZEISS Group, building privacy-first customer data solutions that connect IT and Marketing — and doing the organisational work to make that connection stick.",
+        INTRO: "Across Deloitte, SIXT, and now ZEISS, I've seen the same gap: enterprises that know their customers in aggregate but can't reach them as individuals. Closing that gap is what I do.",
+        CURRENT: "Currently at ZEISS Group, I design customer data solutions that make personalisation possible at enterprise scale — bridging IT and Marketing so that data reaches the people who need to act on it.",
         EXPERTISE: [
-            "Customer Data Platform design & implementation",
-            "Enterprise MarTech stack modernisation & rationalisation",
-            "Data governance, quality & activation at scale",
-            "Vendor evaluation & technology strategy",
-            "Composable & privacy-first architecture design",
-        ],
-        EXPLORING: "Actively exploring how AI changes the customer data layer — and how to make data engineering genuinely accessible to marketing teams, not just engineering ones.",
-        OPEN_FOR: [
-            "CDP strategy & architecture reviews",
-            "MarTech stack audits & modernisation roadmaps",
+            "Customer journey architecture & omnichannel orchestration",
+            "MarTech stack design, integration & rationalisation",
+            "Data governance, identity resolution & activation",
+            "Composable architecture & vendor-neutral strategy",
             "AI readiness for marketing organisations",
-            "Post-cookie first-party data strategy",
-            "Composable MarTech architecture design",
+        ],
+        EXPLORING: "Actively exploring how AI can make customer intelligence more actionable — and how to bring data engineering closer to the marketing teams that depend on it.",
+        OPEN_FOR: [
+            "Customer experience strategy & MarTech architecture",
+            "Stack audits, rationalisation & modernisation",
+            "First-party data & personalisation strategy",
+            "AI readiness for marketing organisations",
+            "Composable architecture design & vendor evaluation",
         ],
         STATS: [
             { num: "14+", label: "Years in enterprise MarTech" },
@@ -52,28 +52,28 @@ const CONFIG = {
     },
     PERSPECTIVE: [
         {
-            claim: "Most companies don't have a MarTech problem. They have a data architecture problem.",
-            detail: "After 14 years, this is the pattern: the stack isn't the issue. How data flows through it — and who owns that flow — is."
+            claim: "The gap between knowing your customer and reaching them is an architecture problem.",
+            detail: "Most enterprises have enough data. What they lack is a coherent design for how that data flows from collection to the moment of engagement. The stack is usually fine. The model isn't."
         },
         {
-            claim: "A CDP without governance is just another silo with a better name.",
-            detail: "Technology can't solve an organisational problem. Data quality is a people and process challenge first, a platform challenge second."
+            claim: "The IT–Marketing divide costs more than the entire tool budget.",
+            detail: "The most expensive line in most MarTech investments isn't any single vendor. It's the friction between the people who own the data and the people who need to act on it."
         },
         {
-            claim: "The IT–Marketing divide costs enterprises more than their entire tool budget.",
-            detail: "The most expensive line in most MarTech investments isn't any single vendor. It's the friction between the people who own the data and the people who need to use it."
+            claim: "Governance is what makes data trustworthy enough to personalise with.",
+            detail: "Data quality is a people and process challenge first, a platform challenge second. No tool — however well integrated — fixes an organisation that doesn't agree on what a customer record means."
         },
         {
-            claim: "The post-cookie world is the best thing to happen to first-party data strategy.",
-            detail: "Losing third-party data is forcing companies to build direct customer relationships they should have been investing in for years. That's a correction, not a crisis."
+            claim: "The post-cookie world is the best thing to happen to customer relationships.",
+            detail: "Losing third-party data is forcing companies to build direct, consent-based relationships they should have been investing in for years. That's a correction, not a crisis."
         },
         {
-            claim: "AI in marketing is only as good as the pipelines feeding it.",
-            detail: "LLMs and ML models are powerful. But if your customer data is fragmented, stale, or ungoverned, you're scaling bad decisions — just faster."
+            claim: "AI makes great marketing better and bad marketing worse.",
+            detail: "Personalisation engines amplify whatever signal you feed them. If your customer data is fragmented or stale, you're not scaling intelligence — you're scaling noise."
         },
         {
-            claim: "Personalisation at scale fails at the data layer, not the activation layer.",
-            detail: "You can deploy the world's best campaign engine. If your identity resolution is broken, you're delivering precision messaging to the wrong person."
+            claim: "Personalisation fails at the journey design layer, not the activation layer.",
+            detail: "Before asking which platform to activate on, ask whether you've mapped the journey it's meant to serve. Precision targeting into an incoherent experience doesn't retain customers — it frustrates them."
         },
     ],
     PHILOSOPHY: [
@@ -179,20 +179,20 @@ const CONFIG = {
                 {
                     "id": "1",
                     "category": "Architecture",
-                    "service": "CDP Design & Implementation",
-                    "desciption": "Most CDP projects fail not because of the platform — but because the data model, identity strategy, and governance weren't designed before the contract was signed.",
+                    "service": "Customer Experience Architecture",
+                    "desciption": "Great customer experiences don't happen by accident — they're designed. I map the journey, then design the data and platform architecture that makes personalisation real and repeatable.",
                     "items": [
-                        "CDP vendor evaluation & selection",
+                        "Customer journey mapping & experience design",
                         "Data model and identity resolution design",
-                        "Activation pipelines to paid, owned & earned channels",
-                        "Consent and privacy-first architecture"
+                        "Omnichannel activation across paid, owned & earned",
+                        "Consent-based, privacy-first architecture"
                     ]
                 },
                 {
                     "id": "2",
                     "category": "Modernisation",
                     "service": "MarTech Stack Optimisation",
-                    "desciption": "The average enterprise runs hundreds of MarTech tools. The goal isn't fewer tools — it's the right connections between them. Start with an audit that tells you what to cut and what to fix.",
+                    "desciption": "The problem is rarely the tools — it's the gaps between them. I audit your stack, identify where data breaks down, and design the integrations that close the distance between customer data and customer action.",
                     "items": [
                         "MarTech stack assessment & audit",
                         "Integration strategy and data flow design",
@@ -203,11 +203,11 @@ const CONFIG = {
                 {
                     "id": "3",
                     "category": "Strategy",
-                    "service": "Data Governance & Activation",
-                    "desciption": "Data governance isn't a compliance task. It's the foundation that determines whether your marketing data is trustworthy enough to act on — at speed and at scale.",
+                    "service": "Data Strategy & Activation",
+                    "desciption": "Trustworthy data is what separates personalisation from guesswork. I help organisations build the governance, quality standards, and activation models that make marketing decisions defensible.",
                     "items": [
-                        "Data quality strategy and measurement",
-                        "Governance frameworks and ownership models",
+                        "First-party data strategy & governance",
+                        "Identity resolution and customer data quality",
                         "Marketing data activation architecture",
                         "Measurement, attribution and reporting design"
                     ]
@@ -216,12 +216,12 @@ const CONFIG = {
                     "id": "4",
                     "category": "Advisory",
                     "service": "Technology Strategy & Vendor Evaluation",
-                    "desciption": "Independent, vendor-neutral advisory on where to invest, what to retire, and how to build a technology roadmap your IT and Marketing teams will both believe in.",
+                    "desciption": "Independent, vendor-neutral advisory on where to invest, what to retire, and how to build a technology roadmap both IT and Marketing will commit to.",
                     "items": [
                         "RFP and vendor evaluation frameworks",
                         "Composable and headless architecture strategy",
-                        "AI readiness assessment for marketing organisations",
-                        "Organisational change management and enablement"
+                        "AI readiness for marketing organisations",
+                        "Organisational alignment and change enablement"
                     ]
                 }
             ],

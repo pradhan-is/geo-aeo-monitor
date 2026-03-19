@@ -8,7 +8,7 @@ const About = () => {
       <div className="container">
         <p className="section-label">About</p>
         <h2 className="text-3xl font-semibold text-ink max-w-lg mb-10">
-          Working at the intersection of marketing, data, and technology — for 14 years.
+          Closing the gap between customer data and customer experience.
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-12">

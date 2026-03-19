@@ -6,14 +6,13 @@ const Perspective = () => {
       <div className="container">
         <div className="mb-12">
           <p className="text-2xs font-bold uppercase tracking-[0.1em] text-accent mb-3">
-            Point of view
+            Perspective
           </p>
           <h2 className="text-3xl font-semibold text-white max-w-lg mb-4">
-            What 14 years in enterprise MarTech teaches you
+            Patterns from the enterprise coalface
           </h2>
           <p className="text-sm text-white/70 leading-relaxed max-w-2xl">
-            These aren&apos;t predictions. They&apos;re patterns I&apos;ve seen repeat across organisations —
-            from mid-market to DAX-listed — in the time I&apos;ve spent building at this intersection.
+            These aren&apos;t predictions. They&apos;re observations that repeat — across mid-market and DAX-listed organisations alike — when you spend long enough building at the intersection of marketing, data, and technology.
           </p>
         </div>
 

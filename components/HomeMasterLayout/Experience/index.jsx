@@ -5,7 +5,7 @@ const Experience = () => {
     <section className="py-20 border-b border-edge">
       <div className="container">
         <p className="section-label">Experience</p>
-        <h2 className="text-3xl font-semibold text-ink mb-12">14+ years across enterprise tech</h2>
+        <h2 className="text-3xl font-semibold text-ink mb-12">Enterprise experience across three continents</h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 items-start">
           {/* Timeline */}
