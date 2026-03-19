@@ -15,9 +15,13 @@ const ArticleCard = ({ service }) => {    // type can be 'highlight' or blank
                     ))}
                     </ul>
                 : <></>}
-                <h3><Link href={service.url} target="_blank" rel="noopener noreferrer">
-                   → Download / Learn More
-                </Link></h3>
+                {service.url && (
+                  <h3>
+                    <a href={service.url} target="_blank" rel="noopener noreferrer">
+                      → Download / Learn More
+                    </a>
+                  </h3>
+                )}
             </div>
         </div>
     </>

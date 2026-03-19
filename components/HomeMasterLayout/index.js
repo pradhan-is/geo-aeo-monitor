@@ -1,18 +1,16 @@
 import About from './About'
 import Services from './Services'
-import Frameworks from './Frameworks'
-import Contact from './Contact'
 import Certifications from './Certifications'
+import Frameworks from './Frameworks'
 
-const HeroMasterLayout = ({ userFullName, userInterest }) => {
+const HomeMasterLayout = () => {
   return (
     <>
-      < Frameworks />
-      {/* < About />
-      < Services />
-      < Certifications />
-      < Contact /> */}
+      <About />
+      <Services />
+      <Certifications />
+      <Frameworks />
     </>
   )
 }
-export default HeroMasterLayout
+export default HomeMasterLayout

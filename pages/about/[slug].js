@@ -69,10 +69,10 @@ const PostPage = ({ frontMatter: {
           <meta name="viewport" content="initial-scale=1.0, width=device-width" />
           <meta name="description" content={metaDescription}></meta>
           <meta name="keywords" content={metaKeywords}></meta>
-          <meta property="og:image" content={`https://www.pradhan.is${thumbnailUrl}`}></meta>
-          <meta property="og:image:secure_url" content={`https://www.pradhan.is${thumbnailUrl}`}></meta>
-          <meta property="og:image:width" content="800"></meta>
-          <meta property="og:image:height" content="450"></meta>
+          <meta property="og:image" content={`https://www.pradhan.is/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}`}></meta>
+          <meta property="og:image:secure_url" content={`https://www.pradhan.is/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}`}></meta>
+          <meta property="og:image:width" content="1200"></meta>
+          <meta property="og:image:height" content="630"></meta>
           {tags.map(tag => {
             return <meta key={tag} property="article:tag" content={tag}></meta>
           })}
@@ -92,6 +92,33 @@ const PostPage = ({ frontMatter: {
           <meta property="og:updated_time" content={updatedTime}></meta>
           <meta name="robots" content="index, follow"></meta>
           <link rel="canonical" href={`https://www.pradhan.is${router.asPath}`}></link>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": title,
+                "description": metaDescription,
+                "image": `https://www.pradhan.is/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}`,
+                "datePublished": publishedTime,
+                "dateModified": modifiedTime || updatedTime,
+                "author": {
+                  "@type": "Person",
+                  "name": "Santosh Pradhan",
+                  "url": "https://www.pradhan.is",
+                  "jobTitle": "MarTech Solutions Architect"
+                },
+                "publisher": {
+                  "@type": "Person",
+                  "name": "Santosh Pradhan",
+                  "url": "https://www.pradhan.is"
+                },
+                "url": `https://www.pradhan.is${router.asPath}`,
+                "mainEntityOfPage": `https://www.pradhan.is${router.asPath}`
+              })
+            }}
+          />
         </Head>
         <section id="blog" className="blog blog-section">
       <div className="container" data-aos="fade-up">
