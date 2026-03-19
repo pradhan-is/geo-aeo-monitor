@@ -8,6 +8,43 @@ const CONFIG = {
     "META_OG_TYPE_WEBSITE": "website",
     "META_OG_TYPE_ARTICLE": "article",
     "HOST_URL": "https://www.pradhan.is",
+    "COMPANIES": [
+        {
+            id: "tcs",
+            name: "Tata Consultancy Services",
+            shortName: "TCS",
+            logo: "https://logo.clearbit.com/tcs.com",
+            period: "2011–2013",
+        },
+        {
+            id: "deloitte",
+            name: "Deloitte Digital",
+            shortName: "Deloitte",
+            logo: "https://logo.clearbit.com/deloitte.com",
+            period: "2013–2014",
+        },
+        {
+            id: "bmc",
+            name: "BMC Software",
+            shortName: "BMC",
+            logo: "https://logo.clearbit.com/bmc.com",
+            period: "2015–2016",
+        },
+        {
+            id: "sixt",
+            name: "SIXT",
+            shortName: "SIXT",
+            logo: "https://logo.clearbit.com/sixt.com",
+            period: "2016–2023",
+        },
+        {
+            id: "zeiss",
+            name: "ZEISS Group",
+            shortName: "ZEISS",
+            logo: "https://logo.clearbit.com/zeiss.com",
+            period: "2024–Present",
+        },
+    ],
     "HOME_PAGE": {
         "META_TITLE": "Santosh Pradhan — MarTech Solutions Architect, Munich",
         "META_DESCRIPTION": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS in Munich. He designs the systems that connect customer intelligence to marketing execution — turning fragmented data into coherent, personalised experiences.",
