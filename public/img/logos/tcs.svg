@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 32" fill="none">
+  <!-- TCS wordmark — wide tracking, brand teal with full name underneath -->
+  <text
+    x="0" y="19"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-weight="700"
+    font-size="17"
+    letter-spacing="3"
+    fill="#00A4E4"
+  >TCS</text>
+  <text
+    x="0" y="30"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-weight="400"
+    font-size="7.5"
+    letter-spacing="0.8"
+    fill="#00A4E4"
+  >TATA CONSULTANCY SERVICES</text>
+</svg>
