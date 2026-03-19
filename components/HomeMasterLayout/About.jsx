@@ -1,70 +1,86 @@
-const About = ({ text }) => {
-    return (
-<section id="about" className="about">
+import CONFIG from '../Constants'
 
-<div className="container" data-aos="fade-up">
-  <div className="row gx-0">
-    <h2>About Santosh KP</h2>
-    <div className="content">
-      <p>
-        <b>MarTech Solutions Architect</b> with deep expertise in Salesforce & Adobe ecosystem, Data & Analytics, Customer Experience optimization, and Digital Transformation Strategies.
-      </p>
-      <p>
-        Based in <strong>Munich, Germany</strong>, I help businesses across Bavaria and internationally leverage marketing technology to drive growth, 
-        improve customer engagement, and optimize their digital marketing operations.
-      </p>
-      <p>
-        With over <strong>14 years of consulting experience</strong> and <strong>15+ Salesforce certifications</strong>, I specialize in:
-      </p>
-      <ul>
-        <li>Marketing Automation implementation and optimization</li>
-        <li>Customer journey mapping and automation</li>
-        <li>Data-driven marketing strategies</li>
-        <li>B2B marketing technology stack optimization</li>
-        <li>Digital transformation consulting</li>
-      </ul>
-      <div className="stats">
-        <span className="stats-wrapper">
-          <span className="stats-num">14+</span>
-          <span className="stats-label">Years of Experience</span>
-        </span>
-        <span className="stats-wrapper">
-          <span className="stats-num">15+</span>
-          <span className="stats-label">Salesforce Certifications</span>
-        </span>
-        <span className="stats-wrapper">
-          <span className="stats-num">3</span>
-          <span className="stats-label">Years Marketing Champion</span>
-        </span>
-      </div>
-    </div>
+const About = () => {
+  const { INTRO, CURRENT, EXPERTISE, EXPLORING, STATS } = CONFIG.ABOUT
 
-    {/* <div className="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-up" data-aos-delay="200">
-      <div className="content">
-        <h3>Product & Engineering</h3>
-        <h2>Solving Customer Problems with Technology</h2>
-        <p>
-          11+ Years of expeience in Consulting, Product and Technology<br/>
-          15+ Certification from Salesforce <br/>
-          Marketing Cloud Chamption 2020-2022<br/><br/>
-          Driven by Outcome and Customer Experience. 
-        </p>
-        <div className="text-center text-lg-start">
-          <a href="#values" className="btn-read-more d-inline-flex align-items-center justify-content-center align-self-center">
-            <span>Read More</span>
-            <i className="bi bi-arrow-right"></i>
-          </a>
+  return (
+    <section id="about" className="about">
+      <div className="container">
+        <p className="section-label">About</p>
+        <h2 className="section-title">Architect by background.<br />Builder by nature.</h2>
+
+        <div className="row gx-5">
+          <div className="col-lg-7">
+            <p style={{ fontSize: '1.1rem', lineHeight: 1.75, color: 'var(--color-text-2)', marginBottom: '1.5rem' }}>
+              {INTRO}
+            </p>
+
+            <p style={{ fontWeight: 600, color: 'var(--color-text)', marginBottom: '0.75rem', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Deep expertise in
+            </p>
+            <ul style={{ paddingLeft: '1.25rem', marginBottom: '1.5rem' }}>
+              {EXPERTISE.map(item => (
+                <li key={item} style={{ color: 'var(--color-text-2)', lineHeight: 1.7, marginBottom: '0.35rem' }}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p style={{ color: 'var(--color-text-2)', lineHeight: 1.7, marginBottom: '1.5rem' }}>
+              <strong style={{ color: 'var(--color-text)' }}>Current focus: </strong>{CURRENT}
+            </p>
+
+            <p style={{ color: 'var(--color-text-2)', lineHeight: 1.7, fontSize: '0.95rem' }}>
+              {EXPLORING}
+            </p>
+          </div>
+
+          <div className="col-lg-5 mt-4 mt-lg-0">
+            <div style={{
+              background: 'var(--color-bg-alt)',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius-lg)',
+              padding: '2rem',
+              height: '100%',
+            }}>
+              <p style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: '1.25rem' }}>
+                Happy to discuss
+              </p>
+              {[
+                'CDP strategy & architecture',
+                'MarTech modernisation',
+                'AI-driven marketing automation',
+                'Post-cookie customer data strategy',
+                'Composable MarTech architectures',
+              ].map(topic => (
+                <div key={topic} style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.75rem',
+                  padding: '0.6rem 0',
+                  borderBottom: '1px solid var(--color-border)',
+                  fontSize: '0.9rem',
+                  color: 'var(--color-text-2)',
+                }}>
+                  <span style={{ color: 'var(--color-accent-mid)', fontWeight: 600, fontSize: '0.8rem' }}>→</span>
+                  {topic}
+                </div>
+              ))}
+
+              <div style={{ display: 'flex', gap: '2rem', marginTop: '1.75rem', paddingTop: '1.25rem', borderTop: '1px solid var(--color-border)' }}>
+                {STATS.map(s => (
+                  <div key={s.label}>
+                    <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--color-accent-dark)', lineHeight: 1 }}>{s.num}</div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--color-text-3)', marginTop: '0.2rem' }}>{s.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div className="col-lg-6 d-flex align-items-center" data-aos="zoom-out" data-aos-delay="200">
-      <img src="/img/about.png" className="img-fluid" alt="" />
-    </div> */}
-
-  </div>
-</div>
-</section>
-    )
+    </section>
+  )
 }
+
 export default About
