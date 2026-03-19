@@ -1,20 +1,38 @@
-import ServiceCard from '../ServiceCard'
 import CONFIG from '../Constants'
 
 const Services = () => {
   const SERVICES = CONFIG.STATIC_CONTENT['en']['SERVICES_LIST']
+
   return (
-    <section id="services" className="about alt-bg" style={{ borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
+    <section className="py-20 bg-surface-alt border-b border-edge">
       <div className="container">
         <p className="section-label">Services</p>
-        <h2 className="section-title" style={{ marginBottom: '0.75rem' }}>What I do</h2>
-        <p className="section-body" style={{ marginBottom: '2.5rem' }}>
+        <h2 className="text-3xl font-semibold text-ink mb-3">What I do</h2>
+        <p className="text-sm text-ink-2 mb-10 max-w-xl leading-relaxed">
           Independent advisory and hands-on architecture across the full customer data stack.
         </p>
-        <div className="row gx-4 gy-4">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {SERVICES.map(service => (
-            <div className="col-lg-6" key={service.id}>
-              <ServiceCard service={service} />
+            <div
+              key={service.id}
+              className="bg-surface border border-edge rounded-lg p-6 hover:shadow-card-hover hover:border-edge-dark transition-all"
+            >
+              <p className="text-2xs font-bold uppercase tracking-[0.1em] text-accent mb-2">
+                {service.category}
+              </p>
+              <h3 className="text-base font-semibold text-ink mb-2">{service.service}</h3>
+              <p className="text-sm text-ink-2 leading-relaxed mb-4">{service.desciption}</p>
+              {service.items && service.items.length > 0 && (
+                <ul className="space-y-1.5">
+                  {service.items.map(item => (
+                    <li key={item} className="flex items-start gap-2 text-xs text-ink-3">
+                      <span className="text-accent mt-0.5 shrink-0">→</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

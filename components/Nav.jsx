@@ -1,71 +1,98 @@
-import React, { useEffect } from "react";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import CONFIG from "./Constants";
+import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/router'
+import CONFIG from './Constants'
 
 const Nav = () => {
-  const router = useRouter();
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const nav = document.getElementById("navbar_top");
-      if (!nav) return;
-      if (window.scrollY > 70) {
-        nav.classList.add("fixed-top");
-      } else {
-        nav.classList.remove("fixed-top");
-        document.body.style.paddingTop = "0";
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const handleScroll = () => setScrolled(window.scrollY > 40)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Close mobile menu on route change
+  useEffect(() => { setOpen(false) }, [router.pathname])
+
+  const links = [
+    { href: '/blogs', label: 'Blogs' },
+    { href: '/applications', label: 'Applications' },
+    { href: '/open-source-martech', label: 'Stack Builder' },
+  ]
+
+  const linkClass = (href) =>
+    `text-sm transition-colors ${
+      router.pathname.startsWith(href)
+        ? 'text-ink font-semibold'
+        : 'text-ink-2 hover:text-ink'
+    }`
 
   return (
-    <nav id="navbar_top" className="navbar navbar-expand-lg navbar-light">
-      <div className="container">
+    <nav
+      className={`sticky top-0 z-50 bg-surface transition-shadow ${
+        scrolled ? 'shadow-sm border-b border-edge' : 'border-b border-edge'
+      }`}
+    >
+      <div className="container flex items-center justify-between h-14">
+        {/* Brand */}
         <Link href="/" passHref>
-          <a className="navbar-brand-link">{CONFIG.NAV_HEADER}</a>
+          <a className="text-sm font-semibold tracking-tight text-ink hover:text-accent transition-colors">
+            {CONFIG.NAV_HEADER}
+          </a>
         </Link>
 
-        <button
-          className="navbar-toggler ml-auto"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#main_nav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-
-        <div className="collapse navbar-collapse" id="main_nav">
-          <ul className="navbar-nav ms-auto">
-            <li className={router.pathname.startsWith("/about") ? "nav-item active" : "nav-item"}>
-              <Link href="/about">
-                <a className="nav-link">Writing</a>
-              </Link>
-            </li>
-            <li className={router.pathname === "/applications" ? "nav-item active" : "nav-item"}>
-              <Link href="/applications">
-                <a className="nav-link">Applications</a>
-              </Link>
-            </li>
-            <li className="nav-item">
-              <a
-                className="nav-link nav-link-external"
-                href="https://www.linkedin.com/in/pradhan-is"
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                LinkedIn ↗
-              </a>
-            </li>
-          </ul>
+        {/* Desktop links */}
+        <div className="hidden md:flex items-center gap-8">
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href} passHref>
+              <a className={linkClass(href)}>{label}</a>
+            </Link>
+          ))}
+          <a
+            className="text-sm text-accent hover:text-accent-dark transition-colors"
+            href="https://www.linkedin.com/in/pradhan-is"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            LinkedIn ↗
+          </a>
         </div>
-      </div>
-    </nav>
-  );
-};
 
-export default Nav;
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden flex flex-col gap-1.5 p-2"
+          aria-label="Toggle menu"
+          onClick={() => setOpen(!open)}
+        >
+          <span className={`block w-5 h-0.5 bg-ink transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />
+          <span className={`block w-5 h-0.5 bg-ink transition-opacity ${open ? 'opacity-0' : ''}`} />
+          <span className={`block w-5 h-0.5 bg-ink transition-transform ${open ? '-translate-y-2 -rotate-45' : ''}`} />
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      {open && (
+        <div className="md:hidden border-t border-edge bg-surface px-6 py-4 flex flex-col gap-4">
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href} passHref>
+              <a className={linkClass(href)}>{label}</a>
+            </Link>
+          ))}
+          <a
+            className="text-sm text-accent"
+            href="https://www.linkedin.com/in/pradhan-is"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      )}
+    </nav>
+  )
+}
+
+export default Nav

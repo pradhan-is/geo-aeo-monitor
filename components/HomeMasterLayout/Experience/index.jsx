@@ -2,61 +2,63 @@ import CONFIG from '../../Constants'
 
 const Experience = () => {
   return (
-    <section className="experience">
+    <section className="py-20 border-b border-edge">
       <div className="container">
         <p className="section-label">Experience</p>
-        <h2 className="section-title" style={{ marginBottom: '3rem' }}>14+ years across enterprise tech</h2>
+        <h2 className="text-3xl font-semibold text-ink mb-12">14+ years across enterprise tech</h2>
 
-        <div className="row">
-          <div className="col-lg-8">
-            <div className="experience-list">
-              {CONFIG.EXPERIENCE.map(job => (
-                <div key={job.id} className="experience-item">
-                  <div className="exp-meta">{job.period} · {job.location}</div>
-                  <div className="exp-title">{job.title}</div>
-                  <div className="exp-company">{job.company}</div>
-                  {job.bullets && job.bullets.length > 0 && (
-                    <ul className="exp-bullets">
-                      {job.bullets.map(b => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 items-start">
+          {/* Timeline */}
+          <div className="space-y-0">
+            {CONFIG.EXPERIENCE.map((job, idx) => (
+              <div
+                key={job.id}
+                className={`relative pl-6 border-l-2 border-edge ${idx < CONFIG.EXPERIENCE.length - 1 ? 'pb-10' : ''}`}
+              >
+                {/* dot */}
+                <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent block" />
+
+                <p className="text-xs text-ink-3 mb-0.5">{job.period} · {job.location}</p>
+                <p className="text-base font-semibold text-ink leading-snug">{job.title}</p>
+                <p className="text-sm text-ink-2 mb-2">{job.company}</p>
+                {job.bullets && job.bullets.length > 0 && (
+                  <ul className="space-y-1">
+                    {job.bullets.map(b => (
+                      <li key={b} className="text-sm text-ink-3 flex items-start gap-2">
+                        <span className="mt-1.5 w-1 h-1 rounded-full bg-edge-dark shrink-0" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
 
-          <div className="col-lg-4 mt-4 mt-lg-0">
-            <div style={{
-              position: 'sticky',
-              top: '5rem',
-              background: 'var(--color-bg-alt)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 'var(--radius-lg)',
-              padding: '1.75rem',
-            }}>
-              <p style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: '1rem' }}>
-                Salesforce Certifications
-              </p>
-              {CONFIG.STATIC_CONTENT.en.CERTIFICATIONS.map(cert => (
-                <div key={cert.id} style={{ marginBottom: '1.25rem' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-2)', marginBottom: '0.35rem' }}>
-                    {cert.provider} · {cert.technology}
-                  </div>
-                  {cert.items.map(item => (
-                    <div key={item} style={{ fontSize: '0.8rem', color: 'var(--color-text-3)', lineHeight: 1.5, paddingLeft: '0.75rem', borderLeft: '2px solid var(--color-border)', marginBottom: '0.2rem' }}>
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              ))}
-
-              <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1rem', marginTop: '0.5rem' }}>
-                <div style={{ fontSize: '0.8rem', color: 'var(--color-text-2)', fontWeight: 500 }}>
-                  🏆 {CONFIG.STATIC_CONTENT.en.RECOGNITIONS[0]}
-                </div>
+          {/* Sidebar — certs */}
+          <div className="sticky top-20 bg-surface-alt border border-edge rounded-xl p-6">
+            <p className="text-2xs font-bold uppercase tracking-[0.1em] text-accent mb-5">
+              Salesforce Certifications
+            </p>
+            {CONFIG.STATIC_CONTENT.en.CERTIFICATIONS.map(cert => (
+              <div key={cert.id} className="mb-5">
+                <p className="text-xs font-semibold text-ink-2 mb-1.5">
+                  {cert.provider} · {cert.technology}
+                </p>
+                {cert.items.map(item => (
+                  <p
+                    key={item}
+                    className="text-xs text-ink-3 leading-snug pl-3 border-l-2 border-edge mb-1"
+                  >
+                    {item}
+                  </p>
+                ))}
               </div>
+            ))}
+            <div className="border-t border-edge pt-4 mt-2">
+              <p className="text-xs text-ink-2 font-medium">
+                🏆 {CONFIG.STATIC_CONTENT.en.RECOGNITIONS[0]}
+              </p>
             </div>
           </div>
         </div>

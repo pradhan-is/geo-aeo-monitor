@@ -1,5 +1,4 @@
 import Head from 'next/head'
-import Link from 'next/link'
 import CONFIG from '../components/Constants'
 
 export default function ApplicationsPage() {
@@ -10,104 +9,89 @@ export default function ApplicationsPage() {
       <Head>
         <title>Applications — Santosh Pradhan</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-        <meta
-          name="description"
-          content="Open-source applications and tools built by Santosh Pradhan — MarTech Solutions Architect in Munich, Germany."
-        />
+        <meta name="description" content="Open-source applications and tools built by Santosh Pradhan — MarTech Solutions Architect in Munich, Germany." />
         <meta property="og:title" content="Applications — Santosh Pradhan" />
-        <meta
-          property="og:description"
-          content="Open-source applications and tools built by Santosh Pradhan — MarTech Solutions Architect in Munich, Germany."
-        />
+        <meta property="og:description" content="Open-source applications and tools built by Santosh Pradhan." />
         <meta property="og:type" content={CONFIG.META_OG_TYPE_WEBSITE} />
         <meta property="og:site_name" content={CONFIG.META_OG_SITENAME} />
         <meta property="og:url" content={`${CONFIG.HOST_URL}/applications`} />
-        <meta property="og:locale" content="en_US" />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={`${CONFIG.HOST_URL}/applications`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ItemList",
-              "name": "Applications by Santosh Pradhan",
-              "description": "Open-source tools and applications built by Santosh Pradhan",
-              "author": {
-                "@type": "Person",
-                "name": "Santosh Pradhan",
-                "url": "https://www.pradhan.is"
-              },
-              "itemListElement": apps.map((app, i) => ({
-                "@type": "ListItem",
-                "position": i + 1,
-                "name": app.service,
-                "description": app.desciption,
-                "url": app.url || CONFIG.HOST_URL,
-              }))
-            })
+              '@context': 'https://schema.org',
+              '@type': 'ItemList',
+              name: 'Applications by Santosh Pradhan',
+              description: 'Open-source tools and applications built by Santosh Pradhan',
+              author: { '@type': 'Person', name: 'Santosh Pradhan', url: 'https://www.pradhan.is' },
+              itemListElement: apps.map((app, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: app.service,
+                description: app.desciption,
+                url: app.url || CONFIG.HOST_URL,
+              })),
+            }),
           }}
         />
       </Head>
 
-      <div className="page-header">
+      <div className="py-14 border-b border-edge">
         <div className="container">
           <p className="section-label">Open source</p>
-          <h1 className="section-title">Applications</h1>
-          <p className="section-body">
+          <h1 className="text-3xl font-semibold text-ink mb-3">Applications</h1>
+          <p className="text-sm text-ink-2 max-w-lg leading-relaxed">
             Tools and applications built to solve real problems in software architecture and marketing technology.
           </p>
         </div>
       </div>
 
-      <section style={{ padding: 'var(--sp-10) 0' }}>
-        <div className="container">
-          <div className="row gy-5">
-            {apps.map(app => (
-              <div key={app.id} className="col-lg-8">
-                <div className="app-card">
-                  <div className="app-card-header">
-                    <span className="app-card-category">{app.category}</span>
-                    <h2 className="app-card-title">{app.service}</h2>
-                    <p className="app-card-desc">{app.desciption}</p>
-                  </div>
+      <div className="container py-16">
+        <div className="space-y-8 max-w-3xl">
+          {apps.map(app => (
+            <div key={app.id} className="border border-edge rounded-xl p-8 hover:shadow-card-hover transition-all">
+              <p className="text-2xs font-bold uppercase tracking-[0.1em] text-accent mb-2">{app.category}</p>
+              <h2 className="text-xl font-semibold text-ink mb-2">{app.service}</h2>
+              <p className="text-sm text-ink-2 leading-relaxed mb-5">{app.desciption}</p>
 
-                  {app.items && app.items.length > 0 && (
-                    <div className="app-card-features">
-                      <p className="app-card-features-label">Features</p>
-                      <ul className="app-card-feature-list">
-                        {app.items.map(item => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {app.url && (
-                    <div className="app-card-footer">
-                      <a
-                        href={app.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="app-card-cta"
-                      >
-                        View on VS Code Marketplace →
-                      </a>
-                    </div>
-                  )}
+              {app.items && app.items.length > 0 && (
+                <div className="mb-5">
+                  <p className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 mb-3">Features</p>
+                  <ul className="space-y-2">
+                    {app.items.map(item => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-ink-2">
+                        <span className="text-accent shrink-0 mt-0.5">✓</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            ))}
-          </div>
+              )}
 
-          <div className="app-note">
-            <p>
-              More tools in progress.{' '}
-              <a href="mailto:studio@pradhan.is">Get in touch</a> if you'd like to collaborate.
-            </p>
-          </div>
+              {app.url && (
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-dark transition-colors"
+                >
+                  View on VS Code Marketplace →
+                </a>
+              )}
+            </div>
+          ))}
         </div>
-      </section>
+
+        <p className="mt-12 text-sm text-ink-2">
+          More tools in progress.{' '}
+          <a href="mailto:studio@pradhan.is" className="text-accent hover:underline">
+            Get in touch
+          </a>{' '}
+          if you&apos;d like to collaborate.
+        </p>
+      </div>
     </>
   )
 }

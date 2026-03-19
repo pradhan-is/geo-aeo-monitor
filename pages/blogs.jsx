@@ -1,0 +1,198 @@
+import Head from 'next/head'
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
+import Link from 'next/link'
+import CONFIG from '../components/Constants'
+import AUTHORS from '../components/Authors'
+import { useState, useMemo } from 'react'
+
+export default function BlogsPage({ posts }) {
+  const [search, setSearch] = useState('')
+  const [activeCategory, setActiveCategory] = useState('')
+
+  const categories = useMemo(() => {
+    const counts = {}
+    posts.forEach(p => {
+      const c = p.frontMatter.category
+      if (c) counts[c] = (counts[c] || 0) + 1
+    })
+    return counts
+  }, [posts])
+
+  const filtered = useMemo(() => {
+    const q = search.toLowerCase()
+    return posts.filter(p => {
+      const matchCat = !activeCategory || p.frontMatter.category === activeCategory
+      const matchSearch =
+        !q ||
+        p.frontMatter.title?.toLowerCase().includes(q) ||
+        p.frontMatter.description?.toLowerCase().includes(q)
+      return matchCat && matchSearch
+    })
+  }, [posts, search, activeCategory])
+
+  return (
+    <>
+      <Head>
+        <title>{CONFIG.BLOGS_PAGE?.META_TITLE || 'Blogs — Santosh Pradhan'}</title>
+        <meta name="description" content={CONFIG.BLOGS_PAGE?.META_DESCRIPTION || 'MarTech insights and articles by Santosh Pradhan'} />
+        <meta property="og:title" content={CONFIG.BLOGS_PAGE?.META_TITLE || 'Blogs — Santosh Pradhan'} />
+        <meta property="og:description" content={CONFIG.BLOGS_PAGE?.META_DESCRIPTION || ''} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={CONFIG.META_OG_SITENAME} />
+        <meta property="og:url" content={`${CONFIG.HOST_URL}/blogs`} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={`${CONFIG.HOST_URL}/blogs`} />
+      </Head>
+
+      {/* Page header */}
+      <div className="py-14 border-b border-edge">
+        <div className="container">
+          <p className="section-label">Writing</p>
+          <h1 className="text-3xl font-semibold text-ink mb-3">Blogs</h1>
+          <p className="text-sm text-ink-2 max-w-lg leading-relaxed">
+            MarTech insights, architecture thinking, and lessons from 14 years building at the intersection of data and marketing.
+          </p>
+        </div>
+      </div>
+
+      <div className="container py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-12 items-start">
+
+          {/* Main content */}
+          <div>
+            {/* Search */}
+            <div className="mb-6">
+              <input
+                type="search"
+                className="w-full max-w-sm border border-edge-dark rounded-lg px-4 py-2.5 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"
+                placeholder="Search posts…"
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                aria-label="Search blog posts"
+              />
+            </div>
+
+            {/* Category filter pills (mobile) */}
+            {Object.keys(categories).length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-8 lg:hidden">
+                <button
+                  className={`text-xs px-3 py-1 rounded-full border transition ${!activeCategory ? 'bg-accent text-white border-accent' : 'border-edge-dark text-ink-2 hover:border-ink'}`}
+                  onClick={() => setActiveCategory('')}
+                >All</button>
+                {Object.entries(categories).map(([cat, count]) => (
+                  <button
+                    key={cat}
+                    className={`text-xs px-3 py-1 rounded-full border transition ${activeCategory === cat ? 'bg-accent text-white border-accent' : 'border-edge-dark text-ink-2 hover:border-ink'}`}
+                    onClick={() => setActiveCategory(activeCategory === cat ? '' : cat)}
+                  >
+                    {cat} ({count})
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Active filter notice */}
+            {(activeCategory || search) && (
+              <div className="flex items-center gap-2 mb-6">
+                <span className="text-xs text-ink-2">
+                  {filtered.length} result{filtered.length !== 1 ? 's' : ''}
+                  {activeCategory ? ` in "${activeCategory}"` : ''}
+                  {search ? ` matching "${search}"` : ''}
+                </span>
+                <button
+                  className="text-xs text-accent hover:underline"
+                  onClick={() => { setSearch(''); setActiveCategory('') }}
+                >
+                  Clear
+                </button>
+              </div>
+            )}
+
+            {/* Posts list */}
+            <div className="divide-y divide-edge">
+              {filtered.length === 0 && (
+                <p className="py-12 text-sm text-ink-3">No posts match your search.</p>
+              )}
+              {filtered.map((post, i) => {
+                const author = AUTHORS[post.frontMatter.authorId]
+                return (
+                  <Link href={`/blogs/${post.slug}`} passHref key={i}>
+                    <a className="block py-8 group hover:bg-transparent">
+                      {post.frontMatter.thumbnailUrl && (
+                        <div className="mb-4 rounded-lg overflow-hidden">
+                          <img
+                            src={post.frontMatter.thumbnailUrl}
+                            alt={post.frontMatter.thumbnailUrlAlt || ''}
+                            className="w-full h-48 object-cover group-hover:opacity-95 transition-opacity"
+                          />
+                        </div>
+                      )}
+                      {post.frontMatter.category && (
+                        <span className="text-2xs font-bold uppercase tracking-[0.1em] text-accent">
+                          {post.frontMatter.category}
+                        </span>
+                      )}
+                      <h2 className="text-lg font-semibold text-ink mt-1 mb-2 group-hover:text-accent transition-colors">
+                        {post.frontMatter.title}
+                      </h2>
+                      <p className="text-sm text-ink-2 leading-relaxed mb-3">
+                        {post.frontMatter.description}
+                      </p>
+                      <div className="flex items-center gap-3 text-xs text-ink-3">
+                        {author && <span>{author.name}</span>}
+                        {author && post.frontMatter.date && <span>·</span>}
+                        {post.frontMatter.date && <span>{post.frontMatter.date}</span>}
+                      </div>
+                    </a>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <div className="hidden lg:block sticky top-20">
+            <p className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 mb-4">Categories</p>
+            <ul className="space-y-1">
+              <li>
+                <button
+                  className={`text-sm w-full text-left py-1 transition-colors ${!activeCategory ? 'text-ink font-medium' : 'text-ink-2 hover:text-ink'}`}
+                  onClick={() => setActiveCategory('')}
+                >
+                  All posts ({posts.length})
+                </button>
+              </li>
+              {Object.entries(categories).map(([cat, count]) => (
+                <li key={cat}>
+                  <button
+                    className={`text-sm w-full text-left py-1 transition-colors ${activeCategory === cat ? 'text-ink font-medium' : 'text-ink-2 hover:text-ink'}`}
+                    onClick={() => setActiveCategory(activeCategory === cat ? '' : cat)}
+                  >
+                    {cat} <span className="text-ink-3">({count})</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </>
+  )
+}
+
+export const getStaticProps = async () => {
+  const files = fs.readdirSync(path.join('posts'))
+  const posts = files
+    .filter(f => f.endsWith('.mdx') || f.endsWith('.md'))
+    .map(filename => {
+      const markdownWithMeta = fs.readFileSync(path.join('posts', filename), 'utf-8')
+      const { data: frontMatter } = matter(markdownWithMeta)
+      return { frontMatter, slug: filename.split('.')[0] }
+    })
+    .sort((a, b) => new Date(b.frontMatter.date || 0) - new Date(a.frontMatter.date || 0))
+
+  return { props: { posts } }
+}
