@@ -1,19 +1,29 @@
+import { useState } from 'react'
 import CONFIG from '../../Constants'
 
 const Experience = () => {
+  const [expanded, setExpanded] = useState(false)
+  const jobs = CONFIG.EXPERIENCE
+
   return (
     <section className="py-20 border-b border-edge">
       <div className="container">
         <p className="section-label">Experience</p>
-        <h2 className="text-3xl font-semibold text-ink mb-12">Enterprise experience across three continents</h2>
+        <h2 className="text-3xl font-semibold text-ink mb-12">
+          Enterprise experience across three continents
+        </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 items-start">
-          {/* Timeline */}
-          <div className="space-y-0">
-            {CONFIG.EXPERIENCE.map((job, idx) => (
+
+          {/* Timeline
+              All items are rendered in the DOM so crawlers see the full content.
+              Items beyond index 1 receive a CSS class that hides them visually
+              until the user expands — no content is ever removed from the HTML. */}
+          <div>
+            {jobs.map((job, idx) => (
               <div
                 key={job.id}
-                className={`relative pl-6 border-l-2 border-edge ${idx < CONFIG.EXPERIENCE.length - 1 ? 'pb-10' : ''}`}
+                className={`relative pl-6 border-l-2 border-edge ${idx < jobs.length - 1 ? 'pb-10' : ''} ${!expanded && idx >= 2 ? 'hidden' : ''}`}
               >
                 {/* dot */}
                 <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent block" />
@@ -33,6 +43,16 @@ const Experience = () => {
                 )}
               </div>
             ))}
+
+            {/* Toggle button — sits after the visible entries */}
+            <button
+              onClick={() => setExpanded(prev => !prev)}
+              className="mt-6 text-sm text-accent hover:text-accent-dark font-medium transition-colors flex items-center gap-1.5"
+            >
+              {expanded
+                ? 'Show less'
+                : `+ ${jobs.length - 2} earlier roles`}
+            </button>
           </div>
 
           {/* Sidebar — certs */}
@@ -61,6 +81,7 @@ const Experience = () => {
               </p>
             </div>
           </div>
+
         </div>
       </div>
     </section>
