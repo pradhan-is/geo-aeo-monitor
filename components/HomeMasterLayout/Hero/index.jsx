@@ -37,25 +37,29 @@ const Hero = () => {
           </a>
         </div>
 
-        {/* Company logo strip — SVGs served locally, no external requests */}
-        <div className="border-t border-edge pt-8 pb-10">
-          <p className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 mb-7">
-            Experience from
-          </p>
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+        {/* Company logo strip — inline with label, SVGs served locally */}
+        <div className="border-t border-edge pt-7 pb-10">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <span className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 shrink-0">
+              Experience from
+            </span>
+            <span className="text-ink-3 text-2xs shrink-0">—</span>
             {companies.map(company => (
-              <div
+              <a
                 key={company.id}
+                href={company.linkedin}
+                target="_blank"
+                rel="noreferrer noopener"
                 className="company-logo-item"
                 title={`${company.name} · ${company.period}`}
+                aria-label={`${company.name} on LinkedIn`}
               >
                 <img
                   src={company.logo}
                   alt={company.name}
-                  height="28"
                   className="company-logo-img"
                 />
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -64,15 +68,15 @@ const Hero = () => {
 
       <style jsx>{`
         .company-logo-img {
-          height: 28px;
+          height: 11px;
           width: auto;
-          max-width: 120px;
+          max-width: 80px;
           object-fit: contain;
-          filter: grayscale(1) opacity(0.35);
-          transition: filter 0.25s ease;
+          filter: grayscale(1) opacity(0.4);
+          transition: filter 0.2s ease;
         }
         .company-logo-item:hover .company-logo-img {
-          filter: grayscale(0) opacity(0.9);
+          filter: grayscale(0) opacity(1);
         }
       `}</style>
     </section>

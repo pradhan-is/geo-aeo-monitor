@@ -1,19 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" fill="none">
-  <!-- BMC Software wordmark — bold weight, brand red with "software" subtitle -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 22" fill="none">
   <text
-    x="0" y="20"
+    x="0" y="17"
     font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
     font-weight="800"
     font-size="18"
     letter-spacing="1"
     fill="#C8102E"
   >BMC</text>
-  <text
-    x="0" y="30"
-    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
-    font-weight="400"
-    font-size="9"
-    letter-spacing="2.5"
-    fill="#C8102E"
-  >SOFTWARE</text>
 </svg>
