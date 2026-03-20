@@ -14,7 +14,6 @@
   "dependencies": {
     "@types/jest": "^29.5.1",
     "@types/react-dom": "^18.2.1",
-    "firebase": "^9.8.1",
     "fuse.js": "^7.1.0",
     "next": "^12.3.4",
     "next-sitemap": "^2.5.24",
