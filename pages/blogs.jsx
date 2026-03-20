@@ -132,36 +132,46 @@ export default function BlogsPage({ posts }) {
               )}
               {filtered.map((post, i) => {
                 const author = AUTHORS[post.frontMatter.authorId]
+                const { thumbnailUrl, thumbnailUrlAlt, category, title, description, date } = post.frontMatter
                 return (
                   <Link href={`/blogs/${post.slug}`} passHref key={i}>
-                    <a className="block py-8 group hover:bg-transparent">
-                      {post.frontMatter.thumbnailUrl && (
-                        <div className="mb-4 rounded-lg overflow-hidden relative h-48">
+                    <a className="flex items-start gap-4 py-5 group">
+
+                      {/* Thumbnail — fixed size, left-aligned */}
+                      {thumbnailUrl && (
+                        <div className="relative shrink-0 w-28 h-20 sm:w-36 sm:h-24 rounded-md overflow-hidden bg-surface-alt">
                           <Image
-                            src={post.frontMatter.thumbnailUrl}
-                            alt={post.frontMatter.thumbnailUrlAlt || ''}
+                            src={thumbnailUrl}
+                            alt={thumbnailUrlAlt || ''}
                             layout="fill"
                             objectFit="cover"
-                            className="group-hover:opacity-95 transition-opacity"
+                            className="group-hover:opacity-90 transition-opacity duration-200"
                           />
                         </div>
                       )}
-                      {post.frontMatter.category && (
-                        <span className="text-2xs font-bold uppercase tracking-[0.1em] text-accent">
-                          {post.frontMatter.category}
-                        </span>
-                      )}
-                      <h2 className="text-lg font-semibold text-ink mt-1 mb-2 group-hover:text-accent transition-colors">
-                        {post.frontMatter.title}
-                      </h2>
-                      <p className="text-sm text-ink-2 leading-relaxed mb-3">
-                        {post.frontMatter.description}
-                      </p>
-                      <div className="flex items-center gap-3 text-xs text-ink-3">
-                        {author && <span>{author.name}</span>}
-                        {author && post.frontMatter.date && <span>·</span>}
-                        {post.frontMatter.date && <span>{post.frontMatter.date}</span>}
+
+                      {/* Content — fills remaining width */}
+                      <div className="flex-1 min-w-0 flex flex-col justify-between" style={{ minHeight: '5rem' }}>
+                        <div>
+                          {category && (
+                            <span className="text-2xs font-bold uppercase tracking-[0.1em] text-accent">
+                              {category}
+                            </span>
+                          )}
+                          <h2 className="text-sm font-semibold text-ink leading-snug mt-0.5 mb-1.5 group-hover:text-accent transition-colors line-clamp-2">
+                            {title}
+                          </h2>
+                          <p className="text-xs text-ink-2 leading-relaxed line-clamp-2 hidden sm:block">
+                            {description}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs text-ink-3 mt-2">
+                          {author && <span>{author.name}</span>}
+                          {author && date && <span>·</span>}
+                          {date && <span>{date}</span>}
+                        </div>
                       </div>
+
                     </a>
                   </Link>
                 )

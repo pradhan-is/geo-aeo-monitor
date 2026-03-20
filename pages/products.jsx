@@ -70,16 +70,26 @@ export default function ApplicationsPage() {
                 </div>
               )}
 
-              {app.url && (
-                <a
-                  href={app.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-dark transition-colors"
-                >
-                  View on VS Code Marketplace →
-                </a>
-              )}
+              <div className="flex items-center gap-4 flex-wrap">
+                {app.webUrl && (
+                  <a
+                    href={app.webUrl}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-dark transition-colors"
+                  >
+                    Open Web App →
+                  </a>
+                )}
+                {app.url && (
+                  <a
+                    href={app.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-ink transition-colors"
+                  >
+                    VS Code Marketplace ↗
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>

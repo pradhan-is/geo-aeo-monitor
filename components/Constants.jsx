@@ -263,7 +263,8 @@ const CONFIG = {
                         "Event Modelling",
                         "Customer journey visualisation"
                     ],
-                    "url": "https://marketplace.visualstudio.com/items?itemName=pradhan.eventmodeler"
+                    "url": "https://marketplace.visualstudio.com/items?itemName=pradhan.eventmodeler",
+                    "webUrl": "/app/event-modeler"
                 }
             ],
             "RECOGNITIONS": [
