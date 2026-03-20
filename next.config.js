@@ -13,6 +13,16 @@ const nextConfig = {
         destination: '/blogs/:slug',
         permanent: true,
       },
+      {
+        source: '/applications',
+        destination: '/products',
+        permanent: true,
+      },
+      {
+        source: '/open-source-martech',
+        destination: '/stack-builder',
+        permanent: true,
+      },
     ]
   },
 }

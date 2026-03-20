@@ -1,7 +1,7 @@
 import CONFIG from '../Constants'
 
 const About = () => {
-  const { INTRO, CURRENT, EXPERTISE, EXPLORING, OPEN_FOR, STATS } = CONFIG.ABOUT
+  const { INTRO, CURRENT, EXPERTISE, EXPLORING, OPEN_FOR, STATS, PLATFORMS } = CONFIG.ABOUT
 
   return (
     <section id="about" className="py-20 border-b border-edge">
@@ -29,7 +29,25 @@ const About = () => {
               ))}
             </ul>
 
-            <p className="text-sm text-ink-2 leading-7">{EXPLORING}</p>
+            <p className="text-sm text-ink-2 leading-7 mb-8">{EXPLORING}</p>
+
+            {PLATFORMS && PLATFORMS.length > 0 && (
+              <>
+                <p className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 mb-3">
+                  Platforms &amp; tools
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {PLATFORMS.map(p => (
+                    <span
+                      key={p}
+                      className="text-xs font-medium text-ink-2 bg-surface-alt border border-edge rounded px-3 py-1"
+                    >
+                      {p}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
           {/* Right — sidebar */}

@@ -4,10 +4,8 @@ const Footer = () => {
   const links = [
     { href: '/', label: 'Home' },
     { href: '/blogs', label: 'Blogs' },
-    { href: '/applications', label: 'Applications' },
-    { href: '/open-source-martech', label: 'Stack Builder' },
-    { href: '/architecture', label: 'Architecture' },
-    { href: '/technology', label: 'Technology' },
+    { href: '/products', label: 'Products' },
+    { href: '/stack-builder', label: 'Stack Builder' },
   ]
 
   return (

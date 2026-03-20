@@ -16,11 +16,11 @@ const CONFIG = {
         { id: "tcs",      name: "TCS",      period: "2011–2013",    linkedin: "https://www.linkedin.com/company/tata-consultancy-services/" },
     ],
     "HOME_PAGE": {
-        "META_TITLE": "Santosh Pradhan — MarTech Solutions Architect, Munich",
-        "META_DESCRIPTION": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS in Munich. He designs the systems that connect customer intelligence to marketing execution — turning fragmented data into coherent, personalised experiences.",
-        "HERO_EYEBROW": "MarTech Strategist & Solutions Architect · Munich",
+        "META_TITLE": "Santosh Pradhan — MarTech & Salesforce Architect, Munich",
+        "META_DESCRIPTION": "MarTech Solutions Architect at ZEISS, Munich. Santosh Pradhan specialises in CDP architecture, Salesforce Marketing Cloud, first-party data strategy, and AI-driven personalisation for enterprise marketing.",
+        "HERO_EYEBROW": "MarTech Solutions Architect · Customer Data & Experience Systems · Munich",
         "HERO_TAGLINE": "Architect by background.\nBuilder by nature.",
-        "HERO_BIO": "I design the systems that connect customer intelligence to marketing execution — helping enterprises turn fragmented data into experiences that are actually personal.",
+        "HERO_BIO": "I design the systems that connect customer data to marketing execution — helping enterprises implement CDPs, rationalise their MarTech stack, and turn fragmented data into experiences that are actually personal.",
         "HERO_CTA_PRIMARY": "Read the blog",
         "HERO_CTA_SECONDARY": "studio@pradhan.is",
         "HERO_STATS": ["ZEISS · SIXT · Deloitte", "Enterprise MarTech", "15+ Salesforce certs", "Munich"],
@@ -35,26 +35,40 @@ const CONFIG = {
     },
     ABOUT: {
         INTRO: "Across Deloitte, SIXT, and now ZEISS, I've seen the same gap: enterprises that know their customers in aggregate but can't reach them as individuals. Closing that gap is what I do.",
-        CURRENT: "Currently at ZEISS Group, I design customer data solutions that make personalisation possible at enterprise scale — bridging IT and Marketing so that data reaches the people who need to act on it.",
+        CURRENT: "Currently at ZEISS Group, I design Customer Data Platform architecture and data activation pipelines that make personalisation possible at enterprise scale — bridging IT and Marketing so that data reaches the people who need to act on it.",
         EXPERTISE: [
             "Customer journey architecture & omnichannel orchestration",
             "MarTech stack design, integration & rationalisation",
-            "Data governance, identity resolution & activation",
-            "Composable architecture & vendor-neutral strategy",
-            "AI readiness for marketing organisations",
+            "CDP selection, implementation & data activation",
+            "Data governance, identity resolution & first-party data strategy",
+            "Composable & headless MarTech architecture",
+            "AI readiness and automation for marketing organisations",
         ],
-        EXPLORING: "Actively exploring how AI can make customer intelligence more actionable — and how to bring data engineering closer to the marketing teams that depend on it.",
+        EXPLORING: "Actively exploring how AI agents and real-time data activation can make customer intelligence more actionable — and how to bring data engineering closer to the marketing teams that depend on it.",
         OPEN_FOR: [
             "Customer experience strategy & MarTech architecture",
-            "Stack audits, rationalisation & modernisation",
-            "First-party data & personalisation strategy",
+            "CDP vendor evaluation, selection & implementation",
+            "MarTech stack audits, rationalisation & modernisation",
+            "First-party data strategy & identity resolution",
             "AI readiness for marketing organisations",
-            "Composable architecture design & vendor evaluation",
+            "Composable architecture design & vendor-neutral advisory",
         ],
         STATS: [
             { num: "14+", label: "Years in enterprise MarTech" },
             { num: "15+", label: "Salesforce certifications" },
             { num: "3×", label: "Marketing Cloud Champion" },
+        ],
+        PLATFORMS: [
+            "Salesforce Marketing Cloud",
+            "Salesforce Sales Cloud",
+            "Salesforce Service Cloud",
+            "Adobe Experience Platform",
+            "Adobe RT-CDP",
+            "Adobe Target",
+            "Analytics",
+            "Segment",
+            "Databricks",
+            "Next.js",
         ]
     },
     PERSPECTIVE: [
@@ -95,6 +109,7 @@ const CONFIG = {
             period: "Jan 2024 – Present",
             title: "Solutions Architect – MarTech",
             company: "ZEISS Group",
+            linkedin: "https://www.linkedin.com/company/zeiss-group/",
             location: "Munich, Germany",
             bullets: [
                 "Building scalable, privacy-first customer data solutions connecting IT and Marketing",
@@ -106,6 +121,7 @@ const CONFIG = {
             period: "Apr 2022 – Dec 2023",
             title: "Technical Product Manager",
             company: "SIXT",
+            linkedin: "https://www.linkedin.com/company/sixt/",
             location: "Munich, Germany",
             bullets: [
                 "Owned platform handling millions of transactional emails per year",
@@ -119,6 +135,7 @@ const CONFIG = {
             period: "Mar 2018 – Apr 2022",
             title: "Senior Manager, Salesforce Architect",
             company: "SIXT",
+            linkedin: "https://www.linkedin.com/company/sixt/",
             location: "Munich, Germany",
             bullets: [
                 "Owned Salesforce platform strategy and project management",
@@ -131,6 +148,7 @@ const CONFIG = {
             period: "Apr 2016 – Mar 2018",
             title: "Manager, Salesforce Development",
             company: "SIXT",
+            linkedin: "https://www.linkedin.com/company/sixt/",
             location: "Munich, Germany",
             bullets: [
                 "Migrated legacy stacks to Salesforce platform",
@@ -141,6 +159,7 @@ const CONFIG = {
             period: "Jan 2015 – Mar 2016",
             title: "Product Developer",
             company: "BMC Software",
+            linkedin: "https://www.linkedin.com/company/bmc-software/",
             location: "Bengaluru, India",
             bullets: [
                 "R&D projects with Salesforce and emerging technologies",
@@ -151,6 +170,7 @@ const CONFIG = {
             period: "Nov 2013 – Dec 2014",
             title: "Consultant",
             company: "Deloitte Digital",
+            linkedin: "https://www.linkedin.com/company/deloitte/",
             location: "Bangalore, India",
             bullets: [
                 "Delivered for Fortune 500 clients across large-scale, multi-million dollar projects",
@@ -161,6 +181,7 @@ const CONFIG = {
             period: "Mar 2011 – Nov 2013",
             title: "Software Engineer",
             company: "Tata Consultancy Services",
+            linkedin: "https://www.linkedin.com/company/tata-consultancy-services/",
             location: "India",
             bullets: [
                 "Started career building Salesforce solutions",
@@ -318,13 +339,30 @@ const CONFIG = {
             { "@type": "EducationalOccupationalCredential", "name": "Salesforce Certified System Architect", "credentialCategory": "Certification" }
         ],
         "knowsAbout": [
-            "Marketing Technology", "MarTech", "Marketing Automation",
-            "Customer Data Platform", "CDP", "Data Governance",
-            "Salesforce Marketing Cloud", "Adobe Experience Cloud",
-            "Composable Architecture", "AI in Marketing",
-            "Digital Transformation", "Omnichannel Marketing",
-            "Privacy-first Marketing", "Data Activation",
-            "B2B Marketing Technology", "Enterprise Architecture"
+            "Marketing Technology", "MarTech", "MarTech Solutions Architecture",
+            "Marketing Automation", "Customer Data Platform", "CDP",
+            "Composable CDP", "Real-time CDP", "CDP Implementation",
+            "CDP Vendor Selection", "CDP Architecture Design",
+            "Data Governance for Marketing", "Identity Resolution",
+            "First-party Data Strategy", "Cookieless Marketing",
+            "Salesforce Marketing Cloud", "Salesforce Data Cloud",
+            "Salesforce Marketing Cloud Email Specialist",
+            "Salesforce Application Architect", "Salesforce System Architect",
+            "Adobe Experience Platform", "Adobe Experience Cloud",
+            "Adobe Journey Optimizer", "Adobe Real-Time CDP",
+            "Adobe Analytics", "Adobe Target", "Adobe Campaign",
+            "MarTech Stack Audit", "MarTech Stack Rationalisation",
+            "Omnichannel Marketing Orchestration", "Customer Journey Mapping",
+            "Composable Architecture", "Headless MarTech",
+            "MACH Architecture", "API-first Marketing Technology",
+            "AI in Marketing", "Marketing Personalisation",
+            "Data Activation", "Marketing Data Strategy",
+            "Digital Transformation", "Enterprise Architecture",
+            "B2B Marketing Technology", "Privacy-first Marketing",
+            "Customer Experience Architecture", "Marketing Measurement",
+            "GDPR for Marketing", "Consent Management",
+            "EU AI Act for Marketing", "Data Privacy Architecture",
+            "Marketing Data Governance", "Marketing Data Quality"
         ],
         "alumniOf": [
             { "@type": "Organization", "name": "Tata Consultancy Services" },
@@ -342,23 +380,71 @@ const CONFIG = {
                 "name": "Who is Santosh Pradhan?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS Group in Munich, Germany. With 14+ years of enterprise consulting experience across TCS, Deloitte, BMC Software, SIXT, and ZEISS, he specialises in Customer Data Platform design, MarTech stack modernisation, data governance, and AI-driven marketing automation."
+                    "text": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS Group in Munich, Germany. With 14+ years of enterprise consulting experience across TCS, Deloitte, BMC Software, SIXT, and ZEISS, he specialises in Customer Data Platform design, Salesforce Marketing Cloud implementation, MarTech stack modernisation, and AI-driven marketing personalisation."
                 }
             },
             {
                 "@type": "Question",
-                "name": "What does Santosh Pradhan specialise in?",
+                "name": "What does a MarTech Solutions Architect do?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh specialises in CDP (Customer Data Platform) design and implementation, enterprise MarTech stack modernisation, data governance and activation at scale, and technology strategy and vendor evaluation. He is also a Salesforce Marketing Cloud Champion (2020–2022) with 15+ Salesforce certifications."
+                    "text": "A MarTech Solutions Architect designs the systems, data flows, and integrations that connect marketing technology platforms — CDP, CRM, email, analytics, and automation — into a cohesive stack that drives measurable business outcomes. They translate business strategy into technical architecture, conduct stack audits, evaluate vendors, govern data quality, and ensure that marketing data reaches the teams who need to act on it."
                 }
             },
             {
                 "@type": "Question",
-                "name": "What is a MarTech Solutions Architect?",
+                "name": "What is a Customer Data Platform (CDP)?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "A MarTech Solutions Architect designs the systems and data flows that connect marketing technology platforms — CRM, CDP, email, analytics, and automation — into a cohesive stack that drives measurable business outcomes. They bridge IT and Marketing strategy with technical implementation."
+                    "text": "A Customer Data Platform (CDP) is a packaged software system that creates a persistent, unified customer database accessible to other marketing systems. Unlike CRMs (which manage sales relationships) or DMPs (which handle anonymous audience data), a CDP ingests first-party data from all touchpoints, resolves identity across channels, and makes real-time customer profiles available for personalisation, segmentation, and activation across email, paid media, web, and mobile."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between a CDP and a CRM?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A CRM (Customer Relationship Management) system manages known customer relationships — primarily for sales and service teams. A CDP (Customer Data Platform) is designed for marketing use cases: it ingests behavioural, transactional, and identity data from all sources, resolves customer identity across touchpoints, and makes unified profiles available for real-time activation. CDPs complement CRMs — they don't replace them. Salesforce Data Cloud, for example, acts as a CDP layer on top of the Salesforce CRM ecosystem."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do you audit a MarTech stack?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A MarTech stack audit involves four phases: (1) Inventory — cataloguing every tool, integration, and data flow in use; (2) Assessment — evaluating each tool against business outcomes, usage rates, and redundancy; (3) Gap analysis — identifying where data breaks down or capabilities are missing; (4) Roadmap — recommending which tools to retire, consolidate, or replace, with a sequenced modernisation plan. A good audit also examines the organisational model — who owns what, and whether IT and Marketing are aligned on data definitions and activation."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is first-party data strategy?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A first-party data strategy is an organisation's plan for collecting, governing, and activating data that customers share directly — through website visits, purchases, loyalty programmes, and CRM interactions. With third-party cookies deprecated, first-party data has become the primary foundation for personalisation. A strong strategy covers consent management, data quality standards, identity resolution, and activation architecture — ensuring that data collected with customer consent can reach the right marketing systems at the right time."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is identity resolution in marketing?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Identity resolution is the process of matching and merging fragmented customer records — from different devices, channels, and systems — into a single, accurate customer profile. It uses deterministic matching (email, phone, loyalty ID) and probabilistic matching (device fingerprinting, behavioural signals) to unify anonymous and known interactions. Identity resolution is a foundational capability for CDPs and is essential for accurate attribution, personalisation, and suppression across paid and owned channels."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "When should a company hire a MarTech architect?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A company should engage a MarTech architect when: (1) marketing technology investments are growing but ROI is unclear; (2) data is siloed across platforms and customer profiles are fragmented; (3) the team is evaluating a major platform investment (CDP, MAP, CRM); (4) personalisation initiatives are stalling due to data quality issues; or (5) IT and Marketing cannot agree on a shared technical roadmap. A MarTech architect provides independent, vendor-neutral guidance that aligns strategy with implementation."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What Salesforce certifications does Santosh Pradhan hold?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Santosh Pradhan holds 15+ Salesforce certifications, including Marketing Cloud Email Specialist, Marketing Cloud Consultant, Marketing Cloud Administrator, Marketing Cloud Developer, Application Architect, System Architect, and Certified Consultant. He was also recognised as a Salesforce Marketing Cloud Champion for three consecutive years (2020–2022)."
                 }
             },
             {
@@ -366,7 +452,15 @@ const CONFIG = {
                 "name": "What MarTech platforms does Santosh Pradhan work with?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh works with Salesforce Marketing Cloud (4 specialist certifications), Adobe Experience Cloud, Customer Data Platforms (CDP), and open-source marketing automation tools. He has 15+ Salesforce certifications including Application Architect and System Architect."
+                    "text": "Santosh works with Salesforce Marketing Cloud, Salesforce Data Cloud, Adobe Experience Platform, Adobe Analytics, Adobe Target, and CDP platforms including Segment. He has deep expertise in MarTech integration architecture, data pipeline design, and enterprise-scale data activation across paid, owned, and earned channels."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is composable CDP architecture?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Composable CDP architecture is an approach where, instead of a packaged CDP ingesting and storing all customer data, a company builds customer profiles directly on top of their existing data warehouse (Snowflake, BigQuery, Databricks). Activation layers (Hightouch, Census, Segment) then push segments to marketing tools. This gives enterprises more control over data governance and cost, but requires stronger data engineering capability. It is most suitable for organisations that already have mature data infrastructure."
                 }
             },
             {
@@ -374,11 +468,69 @@ const CONFIG = {
                 "name": "Where is Santosh Pradhan based?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh Pradhan is based in Munich, Bavaria, Germany, and works at ZEISS Group. He works with clients internationally across Europe."
+                    "text": "Santosh Pradhan is based in Munich, Bavaria, Germany, and works at ZEISS Group. He advises clients internationally across Europe on MarTech strategy, CDP architecture, and Salesforce implementations."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How does GDPR affect MarTech personalisation in Europe?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "GDPR requires that personal data used for personalisation is collected with explicit consent or a documented legitimate interest. For European MarTech stacks, this means integrating a Consent Management Platform (CMP) at the data collection layer, ensuring CDPs honour right-to-erasure requests, and building activation architectures that respect consent signals in real time. Germany enforces GDPR with particular strictness under the BDSG, making privacy-first design a non-negotiable for any enterprise operating in the DACH market."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is MACH architecture in marketing technology?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "MACH stands for Microservices, API-first, Cloud-native, and Headless — a composable approach to marketing technology where individual best-of-breed tools interoperate via APIs rather than relying on a single monolithic vendor suite. The MACH Alliance promotes this approach as an alternative to legacy all-in-one platforms. While composable MACH stacks offer flexibility and faster vendor replacement cycles, they require mature API management and data engineering capabilities. Most enterprises benefit from a hybrid: a core platform for orchestration combined with composable components at the edges."
                 }
             }
         ]
-    }
+    },
+    HOME_FAQ_VISIBLE: [
+        {
+            q: "What does a MarTech Solutions Architect do?",
+            a: "A MarTech Solutions Architect designs the systems, data flows, and integrations that connect marketing technology platforms — CDP, CRM, email, analytics, and automation — into a cohesive stack. They translate business strategy into technical architecture, conduct stack audits, evaluate vendors, and ensure marketing data reaches the teams who need to act on it."
+        },
+        {
+            q: "What is a Customer Data Platform (CDP)?",
+            a: "A CDP creates a persistent, unified customer profile by ingesting first-party data from all touchpoints, resolving identity across channels, and making real-time profiles available for personalisation and activation across email, paid media, web, and mobile. Unlike a CRM, it is purpose-built for marketing activation."
+        },
+        {
+            q: "What is the difference between a CDP and a CRM?",
+            a: "A CRM manages known customer relationships for sales and service teams. A CDP is designed for marketing: it resolves customer identity across channels, unifies behavioural and transactional data, and activates profiles in real time. CDPs complement CRMs — Salesforce Data Cloud, for example, acts as a CDP layer on top of the Salesforce ecosystem."
+        },
+        {
+            q: "How do you audit a MarTech stack?",
+            a: "A stack audit covers four phases: inventory (cataloguing every tool and integration), assessment (evaluating against business outcomes and usage), gap analysis (where data breaks down or capabilities are missing), and roadmap (what to retire, consolidate, or replace). A thorough audit also examines organisational ownership and IT–Marketing alignment."
+        },
+        {
+            q: "What is first-party data strategy?",
+            a: "A first-party data strategy is a plan for collecting, governing, and activating data that customers share directly — through purchases, website visits, loyalty programmes. With third-party cookies deprecated, it is now the primary foundation for personalisation. It covers consent management, identity resolution, data quality, and activation architecture."
+        },
+        {
+            q: "When should a company hire a MarTech architect?",
+            a: "Engage a MarTech architect when: marketing technology ROI is unclear, customer data is siloed across platforms, you are evaluating a major platform investment (CDP, MAP, CRM), personalisation initiatives are stalling due to data quality issues, or IT and Marketing cannot agree on a shared technical roadmap."
+        },
+        {
+            q: "What is composable CDP architecture?",
+            a: "Composable CDP builds customer profiles directly on an existing data warehouse (Snowflake, BigQuery) and uses activation layers (Hightouch, Census, Segment) to push segments to marketing tools. It gives enterprises more data governance control, but requires mature data engineering capability. Best suited to organisations with existing data infrastructure."
+        },
+        {
+            q: "What is identity resolution in marketing?",
+            a: "Identity resolution matches and merges fragmented customer records — from different devices, channels, and systems — into a single, accurate customer profile. It uses deterministic matching (email, phone, loyalty ID) and probabilistic methods. It is a foundational CDP capability and essential for accurate attribution, personalisation, and cross-channel suppression."
+        },
+        {
+            q: "How does GDPR affect MarTech and personalisation?",
+            a: "GDPR requires that personal data is collected with a lawful basis — typically consent or legitimate interest — and used only for the purposes stated at collection. For MarTech, this means consent management platforms (CMPs) must gate tracking and data collection, CDPs must honour data subject rights (access, deletion, portability), and personalisation must be built on first-party, consent-based data. Germany enforces GDPR among the strictest in the EU, making privacy-first architecture essential for any organisation operating in the DACH market."
+        },
+        {
+            q: "What is the difference between a suite MarTech stack and a composable (MACH) stack?",
+            a: "A suite approach uses a single vendor's platform (e.g. Adobe Experience Cloud, Salesforce) for most marketing capabilities, offering deep integration but vendor lock-in. A composable or MACH (Microservices, API-first, Cloud-native, Headless) stack assembles best-of-breed tools that interoperate via APIs, offering more flexibility but higher integration complexity. The right choice depends on internal data engineering maturity, vendor relationships, and the pace of capability change. Most enterprises benefit from a hybrid: a core platform for orchestration, composable components at the edges."
+        },
+    ]
 }
 
 export default CONFIG

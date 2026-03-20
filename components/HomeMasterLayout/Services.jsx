@@ -8,8 +8,11 @@ const Services = () => {
       <div className="container">
         <p className="section-label">Services</p>
         <h2 className="text-3xl font-semibold text-ink mb-3">What I do</h2>
-        <p className="text-sm text-ink-2 mb-10 max-w-xl leading-relaxed">
-          Independent advisory and hands-on architecture across the full customer data stack.
+        <p className="text-sm text-ink-2 mb-2 max-w-xl leading-relaxed">
+          Independent advisory and hands-on architecture across the full customer data and MarTech stack.
+        </p>
+        <p className="text-xs text-ink-3 mb-10 max-w-2xl leading-relaxed">
+          I work best with mid-market to enterprise organisations running Adobe Experience Cloud or Salesforce stacks — or evaluating their first CDP investment — who need vendor-neutral architecture, not another agency pitch.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

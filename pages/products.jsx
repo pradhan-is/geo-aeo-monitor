@@ -7,16 +7,16 @@ export default function ApplicationsPage() {
   return (
     <>
       <Head>
-        <title>Applications — Santosh Pradhan</title>
+        <title>Products — Santosh Pradhan</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <meta name="description" content="Open-source applications and tools built by Santosh Pradhan — MarTech Solutions Architect in Munich, Germany." />
-        <meta property="og:title" content="Applications — Santosh Pradhan" />
+        <meta property="og:title" content="Products — Santosh Pradhan" />
         <meta property="og:description" content="Open-source applications and tools built by Santosh Pradhan." />
         <meta property="og:type" content={CONFIG.META_OG_TYPE_WEBSITE} />
         <meta property="og:site_name" content={CONFIG.META_OG_SITENAME} />
-        <meta property="og:url" content={`${CONFIG.HOST_URL}/applications`} />
+        <meta property="og:url" content={`${CONFIG.HOST_URL}/products`} />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={`${CONFIG.HOST_URL}/applications`} />
+        <link rel="canonical" href={`${CONFIG.HOST_URL}/products`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -41,7 +41,7 @@ export default function ApplicationsPage() {
       <div className="py-14 border-b border-edge">
         <div className="container">
           <p className="section-label">Open source</p>
-          <h1 className="text-3xl font-semibold text-ink mb-3">Applications</h1>
+          <h1 className="text-3xl font-semibold text-ink mb-3">Products</h1>
           <p className="text-sm text-ink-2 max-w-lg leading-relaxed">
             Tools and applications built to solve real problems in software architecture and marketing technology.
           </p>

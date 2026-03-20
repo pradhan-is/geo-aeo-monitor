@@ -7,7 +7,7 @@
 - AI-driven marketing automation
 - Adobe & Salesforce MarTech ecosystems
 - Open-source digital marketing tooling
-- Customer Data Platforms (CDP) and omnichannel personalization
+- Customer experience architecture and omnichannel personalization
 
 ## Strategic Goals
 
@@ -16,68 +16,109 @@
 3. **Virality** — Blog posts and tools should be inherently shareable. Think: "save this, share this."
 4. **Minimalism** — Clean, fast, distraction-free. No bloat. Every element earns its place.
 
+### Tone & Positioning
+- Frame expertise around **customer journey and experience** — not CDP-first or tool-first.
+- Avoid repeating tenure numbers ("14 years", "14+ years") across sections. Mention experience once, naturally.
+- Strategic and outcome-focused over technology-stack-focused.
+
 ## Tech Stack
 
 | Layer | Technology |
 |---|---|
 | Framework | Next.js 12.3.4 (Pages Router) |
 | Language | TypeScript + JavaScript |
-| Styling | CSS Modules + Bootstrap 5 + Global CSS |
+| Styling | **Tailwind CSS v3** + Global CSS (`globals.css`) |
 | Content | MDX (via `next-mdx-remote` + `gray-matter`) |
 | Backend | Firebase (Firestore) |
 | Analytics | Google Tag Manager (`GTM-T9F3FZW`) |
 | Sitemap | `next-sitemap` (runs post-build) |
-| Fonts | Poppins (UI) + Lora (content) via Google Fonts |
+| Fonts | Inter (UI) via Google Fonts; Lora (article body) |
 | Deploy | Vercel |
+
+> **Bootstrap has been fully removed.** Do not add Bootstrap classes or re-import Bootstrap. Use Tailwind exclusively.
 
 ## Directory Structure
 
 ```
-/pages/               — Next.js routes
-  index.js            — Home page
-  about.jsx           — Blog listing
-  architecture.jsx    — Architecture listing
-  framework.jsx       — Framework listing
-  technology.jsx      — Technology listing
-  trend.jsx           — Trend listing
-  poc.jsx             — PoC listing
-  quiz/               — Quiz pages
-  [category]/[slug].js — Dynamic blog post routes
-  _app.js             — Global wrapper (Nav, Footer, GTM, styles)
-  _document.js        — HTML shell (fonts, Bootstrap CDN)
+/pages/
+  index.js              — Home page
+  blogs.jsx             — Blog listing (with search + category filter)
+  open-source-martech.jsx — Stack Builder tool
+  applications.jsx      — Applications listing
+  poc.jsx               — PoC listing
+  quiz.js               — Quiz page
+  about.jsx             — Redirects to /blogs (kept for legacy; use blogs.jsx)
+  [category]/[slug].js  — Dynamic blog post routes
+  _app.js               — Global wrapper (Nav, Footer, GTM, styles)
+  _document.js          — HTML shell (fonts only — no Bootstrap CDN)
 
 /components/
-  Constants.jsx       — SINGLE SOURCE OF TRUTH for site config, services, certifications, schema
-  Authors.jsx         — Author profiles
-  Nav.jsx             — Navigation
-  Footer.jsx          — Footer
-  HomeMasterLayout/   — Home page section orchestrator
-    Hero/             — Hero section
-    About/            — About section with stats
-    Services/         — Services list
-    Certifications/   — Certifications
-    Frameworks/       — Apps/tools built
-    News/             — News/updates
-    Timeline/         — Timeline
-    ArchitectureHighlights/
-    FrameworkHighlights/
-    TechnologyHighlights/
+  Constants.jsx         — SINGLE SOURCE OF TRUTH for site config, services, certifications, schema
+  Authors.jsx           — Author profiles
+  Nav.jsx               — Navigation (React useState mobile menu — no Bootstrap JS)
+  Footer.jsx            — Footer
+  HomeMasterLayout/
+    index.js            — Section orchestrator
+    Hero/               — Hero: eyebrow, tagline, bio, CTAs, company strip
+    About.jsx           — About section with stats sidebar
+    Experience/         — Timeline with expand/collapse toggle (SEO-safe: all DOM nodes present)
+    Perspective/        — "Patterns from the enterprise coalface" cards
+    Philosophy/         — Philosophy section
+    Services.jsx        — Services list
+    Frameworks.jsx      — Apps/tools built
 
 /posts/               — Main blog MDX files
-/posts_architecture/  — Architecture MDX posts
-/posts_framework/     — Framework MDX posts
-/posts_technology/    — Technology MDX posts
-/posts_trend/         — Trend MDX posts
 
 /styles/
-  globals.css         — Primary global stylesheet (24KB)
-  navbar.css          — Nav-specific styles
-  sidebar.css         — Sidebar styles
+  globals.css           — Primary stylesheet: @tailwind directives + @layer base/components
 
 /public/img/          — All images (profile, thumbnails, home, architecture)
 /assets/              — Quiz JSON data
 /firebase/client.js   — Firebase initialization
+/tailwind.config.js   — Tailwind design tokens (colours, container, fonts, spacing)
+/postcss.config.js    — PostCSS: tailwindcss + autoprefixer
 ```
+
+## Tailwind Design Tokens
+
+Defined in `tailwind.config.js`. Always use these semantic tokens — never hardcode hex values.
+
+### Colours
+| Token | Value | Usage |
+|---|---|---|
+| `ink` | `#202124` | Primary text |
+| `ink-2` | `#5f6368` | Secondary text |
+| `ink-3` | `#80868b` | Tertiary / muted text |
+| `accent` | `#1a73e8` | Interactive elements, links, dots |
+| `accent-dark` | `#012970` | Dark backgrounds (Perspective section) |
+| `accent-mid` | `#4154f1` | Alternate accent |
+| `surface` | `#ffffff` | Page background |
+| `surface-alt` | `#f8f9fa` | Card / sidebar backgrounds |
+| `edge` | `#e8eaed` | Borders, dividers |
+| `edge-dark` | `#dadce0` | Stronger borders |
+
+### Typography
+- Font: `Inter` (sans-serif stack)
+- Custom size: `text-2xs` = `0.7rem`
+- `section-label` component class: uppercase, accent, tracked — defined in `@layer components`
+
+### Container
+- Centered, `max-width: 1200px` at `xl`, padding `1.25rem` (mobile) / `2rem` (desktop)
+
+## Route Map & Redirects
+
+| Old route | New route | Method |
+|---|---|---|
+| `/about` | `/blogs` | 308 permanent redirect (`next.config.js`) |
+| `/about/:slug` | `/blogs/:slug` | 308 permanent redirect |
+
+Redirects are configured in `next.config.js` `redirects()`. Do not remove them.
+
+## Navigation Links (current)
+- Blogs → `/blogs`
+- Applications → `/applications`
+- Stack Builder → `/open-source-martech`
+- LinkedIn ↗ (external)
 
 ## Content Architecture
 
@@ -105,8 +146,8 @@ imgType: string                 # e.g., 'image/jpg'
 ```
 
 ### Content Categories
-- **about/** — General MarTech insights, personal story
-- **architecture/** — System design, CDP architecture, data flows
+- **blogs/** — General MarTech insights, personal story (was `about/`)
+- **architecture/** — System design, data flows
 - **framework/** — Tools, frameworks, methodologies
 - **technology/** — Stack reviews, Adobe/Salesforce deep dives
 - **trend/** — Industry trends, AI in marketing
@@ -117,23 +158,22 @@ imgType: string                 # e.g., 'image/jpg'
 Name:       Santosh Pradhan
 Title:      MarTech Solutions Architect
 Location:   Munich, Germany
-Experience: 14+ years consulting
 Salesforce: 15+ certifications
 Email:      studio@pradhan.is
 LinkedIn:   /in/ipradhansk
 Twitter:    @ipradhansk
-Expertise:  Adobe, Salesforce, CDP, MarTech, AI/ML for Marketing, Open Source
+Expertise:  Adobe, Salesforce, Customer Experience, MarTech, AI/ML for Marketing, Open Source
+Companies:  ZEISS, SIXT, BMC, Deloitte, TCS (most-recent first)
 ```
 
-## Colors & Design System
-```css
---primary:    #012970  /* Dark navy blue */
---secondary:  #4154f1  /* Bright indigo */
---background: #f6f9ff  /* Off-white blue tint */
---text:       #000000
---text-muted: #666666
-```
-Fonts: **Poppins** (headings, UI) | **Lora** (article body)
+## Homepage Sections (in order)
+1. **Hero** — Eyebrow, tagline h1, bio paragraph, two CTAs, company strip (text, no logos)
+2. **About** — Prose intro + expertise list + sidebar (open for / stats)
+3. **Experience** — Timeline, shows 2 most-recent by default; "show more" toggle reveals the rest. All items rendered in DOM (SEO/GEO safe).
+4. **Perspective** — 6 observation cards on dark background
+5. **Philosophy** — Core beliefs
+6. **Services** — Service offering cards
+7. **Frameworks** — Apps/tools built
 
 ## SEO & GEO Rules
 
@@ -151,6 +191,7 @@ Fonts: **Poppins** (headings, UI) | **Lora** (article body)
 4. **Schema completeness** — Keep `Constants.jsx` Person schema up to date with latest credentials, `knowsAbout`, and `sameAs` links.
 5. **FAQ blocks** — Add FAQ schema to articles where appropriate.
 6. **Short, quotable sentences** — AI systems prefer concise, citable statements.
+7. **SEO-safe show/hide** — Use CSS `hidden` class (not conditional rendering) when toggling content visibility, so all text remains in static HTML.
 
 ### Virality Principles
 1. Blog posts must have a clear, shareable insight (stat, framework, checklist, tool).
@@ -161,10 +202,11 @@ Fonts: **Poppins** (headings, UI) | **Lora** (article body)
 ## Development Conventions
 
 ### Component Patterns
-- CSS Modules for all component-scoped styles (`.module.css`)
-- Bootstrap classes for layout and utilities
-- No inline styles unless absolutely necessary
+- **Tailwind utility classes** for all styling — no CSS Modules, no Bootstrap
+- Shared/reusable styles go in `@layer components` inside `globals.css`
+- Prose styles for MDX content use `entry-content` class (defined in `@layer base`)
 - All site-wide config in `Constants.jsx` — never hardcode values in components
+- No inline styles unless absolutely necessary
 
 ### Content Workflow
 1. Write MDX in the appropriate `/posts_*` directory
@@ -177,7 +219,7 @@ Fonts: **Poppins** (headings, UI) | **Lora** (article body)
 - Images must be optimized before adding to `/public/img/`
 - No new heavy dependencies without strong justification
 - Prefer CSS animations over JS animations
-- Use Next.js `<Image>` component where possible (note: project currently uses `<img>` in many places — migrate incrementally)
+- Use Next.js `<Image>` component where possible
 
 ## Key Files (Quick Reference)
 
@@ -185,14 +227,22 @@ Fonts: **Poppins** (headings, UI) | **Lora** (article body)
 |---|---|
 | `components/Constants.jsx` | All config, services, certifications, Person schema — edit here first |
 | `components/Authors.jsx` | Author bio, social links, profile photo path |
-| `pages/_app.js` | Global nav, footer, GTM, style imports |
-| `pages/_document.js` | HTML head: fonts, Bootstrap CDN |
+| `pages/_app.js` | Global nav, footer, GTM, globals.css import |
+| `pages/_document.js` | HTML head: Google Fonts only |
 | `pages/index.js` | Home page (Hero + HomeMasterLayout) |
-| `styles/globals.css` | Primary stylesheet — edit with care (24KB) |
+| `pages/blogs.jsx` | Blog listing with search + category filter |
+| `pages/open-source-martech.jsx` | Open Source Stack Builder tool |
+| `styles/globals.css` | Tailwind directives + base/component layers |
+| `tailwind.config.js` | Design tokens — colours, container, fonts |
+| `next.config.js` | Redirects (`/about` → `/blogs`), other Next.js config |
 | `next-sitemap.js` | Sitemap config — update `siteUrl` if domain changes |
 
 ## What NOT To Do
-- Do not add Tailwind (project uses Bootstrap + CSS Modules — stick with it)
+- **Do not add Bootstrap** — fully removed; use Tailwind only
+- **Do not add CSS Modules** — all styling via Tailwind + `globals.css` layers
+- Do not repeat "14 years" or similar tenure phrases across multiple sections
+- Do not add company logos (SVG/image) to the hero company strip — plain text only
+- Do not use Clearbit or external logo APIs — they are blocked in local/sandbox environments
 - Do not create new blog categories without adding the corresponding route in `/pages/`
 - Do not hardcode author info or site URLs in components — use `Constants.jsx` and `Authors.jsx`
 - Do not add Firebase usage without considering Firestore security rules

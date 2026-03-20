@@ -6,7 +6,7 @@ const Frameworks = () => {
   return (
     <section className="py-20 border-b border-edge">
       <div className="container">
-        <p className="section-label">Applications</p>
+        <p className="section-label">Products</p>
         <h2 className="text-3xl font-semibold text-ink mb-10">Tools I&apos;ve built</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

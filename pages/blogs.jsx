@@ -3,13 +3,32 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import Link from 'next/link'
+import Fuse from 'fuse.js'
 import CONFIG from '../components/Constants'
 import AUTHORS from '../components/Authors'
 import { useState, useMemo } from 'react'
 
+const FUSE_OPTIONS = {
+  keys: [
+    { name: 'frontMatter.title',       weight: 5 },
+    { name: 'frontMatter.tags',        weight: 3 },
+    { name: 'frontMatter.description', weight: 2 },
+    { name: 'frontMatter.category',    weight: 1.5 },
+    { name: 'authorName',              weight: 1 },
+    { name: 'frontMatter.keywords',    weight: 1 },
+    { name: 'content',                 weight: 0.8 },
+  ],
+  threshold:        0.38,
+  includeScore:     false,
+  minMatchCharLength: 2,
+  ignoreLocation:   true,
+}
+
 export default function BlogsPage({ posts }) {
-  const [search, setSearch] = useState('')
+  const [search, setSearch]               = useState('')
   const [activeCategory, setActiveCategory] = useState('')
+
+  const fuse = useMemo(() => new Fuse(posts, FUSE_OPTIONS), [posts])
 
   const categories = useMemo(() => {
     const counts = {}
@@ -21,16 +40,11 @@ export default function BlogsPage({ posts }) {
   }, [posts])
 
   const filtered = useMemo(() => {
-    const q = search.toLowerCase()
-    return posts.filter(p => {
-      const matchCat = !activeCategory || p.frontMatter.category === activeCategory
-      const matchSearch =
-        !q ||
-        p.frontMatter.title?.toLowerCase().includes(q) ||
-        p.frontMatter.description?.toLowerCase().includes(q)
-      return matchCat && matchSearch
-    })
-  }, [posts, search, activeCategory])
+    const q = search.trim()
+    let results = q ? fuse.search(q).map(r => r.item) : posts
+    if (activeCategory) results = results.filter(p => p.frontMatter.category === activeCategory)
+    return results
+  }, [posts, search, activeCategory, fuse])
 
   return (
     <>
@@ -52,7 +66,7 @@ export default function BlogsPage({ posts }) {
           <p className="section-label">Writing</p>
           <h1 className="text-3xl font-semibold text-ink mb-3">Blogs</h1>
           <p className="text-sm text-ink-2 max-w-lg leading-relaxed">
-            MarTech insights, architecture thinking, and lessons from 14 years building at the intersection of data and marketing.
+            MarTech insights, architecture thinking, and lessons from the intersection of data and marketing.
           </p>
         </div>
       </div>
@@ -67,7 +81,7 @@ export default function BlogsPage({ posts }) {
               <input
                 type="search"
                 className="w-full max-w-sm border border-edge-dark rounded-lg px-4 py-2.5 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"
-                placeholder="Search posts…"
+                placeholder="Search posts — title, tags, content…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 aria-label="Search blog posts"
@@ -183,14 +197,37 @@ export default function BlogsPage({ posts }) {
   )
 }
 
+/** Strip HTML/markdown for content snippet passed to Fuse */
+function stripMarkup(str = '') {
+  return str
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]+`/g, ' ')
+    .replace(/#{1,6}\s/g, '')
+    .replace(/[*_~]/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 export const getStaticProps = async () => {
   const files = fs.readdirSync(path.join('posts'))
   const posts = files
     .filter(f => f.endsWith('.mdx') || f.endsWith('.md'))
     .map(filename => {
-      const markdownWithMeta = fs.readFileSync(path.join('posts', filename), 'utf-8')
-      const { data: frontMatter } = matter(markdownWithMeta)
-      return { frontMatter, slug: filename.split('.')[0] }
+      const raw = fs.readFileSync(path.join('posts', filename), 'utf-8')
+      const { data: frontMatter, content } = matter(raw)
+      const author = AUTHORS[frontMatter.authorId]
+      return {
+        frontMatter: {
+          ...frontMatter,
+          tags:     Array.isArray(frontMatter.tags) ? frontMatter.tags : (frontMatter.tags ? [frontMatter.tags] : []),
+          keywords: frontMatter.metaKeywords || '',
+        },
+        slug:       filename.split('.')[0],
+        authorName: author?.name || '',
+        content:    stripMarkup(content).slice(0, 800),
+      }
     })
     .sort((a, b) => new Date(b.frontMatter.date || 0) - new Date(a.frontMatter.date || 0))
 

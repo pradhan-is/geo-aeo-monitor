@@ -30,7 +30,18 @@ const Experience = () => {
 
                 <p className="text-xs text-ink-3 mb-0.5">{job.period} · {job.location}</p>
                 <p className="text-base font-semibold text-ink leading-snug">{job.title}</p>
-                <p className="text-sm text-ink-2 mb-2">{job.company}</p>
+                {job.linkedin ? (
+                  <a
+                    href={job.linkedin}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-sm text-ink-2 hover:text-accent transition-colors inline-block mb-2"
+                  >
+                    {job.company} ↗
+                  </a>
+                ) : (
+                  <p className="text-sm text-ink-2 mb-2">{job.company}</p>
+                )}
                 {job.bullets && job.bullets.length > 0 && (
                   <ul className="space-y-1">
                     {job.bullets.map(b => (
@@ -55,27 +66,18 @@ const Experience = () => {
             </button>
           </div>
 
-          {/* Sidebar — certs */}
+          {/* Sidebar — certifications, condensed */}
           <div className="sticky top-20 bg-surface-alt border border-edge rounded-xl p-6">
-            <p className="text-2xs font-bold uppercase tracking-[0.1em] text-accent mb-5">
-              Salesforce Certifications
+            <p className="text-2xs font-bold uppercase tracking-[0.1em] text-accent mb-4">
+              Certifications
             </p>
-            {CONFIG.STATIC_CONTENT.en.CERTIFICATIONS.map(cert => (
-              <div key={cert.id} className="mb-5">
-                <p className="text-xs font-semibold text-ink-2 mb-1.5">
-                  {cert.provider} · {cert.technology}
-                </p>
-                {cert.items.map(item => (
-                  <p
-                    key={item}
-                    className="text-xs text-ink-3 leading-snug pl-3 border-l-2 border-edge mb-1"
-                  >
-                    {item}
-                  </p>
-                ))}
-              </div>
-            ))}
-            <div className="border-t border-edge pt-4 mt-2">
+            <p className="text-sm text-ink leading-relaxed mb-5">
+              Salesforce Certified <strong>Application Architect</strong>, <strong>System Architect</strong>, and <strong>Marketing Cloud Consultant</strong> — with specialist credentials across Marketing Cloud, platform development, and enterprise advisory.
+            </p>
+            <p className="text-xs text-ink-3 leading-relaxed">
+              15+ active Salesforce certifications spanning architecture, marketing automation, and consulting.
+            </p>
+            <div className="border-t border-edge pt-4 mt-5">
               <p className="text-xs text-ink-2 font-medium">
                 🏆 {CONFIG.STATIC_CONTENT.en.RECOGNITIONS[0]}
               </p>
