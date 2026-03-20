@@ -68,6 +68,7 @@ export default function BlogPage({ posts, popularArticles }) {
             <article className="entry" key={index}>
 
               <div className="entry-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={post.frontMatter.thumbnailUrl} alt="" className="img-fluid" />
               </div>
 

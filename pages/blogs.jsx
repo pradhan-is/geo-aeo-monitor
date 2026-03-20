@@ -3,6 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import Link from 'next/link'
+import Image from 'next/image'
 import Fuse from 'fuse.js'
 import CONFIG from '../components/Constants'
 import AUTHORS from '../components/Authors'
@@ -135,11 +136,13 @@ export default function BlogsPage({ posts }) {
                   <Link href={`/blogs/${post.slug}`} passHref key={i}>
                     <a className="block py-8 group hover:bg-transparent">
                       {post.frontMatter.thumbnailUrl && (
-                        <div className="mb-4 rounded-lg overflow-hidden">
-                          <img
+                        <div className="mb-4 rounded-lg overflow-hidden relative h-48">
+                          <Image
                             src={post.frontMatter.thumbnailUrl}
                             alt={post.frontMatter.thumbnailUrlAlt || ''}
-                            className="w-full h-48 object-cover group-hover:opacity-95 transition-opacity"
+                            layout="fill"
+                            objectFit="cover"
+                            className="group-hover:opacity-95 transition-opacity"
                           />
                         </div>
                       )}

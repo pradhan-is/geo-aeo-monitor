@@ -69,8 +69,8 @@ const PostPage = ({ frontMatter: {
           <meta name="viewport" content="initial-scale=1.0, width=device-width" />
           <meta name="description" content={metaDescription}></meta>
           <meta name="keywords" content={metaKeywords}></meta>
-          <meta property="og:image" content={`https://www.pradhan.is/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}`}></meta>
-          <meta property="og:image:secure_url" content={`https://www.pradhan.is/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}`}></meta>
+          <meta property="og:image" content={thumbnailUrl ? `https://www.pradhan.is${thumbnailUrl}` : 'https://www.pradhan.is/img/og-default.jpg'}></meta>
+          <meta property="og:image:secure_url" content={thumbnailUrl ? `https://www.pradhan.is${thumbnailUrl}` : 'https://www.pradhan.is/img/og-default.jpg'}></meta>
           <meta property="og:image:width" content="1200"></meta>
           <meta property="og:image:height" content="630"></meta>
           {tags.map(tag => {
@@ -100,7 +100,7 @@ const PostPage = ({ frontMatter: {
                 "@type": "Article",
                 "headline": title,
                 "description": metaDescription,
-                "image": `https://www.pradhan.is/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category)}`,
+                "image": thumbnailUrl ? `https://www.pradhan.is${thumbnailUrl}` : 'https://www.pradhan.is/img/og-default.jpg',
                 "datePublished": publishedTime,
                 "dateModified": modifiedTime || updatedTime,
                 "author": {
@@ -126,6 +126,7 @@ const PostPage = ({ frontMatter: {
           <div className="col-lg-8 entries">
             <article className="entry entry-single">
               <div className="entry-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={thumbnailUrl} alt="" className="img-fluid" />
               </div>
 
@@ -160,6 +161,7 @@ const PostPage = ({ frontMatter: {
             </article>
 
             <div className="blog-author d-flex align-items-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={author.thumnail} alt="" className="img-fluid" />
               <div>
                 <h4>{author.name}</h4>

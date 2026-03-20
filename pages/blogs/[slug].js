@@ -7,6 +7,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import SyntaxHighlighter from 'react-syntax-highlighter'
 import Link from 'next/link'
+import Image from 'next/image'
 import CONFIG from '../../components/Constants'
 import AUTHORS from '../../components/Authors'
 import H2 from '../../components/Blog/H2'
@@ -56,7 +57,7 @@ const PostPage = ({
         <title>{metaTitle || title}</title>
         <meta name="description" content={metaDescription} />
         <meta name="keywords" content={metaKeywords} />
-        <meta property="og:image" content={`https://www.pradhan.is/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category || '')}`} />
+        <meta property="og:image" content={thumbnailUrl ? `https://www.pradhan.is${thumbnailUrl}` : 'https://www.pradhan.is/img/og-default.jpg'} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         {Array.isArray(tags) && tags.map(tag => (
@@ -85,7 +86,7 @@ const PostPage = ({
               '@type': 'Article',
               headline: title,
               description: metaDescription,
-              image: `https://www.pradhan.is/api/og?title=${encodeURIComponent(title)}&category=${encodeURIComponent(category || '')}`,
+              image: thumbnailUrl ? `https://www.pradhan.is${thumbnailUrl}` : 'https://www.pradhan.is/img/og-default.jpg',
               datePublished: publishedTime,
               dateModified: modifiedTime || updatedTime,
               author: {
@@ -112,12 +113,14 @@ const PostPage = ({
           {/* Article */}
           <article>
             {thumbnailUrl && (
-              <img
-                src={thumbnailUrl}
-                alt={thumbnailUrlAlt || ''}
-                className="w-full rounded-lg mb-8 object-cover"
-                style={{ maxHeight: '400px' }}
-              />
+              <div className="relative w-full mb-8 rounded-lg overflow-hidden" style={{ height: '400px' }}>
+                <Image
+                  src={thumbnailUrl}
+                  alt={thumbnailUrlAlt || ''}
+                  layout="fill"
+                  objectFit="cover"
+                />
+              </div>
             )}
 
             {/* Category breadcrumb */}
@@ -148,11 +151,14 @@ const PostPage = ({
             {author && (
               <div className="mt-12 pt-8 border-t border-edge flex items-start gap-5">
                 {author.thumnail && (
-                  <img
-                    src={author.thumnail}
-                    alt={author.name}
-                    className="w-14 h-14 rounded-full object-cover shrink-0"
-                  />
+                  <div className="relative w-14 h-14 rounded-full overflow-hidden shrink-0">
+                    <Image
+                      src={author.thumnail}
+                      alt={author.name}
+                      layout="fill"
+                      objectFit="cover"
+                    />
+                  </div>
                 )}
                 <div>
                   <p className="text-sm font-semibold text-ink mb-0.5">{author.name}</p>

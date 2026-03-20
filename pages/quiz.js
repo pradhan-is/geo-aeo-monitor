@@ -34,6 +34,7 @@ export default function Quiz() {
             <Link href={"/quiz/digital-marketing-basics"} passHref>
               <article className="entry">
                 <div className="entry-img">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={"/img/quiz/digital-marketing-basics.jpg"}
                     alt=""
@@ -83,6 +84,7 @@ export default function Quiz() {
             <Link href={"/quiz/crm-basics"} passHref>
               <article className="entry">
                 <div className="entry-img">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={"/img/quiz/crm-basics.jpg"}
                     alt=""

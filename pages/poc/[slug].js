@@ -99,6 +99,7 @@ const PostPage = ({ frontMatter: {
           <div className="col-lg-8 entries">
             <article className="entry entry-single">
               <div className="entry-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={thumbnailUrl} alt="" className="img-fluid" />
               </div>
 
@@ -133,6 +134,7 @@ const PostPage = ({ frontMatter: {
             </article>
 
             <div className="blog-author d-flex align-items-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={author.thumnail} alt="" className="img-fluid" />
               <div>
                 <h4>{author.name}</h4>
