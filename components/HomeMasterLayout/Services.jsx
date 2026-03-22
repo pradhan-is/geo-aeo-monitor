@@ -27,7 +27,7 @@ const Services = () => {
               <h3 className="text-base font-semibold text-ink mb-2">{service.service}</h3>
               <p className="text-sm text-ink-2 leading-relaxed mb-4">{service.desciption}</p>
               {service.items && service.items.length > 0 && (
-                <ul className="space-y-1.5">
+                <ul className="space-y-1.5 mb-4">
                   {service.items.map(item => (
                     <li key={item} className="flex items-start gap-2 text-xs text-ink-3">
                       <span className="text-accent mt-0.5 shrink-0">→</span>
@@ -35,6 +35,17 @@ const Services = () => {
                     </li>
                   ))}
                 </ul>
+              )}
+              {service.outcome && (
+                <div className="pt-4 border-t border-edge">
+                  <p className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 mb-1">Outcome</p>
+                  <p className="text-xs text-ink-2 leading-relaxed">{service.outcome}</p>
+                </div>
+              )}
+              {service.idealFor && (
+                <p className="text-2xs text-ink-3 mt-2 leading-relaxed">
+                  <span className="font-semibold">Best for: </span>{service.idealFor}
+                </p>
               )}
             </div>
           ))}

@@ -1,0 +1,45 @@
+# Santosh Pradhan — pradhan.is
+
+> Santosh Pradhan is a MarTech Solutions Architect based in Munich, Germany. He specialises in Customer Data Platform architecture, Salesforce Marketing Cloud, Adobe Experience Platform, first-party data strategy, and AI-driven marketing automation for enterprise clients across Europe.
+
+## About
+
+Santosh Pradhan is a MarTech Solutions Architect currently at ZEISS Group in Munich. He has 14+ years of enterprise consulting experience across TCS, Deloitte Digital, BMC Software, SIXT, and ZEISS. He holds 15+ Salesforce certifications and was recognised as a Salesforce Marketing Cloud Champion three consecutive years (2020–2022).
+
+His expertise centres on closing the gap between customer data and customer experience — helping enterprises implement CDPs, rationalise their MarTech stack, and turn fragmented data into personalised, measurable marketing.
+
+## Services
+
+- Customer Experience Architecture: Journey mapping, data model design, omnichannel activation, consent-based architecture
+- MarTech Stack Optimisation: Stack audits, integration strategy, pipeline optimisation, build vs buy evaluation
+- Data Strategy & Activation: First-party data strategy, identity resolution, data governance, marketing data activation
+- Technology Strategy & Vendor Evaluation: RFP frameworks, composable/MACH architecture, AI readiness, vendor-neutral advisory
+
+## Platforms & Expertise
+
+Salesforce Marketing Cloud, Salesforce Data Cloud, Adobe Experience Platform, Adobe Real-Time CDP, Adobe Analytics, Adobe Target, Adobe Journey Optimizer, Segment, Databricks, Snowflake, BigQuery
+
+## How Engagements Work
+
+Engagements begin with a free 30-minute discovery call. Fixed-scope projects (audits, architecture, vendor evaluations) or retainers (ongoing advisory). Primarily remote, on-site workshops available in DACH. All engagements include a written deliverable.
+
+## Who Santosh Works With
+
+Mid-market to enterprise organisations (500+ employees) in Europe, particularly those running Adobe or Salesforce stacks, or evaluating their first CDP investment. Primary sectors: manufacturing, mobility, professional services, enterprise software.
+
+## Writing & Insights
+
+Blog at /blogs — MarTech insights, CDP architecture, AI in marketing, data governance, Salesforce and Adobe deep dives.
+
+## Contact
+
+Email: studio@pradhan.is
+LinkedIn: https://www.linkedin.com/in/pradhan-is
+Location: Munich, Bavaria, Germany
+
+## Key Pages
+
+- Homepage: https://www.pradhan.is
+- Blog: https://www.pradhan.is/blogs
+- Brand Monitor tool: https://www.pradhan.is/app/brand-monitor
+- Stack Builder tool: https://www.pradhan.is/stack-builder

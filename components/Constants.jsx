@@ -71,6 +71,19 @@ const CONFIG = {
             "Next.js",
         ]
     },
+    PROCESS_STEPS: [
+        { step: 1, title: "Discovery", description: "Understand the problem, audit the existing stack, and map data flows and team structure. Typically 1–2 weeks, delivered as a scoping document." },
+        { step: 2, title: "Architecture", description: "Design the target state: data model, integration patterns, platform configuration, and sequencing. Delivered as a written architecture document with diagrams." },
+        { step: 3, title: "Delivery", description: "Hands-on implementation or delivery oversight, depending on engagement scope. Includes vendor coordination and technical team enablement." },
+        { step: 4, title: "Handover", description: "Full documentation, knowledge transfer to internal teams, and a 30-day support window to answer questions as the solution goes live." },
+    ],
+    WHO_I_WORK_WITH: [
+        { label: "Company size", value: "Mid-market to enterprise — typically 500+ employees" },
+        { label: "Stacks", value: "Adobe Experience Cloud, Salesforce Marketing Cloud & Data Cloud, or teams evaluating their first CDP" },
+        { label: "Geography", value: "Europe — primarily DACH, available remotely for wider EU" },
+        { label: "Engagement type", value: "Fixed-scope projects (audits, architecture, vendor evaluation) and ongoing advisory retainers" },
+        { label: "Internal profile", value: "Marketing leaders, CTO/CIO, Head of Data — teams where IT and Marketing need to align on a shared technical roadmap" },
+    ],
     PERSPECTIVE: [
         {
             claim: "The gap between knowing your customer and reaching them is an architecture problem.",
@@ -214,7 +227,9 @@ const CONFIG = {
                         "Data model and identity resolution design",
                         "Omnichannel activation across paid, owned & earned",
                         "Consent-based, privacy-first architecture"
-                    ]
+                    ],
+                    "outcome": "A documented, implementable architecture mapping data flows from collection to activation — ready for engineering handoff.",
+                    "idealFor": "Enterprises with disconnected journey touchpoints and fragmented channel execution."
                 },
                 {
                     "id": "2",
@@ -226,7 +241,9 @@ const CONFIG = {
                         "Integration strategy and data flow design",
                         "Pipeline optimisation and technical debt reduction",
                         "Build vs buy vs partner evaluation"
-                    ]
+                    ],
+                    "outcome": "A prioritised modernisation roadmap — what to retire, consolidate, or replace — with a phased plan both IT and Marketing will commit to.",
+                    "idealFor": "Teams with tool sprawl, unclear data flows, or platform ROI that is difficult to measure."
                 },
                 {
                     "id": "3",
@@ -238,7 +255,9 @@ const CONFIG = {
                         "Identity resolution and customer data quality",
                         "Marketing data activation architecture",
                         "Measurement, attribution and reporting design"
-                    ]
+                    ],
+                    "outcome": "First-party data infrastructure that is governable, activatable, and privacy-compliant across all marketing channels.",
+                    "idealFor": "Organisations moving away from third-party data or preparing for GDPR-compliant personalisation at scale."
                 },
                 {
                     "id": "4",
@@ -250,7 +269,9 @@ const CONFIG = {
                         "Composable and headless architecture strategy",
                         "AI readiness for marketing organisations",
                         "Organisational alignment and change enablement"
-                    ]
+                    ],
+                    "outcome": "A vendor-neutral recommendation with RFP framework, total cost of ownership model, and a technology roadmap tied to business outcomes.",
+                    "idealFor": "Teams at a platform decision point who need independent, vendor-neutral guidance before committing to a long-term investment."
                 }
             ],
             "FRAMEWORKS_LIST": [
@@ -265,6 +286,19 @@ const CONFIG = {
                     ],
                     "url": "https://marketplace.visualstudio.com/items?itemName=pradhan.eventmodeler",
                     "webUrl": "/app/event-modeler"
+                },
+                {
+                    "id": "2",
+                    "category": "MarTech Tool",
+                    "service": "Brand Monitor",
+                    "desciption": "Track every mention of your brand across news, social, forums and the web. Free engines (Reddit, Hacker News, GDELT) run without any setup — add paid API connectors for deeper coverage. Results are analysed for sentiment and channel breakdown.",
+                    "items": [
+                        "Real-time mentions from Reddit, Hacker News and GDELT",
+                        "Sentiment analysis (positive / neutral / negative)",
+                        "30-day volume trend and channel breakdown",
+                        "Optional paid connectors: NewsAPI, Brand24, Brandwatch, Meltwater, Cision"
+                    ],
+                    "webUrl": "/app/brand-monitor"
                 }
             ],
             "RECOGNITIONS": [
@@ -364,6 +398,12 @@ const CONFIG = {
             "GDPR for Marketing", "Consent Management",
             "EU AI Act for Marketing", "Data Privacy Architecture",
             "Marketing Data Governance", "Marketing Data Quality"
+        ],
+        "mainEntityOfPage": "https://www.pradhan.is",
+        "nationality": { "@type": "Country", "name": "Germany" },
+        "identifier": [
+            { "@type": "PropertyValue", "name": "LinkedIn", "value": "https://www.linkedin.com/in/pradhan-is" },
+            { "@type": "PropertyValue", "name": "Twitter", "value": "https://twitter.com/ipradhansk" }
         ],
         "alumniOf": [
             { "@type": "Organization", "name": "Tata Consultancy Services" },
@@ -487,7 +527,119 @@ const CONFIG = {
                     "@type": "Answer",
                     "text": "MACH stands for Microservices, API-first, Cloud-native, and Headless — a composable approach to marketing technology where individual best-of-breed tools interoperate via APIs rather than relying on a single monolithic vendor suite. The MACH Alliance promotes this approach as an alternative to legacy all-in-one platforms. While composable MACH stacks offer flexibility and faster vendor replacement cycles, they require mature API management and data engineering capabilities. Most enterprises benefit from a hybrid: a core platform for orchestration combined with composable components at the edges."
                 }
+            },
+            {
+                "@type": "Question",
+                "name": "How does an engagement with Santosh Pradhan work?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Engagements with Santosh Pradhan begin with a free 30-minute discovery call to understand the scope, urgency, and internal constraints. He then proposes a fixed-scope project (for audits, architecture reviews, and strategy work) or a retainer (for ongoing advisory). Every engagement includes a written deliverable — architecture document, audit report, or vendor evaluation framework. Contact: studio@pradhan.is"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the typical outcome of a MarTech stack audit?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A MarTech stack audit by Santosh Pradhan delivers four outputs: a complete inventory of tools, integrations, and data flows; an assessment of each tool's business value and redundancy; a prioritised gap analysis identifying where data breaks down; and a phased modernisation roadmap with estimated effort. Most clients use this output as the basis for a board-level technology investment decision."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is Santosh Pradhan available for consulting or advisory work?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Santosh Pradhan takes on a limited number of consulting engagements per year alongside his role at ZEISS Group. He is available for fixed-scope projects (stack audits, CDP architecture, vendor evaluations) and ongoing advisory retainers. Engagements are primarily remote, with on-site workshops available in the DACH region. Contact: studio@pradhan.is"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What types of companies does Santosh Pradhan work with?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Santosh Pradhan works with mid-market to enterprise organisations (typically 500+ employees) in Europe, particularly those running Adobe Experience Cloud or Salesforce stacks, or organisations making their first CDP investment. His background spans manufacturing (ZEISS), mobility (SIXT), professional services (Deloitte), enterprise software (BMC), and IT services (TCS)."
+                }
             }
+        ]
+    },
+    HOME_WEBSITE_SCHEMA: {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Santosh Pradhan — MarTech Solutions Architect",
+        "url": "https://www.pradhan.is",
+        "description": "Personal site and portfolio of Santosh Pradhan, MarTech Solutions Architect in Munich, Germany. Covers CDP architecture, Salesforce Marketing Cloud, Adobe Experience Platform, and AI-driven marketing automation.",
+        "author": { "@type": "Person", "name": "Santosh Pradhan", "url": "https://www.pradhan.is" },
+        "inLanguage": "en",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": { "@type": "EntryPoint", "urlTemplate": "https://www.pradhan.is/blogs?q={search_term_string}" },
+            "query-input": "required name=search_term_string"
+        }
+    },
+    HOME_ORGANIZATION_SCHEMA: {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Santosh Pradhan — MarTech Architecture & Advisory",
+        "alternateName": "pradhan.is",
+        "description": "Independent MarTech architecture and advisory practice led by Santosh Pradhan. Specialises in Customer Data Platform implementation, Salesforce Marketing Cloud, Adobe Experience Platform, first-party data strategy, and AI-driven marketing automation for enterprise clients across Europe.",
+        "url": "https://www.pradhan.is",
+        "email": "studio@pradhan.is",
+        "founder": { "@type": "Person", "name": "Santosh Pradhan", "url": "https://www.pradhan.is" },
+        "areaServed": [
+            { "@type": "Country", "name": "Germany" },
+            { "@type": "AdministrativeArea", "name": "DACH" },
+            { "@type": "Continent", "name": "Europe" }
+        ],
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Munich",
+            "addressRegion": "Bavaria",
+            "addressCountry": "DE"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "MarTech Architecture Services",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Customer Experience Architecture",
+                        "description": "Journey mapping, data model design, omnichannel activation, and consent-based, privacy-first architecture for enterprise marketing organisations."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "MarTech Stack Optimisation",
+                        "description": "Stack assessment and audit, integration strategy, pipeline optimisation, and build vs buy vs partner evaluation."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Data Strategy & Activation",
+                        "description": "First-party data strategy, identity resolution, marketing data activation architecture, and measurement and attribution design."
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Technology Strategy & Vendor Evaluation",
+                        "description": "RFP and vendor evaluation frameworks, composable and headless architecture strategy, AI readiness assessment, and organisational alignment."
+                    }
+                }
+            ]
+        },
+        "knowsAbout": [
+            "Marketing Technology", "Customer Data Platform", "CDP Architecture",
+            "Salesforce Marketing Cloud", "Adobe Experience Platform", "Adobe Real-Time CDP",
+            "First-party Data Strategy", "Identity Resolution", "MarTech Stack Audit",
+            "AI-driven Marketing", "Composable Architecture", "MACH Architecture",
+            "Data Governance", "GDPR for Marketing", "Omnichannel Personalisation"
         ]
     },
     HOME_FAQ_VISIBLE: [
@@ -530,6 +682,22 @@ const CONFIG = {
         {
             q: "What is the difference between a suite MarTech stack and a composable (MACH) stack?",
             a: "A suite approach uses a single vendor's platform (e.g. Adobe Experience Cloud, Salesforce) for most marketing capabilities, offering deep integration but vendor lock-in. A composable or MACH (Microservices, API-first, Cloud-native, Headless) stack assembles best-of-breed tools that interoperate via APIs, offering more flexibility but higher integration complexity. The right choice depends on internal data engineering maturity, vendor relationships, and the pace of capability change. Most enterprises benefit from a hybrid: a core platform for orchestration, composable components at the edges."
+        },
+        {
+            q: "How does an engagement with Santosh Pradhan work?",
+            a: "Engagements start with a free 30-minute discovery call to understand the scope, urgency, and internal constraints. From there, I propose a fixed-scope project (for audits, architecture, and strategy work) or a retainer (for ongoing advisory). Every engagement includes a written deliverable — architecture document, audit report, or vendor evaluation framework — so the output is actionable and usable beyond the engagement itself. Contact: studio@pradhan.is"
+        },
+        {
+            q: "What is the typical outcome of a MarTech stack audit?",
+            a: "A MarTech stack audit delivers four outputs: a full inventory of tools, integrations, and data flows; an assessment of each tool's business value and redundancy; a prioritised gap analysis; and a phased modernisation roadmap with estimated effort and sequencing. Most clients use the audit output as the basis for a board-level technology investment decision or to align IT and Marketing on a shared platform roadmap."
+        },
+        {
+            q: "Is Santosh Pradhan available for consulting or advisory work?",
+            a: "Yes. Santosh takes on a limited number of consulting engagements alongside his role at ZEISS. He is available for fixed-scope projects (stack audits, CDP architecture, vendor evaluations) and ongoing advisory retainers. Engagements are primarily remote, with on-site workshops available across the DACH region. To discuss a project, email studio@pradhan.is"
+        },
+        {
+            q: "What companies does Santosh Pradhan work with?",
+            a: "Santosh works best with mid-market to enterprise organisations (typically 500+ employees) in Europe — particularly those running Adobe Experience Cloud or Salesforce stacks, or those making their first CDP investment. His enterprise background includes ZEISS, SIXT, Deloitte Digital, BMC Software, and Tata Consultancy Services across manufacturing, mobility, professional services, and enterprise software."
         },
     ]
 }

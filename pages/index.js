@@ -1,9 +1,35 @@
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
 import Head from 'next/head'
 import CONFIG from '../components/Constants'
 import Hero from '../components/HomeMasterLayout/Hero'
 import HomeMasterLayout from '../components/HomeMasterLayout'
 
-export default function Home() {
+export const getStaticProps = async () => {
+  const dir = path.join(process.cwd(), 'posts')
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.mdx') || f.endsWith('.md'))
+
+  const posts = files
+    .map(filename => {
+      const raw = fs.readFileSync(path.join(dir, filename), 'utf-8')
+      const { data } = matter(raw)
+      return {
+        slug:        filename.replace(/\.(mdx|md)$/, ''),
+        title:       data.title || '',
+        description: data.description || '',
+        category:    data.category || '',
+        date:        data.date || '',
+        isHomeSlider: data.isHomeSlider || 'no',
+      }
+    })
+    .filter(p => p.isHomeSlider === 'yes')
+    .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
+
+  return { props: { posts } }
+}
+
+export default function Home({ posts = [] }) {
   return (
     <>
       <Head>
@@ -43,9 +69,17 @@ export default function Home() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(CONFIG.HOME_FAQ_SCHEMA) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(CONFIG.HOME_WEBSITE_SCHEMA) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(CONFIG.HOME_ORGANIZATION_SCHEMA) }}
+        />
       </Head>
       <Hero />
-      <HomeMasterLayout />
+      <HomeMasterLayout posts={posts} />
     </>
   )
 }

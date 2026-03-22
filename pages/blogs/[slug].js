@@ -11,6 +11,8 @@ import Image from 'next/image'
 import CONFIG from '../../components/Constants'
 import AUTHORS from '../../components/Authors'
 import H2 from '../../components/Blog/H2'
+import BlogThumbnail from '../../components/Blog/BlogThumbnail'
+import EventModelEmbed from '../../components/Blog/EventModelEmbed'
 
 export const getStaticPaths = async () => {
   const files = fs.readdirSync(path.join('posts'))
@@ -45,6 +47,7 @@ const PostPage = ({
     title, metaTitle, thumbnailUrl, thumbnailUrlAlt, imgType, metaDescription, metaKeywords,
     tags, category, publishedTime, modifiedTime, updatedTime, date, authorId,
   },
+  slug,
   mdxSource,
   posts,
 }) => {
@@ -112,39 +115,41 @@ const PostPage = ({
 
           {/* Article */}
           <article>
-            {thumbnailUrl && (
-              <div className="relative w-full mb-8 rounded-lg overflow-hidden" style={{ height: '400px' }}>
-                <Image
-                  src={thumbnailUrl}
-                  alt={thumbnailUrlAlt || ''}
-                  layout="fill"
-                  objectFit="cover"
-                />
+            {/* Post header — pattern as background, heading overlaid */}
+            <div className="relative overflow-hidden rounded-lg mb-10" style={{ minHeight: '180px' }}>
+              {/* SVG pattern fills the block */}
+              <div className="absolute inset-0">
+                <BlogThumbnail category={category} slug={slug} />
               </div>
-            )}
-
-            {/* Category breadcrumb */}
-            {category && (
-              <Link href="/blogs">
-                <a className="text-2xs font-bold uppercase tracking-[0.1em] text-accent hover:text-accent-dark transition-colors">
-                  ← Blogs / {category}
-                </a>
-              </Link>
-            )}
-
-            <h1 className="text-3xl md:text-4xl font-semibold text-ink mt-3 mb-4 leading-tight">
-              {title}
-            </h1>
-
-            {/* Meta */}
-            <div className="flex items-center gap-3 text-xs text-ink-3 mb-8 pb-8 border-b border-edge">
-              {author && <span>{author.name}</span>}
-              {author && <span>·</span>}
-              {date && <span>{date}</span>}
+              {/* Gradient: transparent top → white bottom, lifts text off pattern */}
+              <div className="absolute inset-0" style={{
+                background: 'linear-gradient(to top, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.75) 40%, transparent 72%)',
+              }} />
+              {/* Heading content */}
+              <div className="relative z-10 px-8 pt-12 pb-7">
+                {category && (
+                  <Link href="/blogs">
+                    <a className="text-2xs font-bold uppercase tracking-[0.1em] text-accent hover:text-accent-dark transition-colors">
+                      ← Blogs / {category}
+                    </a>
+                  </Link>
+                )}
+                <h1 className="text-3xl md:text-4xl font-semibold text-ink mt-2 mb-4 leading-tight">
+                  {title}
+                </h1>
+                <div className="flex items-center gap-2 text-xs text-ink-3">
+                  {author && <span>{author.name}</span>}
+                  {author && date && <span>·</span>}
+                  {date && <span>{date}</span>}
+                </div>
+              </div>
             </div>
 
+            {/* Divider */}
+            <div className="border-b border-edge mb-8" />
+
             <div className="entry-content">
-              <MDXRemote {...mdxSource} components={{ H2, SyntaxHighlighter }} />
+              <MDXRemote {...mdxSource} components={{ H2, SyntaxHighlighter, EventModelEmbed }} />
             </div>
 
             {/* Author card */}
@@ -178,21 +183,45 @@ const PostPage = ({
 
           {/* Sidebar */}
           <div className="hidden lg:block sticky top-20">
-            <p className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 mb-4">More posts</p>
-            <ul className="space-y-4">
-              {posts.slice(0, 6).map((p, i) => (
-                <li key={i}>
-                  <Link href={`/blogs/${p.slug}`}>
-                    <a className="block group">
-                      <p className="text-xs text-accent mb-0.5">{p.frontMatter.category}</p>
-                      <p className="text-sm text-ink group-hover:text-accent transition-colors leading-snug">
-                        {p.frontMatter.title}
-                      </p>
-                    </a>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {(() => {
+              const byDate = (a, b) =>
+                new Date(b.frontMatter.date || 0) - new Date(a.frontMatter.date || 0)
+
+              const others = posts.filter(p => p.slug !== slug)
+
+              const sameCategory  = others.filter(p => p.frontMatter.category === category).sort(byDate)
+              const otherCategory = others.filter(p => p.frontMatter.category !== category).sort(byDate)
+
+              // Same-category first, padded with recent posts from other categories
+              const sidePosts = [...sameCategory, ...otherCategory].slice(0, 6)
+
+              const label = sameCategory.length > 0 ? 'Related posts' : 'More posts'
+
+              return (
+                <>
+                  <p className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 mb-4">{label}</p>
+                  <ul className="space-y-5">
+                    {sidePosts.map((p, i) => (
+                      <li key={i}>
+                        <Link href={`/blogs/${p.slug}`}>
+                          <a className="block group">
+                            <p className="text-2xs font-bold uppercase tracking-[0.08em] text-accent mb-0.5">
+                              {p.frontMatter.category}
+                            </p>
+                            <p className="text-sm text-ink group-hover:text-accent transition-colors leading-snug mb-1">
+                              {p.frontMatter.title}
+                            </p>
+                            {p.frontMatter.date && (
+                              <p className="text-2xs text-ink-3">{p.frontMatter.date}</p>
+                            )}
+                          </a>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )
+            })()}
           </div>
 
         </div>

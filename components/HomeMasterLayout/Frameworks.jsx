@@ -30,16 +30,26 @@ const Frameworks = () => {
                   ))}
                 </ul>
               )}
-              {app.url && (
-                <a
-                  href={app.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-xs font-medium text-accent hover:text-accent-dark transition-colors gap-1"
-                >
-                  View on VS Code Marketplace →
-                </a>
-              )}
+              <div className="flex items-center gap-4 flex-wrap">
+                {app.webUrl && (
+                  <a
+                    href={app.webUrl}
+                    className="inline-flex items-center text-xs font-medium text-accent hover:text-accent-dark transition-colors gap-1"
+                  >
+                    Open App →
+                  </a>
+                )}
+                {app.url && (
+                  <a
+                    href={app.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center text-xs font-medium text-ink-3 hover:text-ink-2 transition-colors gap-1"
+                  >
+                    VS Code Marketplace ↗
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>

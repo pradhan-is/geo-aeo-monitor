@@ -3,8 +3,8 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import Link from 'next/link'
-import Image from 'next/image'
 import Fuse from 'fuse.js'
+import BlogThumbnail from '../components/Blog/BlogThumbnail'
 import CONFIG from '../components/Constants'
 import AUTHORS from '../components/Authors'
 import { useState, useMemo } from 'react'
@@ -137,18 +137,10 @@ export default function BlogsPage({ posts }) {
                   <Link href={`/blogs/${post.slug}`} passHref key={i}>
                     <a className="flex items-start gap-4 py-5 group">
 
-                      {/* Thumbnail — fixed size, left-aligned */}
-                      {thumbnailUrl && (
-                        <div className="relative shrink-0 w-28 h-20 sm:w-36 sm:h-24 rounded-md overflow-hidden bg-surface-alt">
-                          <Image
-                            src={thumbnailUrl}
-                            alt={thumbnailUrlAlt || ''}
-                            layout="fill"
-                            objectFit="cover"
-                            className="group-hover:opacity-90 transition-opacity duration-200"
-                          />
-                        </div>
-                      )}
+                      {/* Thumbnail — inline SVG, always shown */}
+                      <div className="shrink-0 w-28 h-20 sm:w-36 sm:h-24 rounded-md overflow-hidden transition-opacity duration-200 group-hover:opacity-80">
+                        <BlogThumbnail category={category} slug={post.slug} />
+                      </div>
 
                       {/* Content — fills remaining width */}
                       <div className="flex-1 min-w-0 flex flex-col justify-between" style={{ minHeight: '5rem' }}>

@@ -180,6 +180,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)!imp
 #connect-hint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--acc);color:white;padding:7px 16px;border-radius:18px;font-size:11px;font-weight:600;box-shadow:0 4px 12px rgba(99,102,241,.4);pointer-events:none;z-index:100;display:none}
 #zoom-indicator{position:fixed;bottom:16px;right:16px;background:white;border:1px solid #E2E8F0;border-radius:7px;padding:3px 9px;font-size:10px;color:#64748B;font-family:var(--mono);box-shadow:0 2px 6px rgba(0,0,0,.06);pointer-events:none;z-index:40}
 #readonly-banner{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#FEF3C7;border:1px solid #FCD34D;color:#92400E;padding:4px 14px;border-radius:16px;font-size:10px;font-weight:700;display:none;z-index:200;pointer-events:none}
+/* Embedded mode — hide chrome, let canvas fill the iframe */
+body.em-embedded #header{display:none!important}
+body.em-embedded #toolbar{display:none!important}
+body.em-embedded #right-panel{display:none!important}
+body.em-embedded #readonly-banner{top:8px}
+body.em-embedded #zoom-indicator{bottom:8px;right:8px}
 #empty-hint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:1}
 
 .overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(3px)}
@@ -200,9 +206,23 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)!imp
 #tb-tab{position:absolute;z-index:40;top:50%;transform:translateY(-50%);transition:left .2s}
 #tb-tab button{width:14px;height:40px;background:white;border:1px solid #E2E8F0;border-left:none;border-radius:0 7px 7px 0;cursor:pointer;font-size:9px;color:#64748B;box-shadow:2px 0 5px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center}
 
+/* Toast */
+#em-toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(14px);background:#1E293B;color:white;font-size:12px;font-weight:600;padding:9px 20px;border-radius:9px;z-index:9999;pointer-events:none;opacity:0;transition:transform .22s,opacity .22s;box-shadow:0 4px 18px rgba(0,0,0,.28);white-space:nowrap}
+#em-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Import modal extras */
+.import-section{margin-bottom:14px}
+.import-section-lbl{font-size:11px;font-weight:700;color:#0F172A;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.import-section-lbl span{font-size:9px;font-weight:600;color:#94A3B8;text-transform:uppercase;letter-spacing:.05em}
+.import-divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:#CBD5E1;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.import-divider::before,.import-divider::after{content:'';flex:1;height:1px;background:#E2E8F0}
+.import-err-box{display:none;color:#DC2626;font-size:10px;padding:8px 10px;background:#FEF2F2;border:1px solid #FECACA;border-radius:7px;margin-bottom:10px;line-height:1.6}
+.import-warn-box{display:none;color:#92400E;font-size:10px;padding:8px 10px;background:#FFFBEB;border:1px solid #FCD34D;border-radius:7px;margin-bottom:10px;line-height:1.6}
+
 </style>
 </head>
 <body>
+
+<div id="em-toast"></div>
 
 <div id="app">
 <header id="header">
@@ -219,6 +239,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)!imp
   <button class="hbtn" onclick="openSearch()" title="Search nodes (Ctrl+F)">🔍</button>
   <button class="hbtn" onclick="openFullscreen()" title="Fullscreen presentation">⛶ Present</button>
   <button class="hbtn" onclick="showHelp()">❓</button>
+  <button class="hbtn" onclick="showImport()" title="Import diagram from JSON file or URL">📥 Import</button>
   <div style="display:flex;gap:4px">
     <button class="hbtn" onclick="vscodeExport('aiCtx')" title="Export AI Context markdown">🤖 AI</button>
     <button class="hbtn" onclick="vscodeExport('openapi')" title="Export OpenAPI YAML">🔌 API</button>
@@ -413,16 +434,46 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)!imp
 
 <div id="import-modal" style="display:none" class="overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-hd"><div class="modal-ttl">Import</div><button class="close-btn" onclick="document.getElementById('import-modal').style.display='none'">✕</button></div>
-    <div style="margin-bottom:9px">
-      <label class="rp-lbl">From URL</label>
-      <div style="display:flex;gap:5px"><input id="import-url" class="rp-in" style="flex:1;margin-bottom:0" placeholder="https://…"/><button class="addbtn" onclick="importFromUrl()">Fetch</button></div>
-      <div id="import-url-err" style="display:none;color:#DC2626;font-size:9px;margin-top:3px"></div>
+    <div class="modal-hd">
+      <div><div class="modal-ttl">📥 Import Diagram</div><div style="font-size:10px;color:#64748B;margin-top:2px">Load a diagram from a JSON file or URL</div></div>
+      <button class="close-btn" onclick="document.getElementById('import-modal').style.display='none'">✕</button>
     </div>
-    <div style="margin-bottom:9px"><label class="rp-lbl">Upload JSON</label><input type="file" accept=".json" onchange="handleImportFile(event)"/></div>
-    <div style="margin-bottom:9px"><label class="rp-lbl">Paste JSON</label><textarea id="import-text" class="rp-ta" rows="7"></textarea></div>
-    <div id="import-error" style="display:none;color:#DC2626;font-size:10px;padding:5px 8px;background:#FEF2F2;border-radius:5px;margin-bottom:8px"></div>
-    <button class="modal-act" style="width:100%" onclick="doImport()">📥 Import</button>
+
+    <!-- Upload file -->
+    <div class="import-section">
+      <div class="import-section-lbl">Upload file <span>recommended</span></div>
+      <label style="display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;border:2px dashed #E2E8F0;border-radius:9px;cursor:pointer;color:#64748B;font-size:12px;font-weight:600;transition:border-color .15s" onmouseover="this.style.borderColor='#6366F1'" onmouseout="this.style.borderColor='#E2E8F0'">
+        <span style="font-size:22px">📂</span>
+        Choose .json file — imports immediately
+        <input type="file" accept=".json,.eventmodel.json" onchange="handleImportFile(event)" style="display:none"/>
+      </label>
+    </div>
+
+    <div class="import-divider">or</div>
+
+    <!-- URL fetch -->
+    <div class="import-section">
+      <div class="import-section-lbl">Fetch from URL</div>
+      <div style="display:flex;gap:6px;margin-bottom:4px">
+        <input id="import-url" class="rp-in" style="flex:1;margin-bottom:0" placeholder="https://example.com/diagram.json"/>
+        <button id="url-fetch-btn" class="addbtn" onclick="importFromUrl()" style="white-space:nowrap;padding:5px 12px">Fetch &amp; Load</button>
+      </div>
+      <div id="import-url-err" class="import-err-box" style="margin-top:4px"></div>
+    </div>
+
+    <div class="import-divider">or</div>
+
+    <!-- Paste JSON -->
+    <div class="import-section" style="margin-bottom:10px">
+      <div class="import-section-lbl">Paste JSON</div>
+      <textarea id="import-text" class="rp-ta" rows="6" placeholder='{ "nodes": [], "connections": [], "name": "My Diagram" }'></textarea>
+    </div>
+
+    <!-- Error / warning boxes -->
+    <div id="import-error" class="import-err-box"></div>
+    <div id="import-warn" class="import-warn-box"></div>
+
+    <button class="modal-act modal-act-acc" style="width:100%" onclick="doImport()">📥 Import from JSON text</button>
   </div>
 </div>
 
@@ -551,11 +602,17 @@ window.addEventListener('message', e => {
       document.getElementById('diagram-name').value = S.diagram.name||'';
       buildPalette();
       render();
+      // Auto-fit after load when embedded
+      setTimeout(fitView, 80);
     }
   }
   if(msg.type === 'requestExport'){
     vscodeExport(msg.format);
   }
+  // ── Embedded iframe controls ─────────────────────────────────────────────
+  if(msg.type === 'zoom')    { adjustZoom(msg.delta||0); }
+  if(msg.type === 'fitView') { fitView(); }
+  if(msg.type === 'setMode') { if(msg.mode==='edit'||msg.mode==='readonly'){ S.mode=msg.mode; toggleMode(); toggleMode(); /* toggle twice to sync badge */ S.mode=msg.mode; const b=document.getElementById('mode-badge'); if(S.mode==='edit'){b.textContent='✏️ Edit';b.style.background='#DCFCE7';b.style.color='#166534';b.style.borderColor='#86EFAC';}else{b.textContent='👁 Read-Only';b.style.background='#FEF3C7';b.style.color='#92400E';b.style.borderColor='#FCD34D';} document.getElementById('readonly-banner').style.display=S.mode==='readonly'?'block':'none'; renderNodes(); } }
 });
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -578,6 +635,24 @@ document.addEventListener('DOMContentLoaded',()=>{
   render();
   // Tell extension we are ready to receive the diagram
   vcPost({type:'ready'});
+
+  // ── Embedded / URL-param init ─────────────────────────────────────────────
+  const _up = new URLSearchParams(location.search);
+  if(_up.get('embedded')==='1'){
+    document.body.classList.add('em-embedded');
+    // Start in readonly unless ?mode=edit
+    if(_up.get('mode')!=='edit'){
+      S.mode='readonly';
+      const b=document.getElementById('mode-badge');
+      b.textContent='👁 Read-Only';b.style.background='#FEF3C7';b.style.color='#92400E';b.style.borderColor='#FCD34D';
+      document.getElementById('readonly-banner').style.display='block';
+      renderNodes();
+    }
+    // Signal parent that the iframe is ready to receive diagram data
+    if(window.parent !== window){
+      window.parent.postMessage({type:'ready'},'*');
+    }
+  }
 });
 
 // Custom node types (persisted in diagram)
@@ -2176,29 +2251,110 @@ function mapType(t){return t==='number'?'number':t==='boolean'?'boolean':t==='da
 function httpStatus(code){const m={'200':'OK','201':'Created','204':'No Content','400':'Bad Request','401':'Unauthorized','403':'Forbidden','404':'Not Found','409':'Conflict','422':'Unprocessable Entity','500':'Internal Server Error'};return m[String(code)]||'Response';}
 async function copyExp(){await navigator.clipboard.writeText(getExp(S.exportFmt));const b=document.getElementById('copy-btn');b.textContent='✅ Copied!';setTimeout(()=>b.textContent='📋 Copy',2000);}
 function dlExp(){vscodeExport(S.exportFmt);}
-function handleImportFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>document.getElementById('import-text').value=ev.target.result;r.readAsText(f);}
+function _importErr(msg){const el=document.getElementById('import-error');el.textContent=msg;el.style.display='block';}
+function _importWarn(msg){const el=document.getElementById('import-warn');el.textContent=msg;el.style.display='block';}
+function _importClear(){['import-error','import-warn','import-url-err'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.display='none';el.textContent='';}})}
+
+function handleImportFile(e){
+  const f=e.target.files[0];if(!f)return;
+  if(!f.name.endsWith('.json')&&!f.name.endsWith('.eventmodel.json')){_importErr('Invalid file type. Please upload a .json file.');return;}
+  const r=new FileReader();
+  r.onload=ev=>{
+    document.getElementById('import-text').value=ev.target.result;
+    doImport();
+  };
+  r.readAsText(f);
+}
+
 async function importFromUrl(){
   const url=document.getElementById('import-url').value.trim();
-  const err=document.getElementById('import-url-err');
-  if(!url){err.textContent='Please enter a URL.';err.style.display='block';return;}
-  err.style.display='none';
-  try{const resp=await fetch(url);if(!resp.ok)throw new Error(`HTTP ${resp.status}`);document.getElementById('import-text').value=await resp.text();}
-  catch(e){err.textContent='Fetch failed: '+e.message+' (CORS may block cross-origin requests)';err.style.display='block';}
-}
-function doImport(){
+  const errEl=document.getElementById('import-url-err');
+  const btn=document.getElementById('url-fetch-btn');
+  errEl.style.display='none';errEl.textContent='';
+  if(!url){errEl.textContent='Please enter a URL.';errEl.style.display='block';return;}
+  if(!/^https?:\/\/.+/i.test(url)){errEl.textContent='URL must start with https:// or http://';errEl.style.display='block';return;}
+  btn.textContent='Fetching…';btn.disabled=true;
   try{
-    const p=JSON.parse(document.getElementById('import-text').value.trim());
-    if(!p.nodes||!p.connections)throw new Error();
-    // migrate old fields
-    p.nodes.forEach(n=>{if(!n.ownerTeams)n.ownerTeams=n.ownerTeam?[n.ownerTeam]:[];if(!n.contactPersons)n.contactPersons=n.contactPerson?[n.contactPerson]:[];});
-    S.diagram=p;S.selectedIds=[];S.editingId=null;S.selectedConnId=null;S.filters={tags:[],teams:[],persons:[]};
-    // Re-register custom types
-    (S.diagram.customTypes||[]).forEach(registerCustomType);
-    buildPalette();
-    document.getElementById('import-modal').style.display='none';
-    document.getElementById('import-error').style.display='none';
-    render();
-  }catch(e){const el=document.getElementById('import-error');el.textContent='⚠️ Invalid JSON format.';el.style.display='block';}
+    const resp=await fetch(url);
+    if(!resp.ok)throw new Error('Server returned HTTP '+resp.status+' '+resp.statusText+'.');
+    const text=await resp.text();
+    // Validate JSON before loading
+    try{JSON.parse(text);}catch(je){throw new Error('The URL returned content that is not valid JSON. Make sure the URL points directly to a .json file.');}
+    document.getElementById('import-text').value=text;
+    _importClear();
+    doImport();
+  }catch(e){
+    const raw=e.message||'';
+    const isCors=raw.toLowerCase().includes('failed to fetch')||raw.toLowerCase().includes('networkerror')||raw.toLowerCase().includes('load');
+    errEl.textContent=isCors?'Network error — CORS policy may be blocking this request. Try downloading the file and uploading it instead.':raw;
+    errEl.style.display='block';
+  }finally{btn.textContent='Fetch & Load';btn.disabled=false;}
+}
+
+function doImport(){
+  _importClear();
+  const raw=document.getElementById('import-text').value.trim();
+  if(!raw){_importErr('Nothing to import — paste JSON below, upload a file, or fetch from a URL.');return;}
+
+  // 1. Parse
+  let p;
+  try{p=JSON.parse(raw);}
+  catch(e){
+    const detail=e.message.replace(/^JSON Parse error:\s*/,'').replace(/\s*\(line.*\)/,'');
+    _importErr('Invalid JSON syntax: '+detail+'. Look for missing quotes, trailing commas, or unclosed brackets.');
+    return;
+  }
+
+  // 2. Root type
+  if(typeof p!=='object'||p===null||Array.isArray(p)){
+    _importErr('Expected a JSON object { … } at the root, but got '+(Array.isArray(p)?'an array':'a '+typeof p)+'. Make sure the file contains a single EventModeler diagram object.');
+    return;
+  }
+
+  // 3. Required fields
+  const errs=[];
+  if(!Array.isArray(p.nodes))errs.push('"nodes" field is missing or not an array.');
+  if(!Array.isArray(p.connections))errs.push('"connections" field is missing or not an array.');
+  if(errs.length){_importErr('Invalid diagram format — '+errs.join(' '));return;}
+
+  // 4. Node & connection warnings
+  const warns=[];
+  const knownTypes=new Set([...BUILTIN_TYPES,...(p.customTypes||[]).map(ct=>ct.id)]);
+  const nodeIds=new Set();
+  let badNodes=0;
+  p.nodes.forEach((n,i)=>{
+    if(!n.id){badNodes++;return;}
+    nodeIds.add(n.id);
+    if(n.type&&!knownTypes.has(n.type))warns.push('Node "'+n.id+'" has unknown type "'+n.type+'" and will use a fallback style.');
+  });
+  if(badNodes)warns.push(badNodes+' node(s) are missing an "id" field and may not render correctly.');
+  let orphans=0;
+  p.connections.forEach((c,i)=>{
+    if(!c.fromId||!c.toId){warns.push('Connection at index '+i+' is missing fromId or toId and will be skipped.');return;}
+    if(!nodeIds.has(c.fromId)||!nodeIds.has(c.toId))orphans++;
+  });
+  if(orphans)warns.push(orphans+' connection(s) reference node IDs not present in this diagram.');
+
+  // 5. Migrate legacy fields
+  p.nodes.forEach(n=>{
+    if(!n.ownerTeams)n.ownerTeams=n.ownerTeam?[n.ownerTeam]:[];
+    if(!n.contactPersons)n.contactPersons=n.contactPerson?[n.contactPerson]:[];
+  });
+
+  // 6. Apply
+  S.diagram=p;S.selectedIds=[];S.editingId=null;S.selectedConnId=null;S.filters={tags:[],teams:[],persons:[]};
+  (S.diagram.customTypes||[]).forEach(registerCustomType);
+  buildPalette();
+  document.getElementById('import-modal').style.display='none';
+  document.getElementById('diagram-name').value=S.diagram.name||'';
+  render();
+  setTimeout(fitView,80);
+
+  if(warns.length){
+    showToast('⚠️ Imported with warning: '+warns[0]+(warns.length>1?' (+'+(warns.length-1)+' more)':''),5000);
+  }else{
+    showToast('✅ Imported — '+p.nodes.length+' node'+(p.nodes.length!==1?'s':'')+', '+p.connections.length+' connection'+(p.connections.length!==1?'s':''));
+  }
 }
 
 // ═══════════════════════════════════════════════════
@@ -2278,7 +2434,21 @@ function showExport(){
 
 // ── Show import modal ─────────────────────────────────────────────────────────
 function showImport(){
+  // Reset modal state
+  _importClear();
+  document.getElementById('import-text').value='';
+  document.getElementById('import-url').value='';
   document.getElementById('import-modal').style.display='flex';
+}
+
+// ── Toast notification ────────────────────────────────────────────────────────
+let _toastTimer=null;
+function showToast(msg,duration){
+  duration=duration||2800;
+  const t=document.getElementById('em-toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>t.classList.remove('show'),duration);
 }
 
 // ── Download from export modal ────────────────────────────────────────────────

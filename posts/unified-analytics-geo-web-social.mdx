@@ -1,0 +1,394 @@
+---
+title: "Unified Analytics: Combining GEO, Web, and Social Data Into One Decision Layer"
+metaTitle: "Unified Analytics: GEO, Web, and Social Analytics in One Data Model"
+description: "How to build a unified analytics layer that combines GEO/AEO citation data, web behavioural analytics, and social signal data — with the data model, lifecycle metrics, and business decisions it unlocks."
+metaDescription: "Build a unified analytics layer combining GEO/AEO analytics, web analytics (GA4), and social analytics. Includes the complete data model, lifecycle-stage metrics, and business decisions it enables."
+metaKeywords: "unified analytics, GEO analytics, AEO analytics, web analytics, social analytics, AI citation tracking, marketing data model, lifecycle analytics, GA4 unified data model, brand analytics"
+tags: ["Unified Analytics", "GEO Analytics", "Web Analytics", "Social Analytics", "Data Modelling", "Marketing Intelligence", "AI Search"]
+category: "Digital Marketing"
+isHomeSlider: "yes"
+date: "March 23, 2026"
+authorId: "1"
+publishedTime: "2026-03-23T09:00:00+01:00"
+modifiedTime: "2026-03-23T09:00:00+01:00"
+updatedTime: "2026-03-23T09:00:00+01:00"
+thumbnailUrl: "/img/unified-analytics.jpg"
+thumbnailUrlAlt: "Unified analytics data model combining GEO, web, and social signals"
+imgType: "image/jpg"
+---
+
+<p>
+  Most marketing analytics stacks measure three separate realities and treat them as one. Web analytics — Google Analytics 4, Adobe Analytics, Mixpanel — captures what happens on your domain after someone arrives. Social analytics — Meta Insights, LinkedIn Analytics, Sprout Social — captures what happens on platform before someone clicks. GEO analytics captures whether AI engines are citing your brand in the responses that increasingly shape what someone decides to click at all. Each discipline has mature tooling. None of them talk to the others. The result is a fundamental blind spot: marketers optimise the channels they can see while the channel they cannot see — AI-mediated discovery — quietly shapes the behaviour they observe everywhere else.
+</p>
+
+<p>
+  This article makes the case for unifying all three, defines the data model required to do it, maps the metrics that matter at each stage of the customer lifecycle, and identifies the business decisions that become possible only when the three data streams are combined. It builds on the eight-phase lifecycle framework from the <a href="/blogs/geo-aeo-optimization-playbook">GEO and AEO Optimisation Playbook</a> and is designed for marketing architects and data teams who need a structural foundation, not a dashboard template.
+</p>
+
+<h2>The Three-Silo Problem</h2>
+
+<p>
+  Before building anything, it is worth naming exactly what is lost when analytics silos exist. The loss is not just inconvenience — it is systematic misattribution that leads to wrong investment decisions.
+</p>
+
+<p>
+  Consider a realistic enterprise buyer journey in 2026: A procurement manager at a mid-market manufacturer queries Perplexity for "best ERP systems for discrete manufacturing". Your brand appears in the third citation. She then searches your brand on LinkedIn, reads two posts, and visits your website the next day directly. She downloads a whitepaper, re-engages two weeks later via a LinkedIn retargeting ad, and books a demo. Your web analytics reports the demo as a direct session or, at best, a LinkedIn-attributed conversion. Your social analytics reports two post engagements and one ad click. Your GEO analytics — if it exists at all — has no connection to this individual. The AI citation that opened the journey is invisible in every report.
+</p>
+
+<p>
+  This is not an edge case. As of 2025, Gartner estimates that AI-assisted search influences over 40 percent of B2B purchase journeys above €50,000 in deal value. The share is rising. A measurement architecture that cannot trace the AI-to-social-to-web path is systematically over-crediting late-funnel channels and under-crediting the content and schema investments that create AI visibility.
+</p>
+
+<p>
+  The three silos each have a distinct blind spot:
+</p>
+
+<ul>
+  <li><strong>Web analytics</strong> captures post-arrival behaviour but has no visibility into pre-click intent, AI-referred journeys (most AI engines do not send referrer headers), or social dark traffic (direct visits from links shared on messaging platforms).</li>
+  <li><strong>Social analytics</strong> captures platform engagement but cannot connect a LinkedIn post view to a web conversion, a Perplexity citation, or a CRM opportunity. Platform analytics are session-level, not journey-level.</li>
+  <li><strong>GEO analytics</strong> captures AI citation events — when, where, and how prominently your brand appears in AI responses — but without a connection to web sessions or social signals, it cannot demonstrate business impact.</li>
+</ul>
+
+<p>
+  Unification does not eliminate these limitations. It creates a shared entity layer — the content asset and the lifecycle stage — against which signals from all three channels can be mapped, correlated, and reported together.
+</p>
+
+<EventModelEmbed modelId="unified-analytics" height={520} />
+
+<h2>The Unified Data Model</h2>
+
+<p>
+  The unified analytics model has two structural layers: <strong>dimensions</strong> that define the entities all three channels share, and <strong>fact tables</strong> that record the signals each channel produces. The join key across all fact tables is the <strong>content asset</strong> — the specific page, post, or piece of content that appears in an AI response, receives social engagement, and drives web sessions.
+</p>
+
+<h2>Dimension Tables</h2>
+
+<p>
+  Dimensions are the shared reference objects. They need to be defined once and maintained centrally — typically in a data warehouse or a simple metadata registry if you are starting small.
+</p>
+
+<p><strong>dim_content_asset</strong></p>
+
+<table>
+  <thead>
+    <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>asset_id</code></td><td>string (PK)</td><td>Canonical URL path, e.g. <code>/blogs/geo-aeo-playbook</code></td></tr>
+    <tr><td><code>title</code></td><td>string</td><td>Page or content title</td></tr>
+    <tr><td><code>content_type</code></td><td>enum</td><td>blog_post, product_page, landing_page, support_article, case_study</td></tr>
+    <tr><td><code>lifecycle_stage</code></td><td>enum</td><td>discovery, consideration, sales, onboarding, support, commerce, retention, advocacy</td></tr>
+    <tr><td><code>primary_intent</code></td><td>enum</td><td>informational, navigational, transactional, commercial</td></tr>
+    <tr><td><code>schema_types</code></td><td>string[]</td><td>JSON-LD types applied: ["Article","FAQPage","HowTo"]</td></tr>
+    <tr><td><code>published_at</code></td><td>timestamp</td><td>First publication date</td></tr>
+    <tr><td><code>modified_at</code></td><td>timestamp</td><td>Most recent significant update</td></tr>
+    <tr><td><code>word_count</code></td><td>integer</td><td>Approximate content length</td></tr>
+    <tr><td><code>has_faq</code></td><td>boolean</td><td>FAQPage or QAPage schema present</td></tr>
+    <tr><td><code>has_stats</code></td><td>boolean</td><td>Contains quantitative data points</td></tr>
+    <tr><td><code>has_comparison_table</code></td><td>boolean</td><td>Contains a structured comparison table</td></tr>
+  </tbody>
+</table>
+
+<p><strong>dim_lifecycle_stage</strong></p>
+
+<table>
+  <thead>
+    <tr><th>Stage ID</th><th>Stage Name</th><th>Primary Query Intent</th><th>Primary AI Engine Behaviour</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Discovery</td><td>Informational — "what is X"</td><td>Category synthesis, listicle extraction</td></tr>
+    <tr><td>2</td><td>Consideration</td><td>Commercial — "best X vs Y"</td><td>Comparison tables, rating extraction</td></tr>
+    <tr><td>3</td><td>Sales</td><td>Transactional — "X pricing, buy X"</td><td>Offer schema, product cards</td></tr>
+    <tr><td>4</td><td>Onboarding</td><td>Instructional — "how to set up X"</td><td>HowTo step extraction</td></tr>
+    <tr><td>5</td><td>Support</td><td>Diagnostic — "X error, X not working"</td><td>QAPage verbatim extraction</td></tr>
+    <tr><td>6</td><td>Commerce</td><td>Shopping — "buy X, X deal"</td><td>Product feed, Merchant Center cards</td></tr>
+    <tr><td>7</td><td>Retention</td><td>Evaluative — "alternatives to X"</td><td>Comparison, ROI content</td></tr>
+    <tr><td>8</td><td>Advocacy</td><td>Social proof — "X reviews, X case study"</td><td>Review schema, co-citation clusters</td></tr>
+  </tbody>
+</table>
+
+<p><strong>dim_channel</strong></p>
+
+<table>
+  <thead>
+    <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>channel_id</code></td><td>string (PK)</td><td>e.g. <code>ai_perplexity</code>, <code>social_linkedin</code>, <code>web_organic</code></td></tr>
+    <tr><td><code>channel_family</code></td><td>enum</td><td>ai_engine, social_platform, web</td></tr>
+    <tr><td><code>platform_name</code></td><td>string</td><td>Perplexity, ChatGPT, LinkedIn, GA4, etc.</td></tr>
+    <tr><td><code>is_paid</code></td><td>boolean</td><td>Distinguishes organic vs. paid signals</td></tr>
+    <tr><td><code>sends_referrer</code></td><td>boolean</td><td>Whether the channel passes referrer headers to web analytics</td></tr>
+  </tbody>
+</table>
+
+<h2>Fact Tables</h2>
+
+<p>
+  Each fact table records time-stamped signals from one channel family, linked to <code>asset_id</code> and <code>lifecycle_stage</code> for cross-channel joining.
+</p>
+
+<p><strong>fact_ai_citation</strong> — one row per AI probe result per asset per engine</p>
+
+<table>
+  <thead>
+    <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>citation_id</code></td><td>string (PK)</td><td>Unique probe result ID</td></tr>
+    <tr><td><code>asset_id</code></td><td>FK → dim_content_asset</td><td>Content asset probed</td></tr>
+    <tr><td><code>probe_date</code></td><td>date</td><td>Date probe was run</td></tr>
+    <tr><td><code>engine</code></td><td>enum</td><td>perplexity, chatgpt, gemini, copilot, claude</td></tr>
+    <tr><td><code>query_text</code></td><td>string</td><td>Exact query submitted to AI engine</td></tr>
+    <tr><td><code>query_lifecycle_stage</code></td><td>FK → dim_lifecycle_stage</td><td>Lifecycle stage the query targets</td></tr>
+    <tr><td><code>brand_cited</code></td><td>boolean</td><td>Whether brand was mentioned in response</td></tr>
+    <tr><td><code>asset_cited</code></td><td>boolean</td><td>Whether the specific URL was cited as a source</td></tr>
+    <tr><td><code>citation_rank</code></td><td>integer</td><td>Position of brand mention (1 = first mention)</td></tr>
+    <tr><td><code>sentiment_score</code></td><td>float</td><td>-1.0 (negative) to +1.0 (positive)</td></tr>
+    <tr><td><code>competitor_cited</code></td><td>boolean</td><td>Whether a named competitor was cited instead</td></tr>
+    <tr><td><code>response_excerpt</code></td><td>text</td><td>Relevant excerpt from AI response</td></tr>
+  </tbody>
+</table>
+
+<p><strong>fact_web_session</strong> — one row per session per asset visit</p>
+
+<table>
+  <thead>
+    <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>session_id</code></td><td>string (PK)</td><td>GA4 session ID or equivalent</td></tr>
+    <tr><td><code>asset_id</code></td><td>FK → dim_content_asset</td><td>Page visited</td></tr>
+    <tr><td><code>session_date</code></td><td>date</td><td>Date of session</td></tr>
+    <tr><td><code>source</code></td><td>string</td><td>UTM source or inferred source</td></tr>
+    <tr><td><code>medium</code></td><td>string</td><td>organic, social, referral, direct, cpc</td></tr>
+    <tr><td><code>inferred_ai_referral</code></td><td>boolean</td><td>Heuristic flag: direct visit within 30 min of a known AI probe event</td></tr>
+    <tr><td><code>engaged_session</code></td><td>boolean</td><td>GA4 engaged session (≥10s, ≥2 pageviews, or conversion)</td></tr>
+    <tr><td><code>scroll_depth_pct</code></td><td>integer</td><td>Max scroll depth reached (25/50/75/90/100)</td></tr>
+    <tr><td><code>time_on_page_sec</code></td><td>integer</td><td>Active time on page</td></tr>
+    <tr><td><code>converted</code></td><td>boolean</td><td>Session resulted in a defined conversion event</td></tr>
+    <tr><td><code>conversion_type</code></td><td>string</td><td>demo_request, whitepaper_download, purchase, trial_signup</td></tr>
+  </tbody>
+</table>
+
+<p><strong>fact_social_signal</strong> — one row per social engagement event per asset</p>
+
+<table>
+  <thead>
+    <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>signal_id</code></td><td>string (PK)</td><td>Unique signal event ID</td></tr>
+    <tr><td><code>asset_id</code></td><td>FK → dim_content_asset</td><td>Content asset referenced</td></tr>
+    <tr><td><code>signal_date</code></td><td>date</td><td>Date signal was recorded</td></tr>
+    <tr><td><code>platform</code></td><td>enum</td><td>linkedin, twitter_x, reddit, instagram, facebook, hacker_news</td></tr>
+    <tr><td><code>signal_type</code></td><td>enum</td><td>share, mention, comment, reaction, save, dm_link</td></tr>
+    <tr><td><code>reach</code></td><td>integer</td><td>Estimated audience reached by this signal</td></tr>
+    <tr><td><code>engagement_count</code></td><td>integer</td><td>Reactions + comments on this specific signal</td></tr>
+    <tr><td><code>sentiment_label</code></td><td>enum</td><td>positive, neutral, negative</td></tr>
+    <tr><td><code>is_organic</code></td><td>boolean</td><td>Distinguishes earned social from paid promotion</td></tr>
+    <tr><td><code>post_url</code></td><td>string</td><td>URL of the social post referencing the asset</td></tr>
+  </tbody>
+</table>
+
+<p><strong>fact_unified_content_performance</strong> — materialised view joining all three fact tables, aggregated weekly per asset</p>
+
+<table>
+  <thead>
+    <tr><th>Field</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>asset_id</code></td><td>Content asset</td></tr>
+    <tr><td><code>week_start</code></td><td>Week beginning date</td></tr>
+    <tr><td><code>lifecycle_stage</code></td><td>Assigned lifecycle stage</td></tr>
+    <tr><td><code>geo_citation_rate</code></td><td>% of AI probes this week where brand was cited</td></tr>
+    <tr><td><code>geo_avg_rank</code></td><td>Average citation position across probes where cited</td></tr>
+    <tr><td><code>geo_sentiment_avg</code></td><td>Average sentiment score across all citation events</td></tr>
+    <tr><td><code>web_sessions</code></td><td>Total sessions landing on this asset</td></tr>
+    <tr><td><code>web_engaged_rate</code></td><td>% of sessions classified as engaged</td></tr>
+    <tr><td><code>web_conversion_rate</code></td><td>% of sessions resulting in a conversion</td></tr>
+    <tr><td><code>social_total_reach</code></td><td>Cumulative reach from social signals referencing this asset</td></tr>
+    <tr><td><code>social_engagement_rate</code></td><td>Engagements / reach for social signals</td></tr>
+    <tr><td><code>unified_content_score</code></td><td>Composite score (weighted: 40% GEO, 35% web engagement, 25% social reach)</td></tr>
+  </tbody>
+</table>
+
+<h2>Lifecycle-Stage Metrics: What to Measure and Why</h2>
+
+<p>
+  The eight-phase lifecycle from the GEO/AEO Playbook maps directly to different measurement priorities. Each stage has a different primary question and a different leading indicator across the three channels. The unified model enables cross-channel answers that no single-channel tool can provide.
+</p>
+
+<p><strong>Stage 1 — Discovery</strong></p>
+<p>
+  The question is: <em>are we being cited when buyers are learning about the category?</em> Discovery queries are informational — "what is X", "best X for Y", "how does X work". At this stage, web conversion is not the metric; AI citation rate and social reach on educational content are.
+</p>
+<ul>
+  <li><strong>GEO metric:</strong> brand citation rate on category-level probe queries (target: &gt;50% citation across top 5 informational queries)</li>
+  <li><strong>Web metric:</strong> organic sessions to educational content, scroll depth on definition pages (target: &gt;75% scroll on category pages)</li>
+  <li><strong>Social metric:</strong> organic share rate on educational posts (LinkedIn posts sharing stat-led content should achieve &gt;2% engagement rate to signal relevance)</li>
+  <li><strong>Unified insight:</strong> content assets with high social reach but low GEO citation rate identify pieces that humans share but AI engines do not extract — typically missing FAQ schema or lack of a definition block</li>
+</ul>
+
+<p><strong>Stage 2 — Consideration</strong></p>
+<p>
+  The question is: <em>are we appearing in comparison queries?</em> Buyers are evaluating options. AI engines are the new analyst, synthesising "X vs Y" queries from comparison tables and review aggregators.
+</p>
+<ul>
+  <li><strong>GEO metric:</strong> brand rank in competitive probes ("best [category] for [use case]") — track rank 1–3 separately from rank 4+, since AI engines rarely cite below position 3</li>
+  <li><strong>Web metric:</strong> sessions to comparison and case study pages, time on page (target: &gt;180s on comparison pages, indicating genuine evaluation engagement)</li>
+  <li><strong>Social metric:</strong> LinkedIn comment sentiment on comparison posts — a leading indicator of perceived competitive positioning</li>
+  <li><strong>Unified insight:</strong> assets where competitor is cited instead of your brand, cross-referenced with your existing content gaps, produce a prioritised content backfill roadmap</li>
+</ul>
+
+<p><strong>Stage 3 — Sales</strong></p>
+<p>
+  The question is: <em>are AI engines driving transactional intent to our pricing and conversion pages?</em> Transactional queries ("X pricing", "sign up for X") are now answered inline by AI — your pricing page either exists with Offer schema or you are absent from the response.
+</p>
+<ul>
+  <li><strong>GEO metric:</strong> citation rate on transactional probe queries; presence in Perplexity Sponsored Answer positions</li>
+  <li><strong>Web metric:</strong> sessions and conversion rate on <code>/pricing</code>, demo request form completions attributed to direct traffic (a reliable proxy for AI-referred sessions)</li>
+  <li><strong>Social metric:</strong> LinkedIn ad click-through rate on retargeting audiences that previously engaged with consideration content</li>
+  <li><strong>Unified insight:</strong> the gap between GEO citation rate on transactional queries and the web conversion rate on <code>/pricing</code> reveals whether the AI mention is credible and specific enough to drive action</li>
+</ul>
+
+<p><strong>Stage 4 — Onboarding</strong></p>
+<p>
+  The question is: <em>are new customers finding accurate help through AI engines before contacting support?</em> Post-sale AI queries are "how to set up X", "X quickstart", "X first integration" — and if a competitor's documentation answers these questions more clearly, your brand is not in control of the onboarding experience.
+</p>
+<ul>
+  <li><strong>GEO metric:</strong> citation rate on onboarding probe queries; track whether your documentation or a third-party forum is cited</li>
+  <li><strong>Web metric:</strong> sessions to quickstart and documentation pages from customers (segment by logged-in or post-signup cohort); support ticket deflection rate</li>
+  <li><strong>Social metric:</strong> community forum posts and LinkedIn comments asking onboarding questions — a volume spike signals a documentation gap AI engines cannot bridge</li>
+</ul>
+
+<p><strong>Stage 5 — Service and Support</strong></p>
+<p>
+  The question is: <em>when customers query AI engines about errors and issues, is your content the source of the answer?</em> Support-stage queries are highly specific, and the risk is not just missed citation — it is a competitor's community forum answer being cited about your own product.
+</p>
+<ul>
+  <li><strong>GEO metric:</strong> citation rate on diagnostic probe queries per product feature; flag probes where a non-owned source is cited</li>
+  <li><strong>Web metric:</strong> sessions to support articles segmented by whether the visitor came from an AI engine referral (detectable via UTM tagging on QAPage schema <code>url</code> fields)</li>
+  <li><strong>Social metric:</strong> Reddit and Hacker News mention volume for your brand in troubleshooting contexts — both are training sources for future LLM versions</li>
+</ul>
+
+<p><strong>Stages 6–8 — Commerce, Retention, Advocacy</strong></p>
+<p>
+  At these stages, the unified model becomes a revenue attribution tool rather than a visibility tool. The question shifts from "are we cited?" to "do citations convert, retain, and generate referrals?"
+</p>
+<ul>
+  <li><strong>Commerce:</strong> product feed impression data from Merchant Center, correlated with GEO commerce probe citation rates, and web purchase conversion rates by referral source</li>
+  <li><strong>Retention:</strong> GEO citation rate on "alternatives to X" probes (a churn-risk proxy), web sessions to retention content (advanced use cases, changelog), social mention sentiment in existing customer communities</li>
+  <li><strong>Advocacy:</strong> review velocity on G2/Trustpilot (a direct training signal for next-generation models), case study web sessions and social shares, inbound referral link growth from independent domains</li>
+</ul>
+
+<h2>Business Decisions the Unified Model Enables</h2>
+
+<p>
+  Data models are only valuable if they inform decisions. The following are the five highest-leverage decisions that require all three channels to be unified — and that are impossible to make correctly without the model.
+</p>
+
+<p><strong>Decision 1: Content investment prioritisation</strong></p>
+<p>
+  Without the unified model, content teams prioritise based on organic traffic or social engagement independently. The unified content score — weighting GEO citation rate, web engagement rate, and social reach together — produces a materially different ranking than any single-channel view. Content that ranks highly on GEO and social but drives low web conversion reveals a landing page quality problem. Content that converts well but has zero AI citation signals a schema or structure gap that a targeted fix can remedy. The unified score is the true measure of content's business value.
+</p>
+
+<p><strong>Decision 2: Budget allocation across channels</strong></p>
+<p>
+  The most dangerous assumption in most media mix models is that the measurable channel deserves the budget. When AI citations are invisible in attribution, paid social and paid search receive disproportionate credit for conversions that began with an AI probe. Modelling the correlation between GEO citation events and subsequent direct web sessions — using the <code>inferred_ai_referral</code> flag — provides an estimated AI-influenced conversion volume. Even a conservative model showing 15% of direct conversions are AI-influenced justifies significant reallocation toward GEO content investment and away from late-funnel paid spend.
+</p>
+
+<p><strong>Decision 3: Lifecycle stage gap analysis</strong></p>
+<p>
+  Aggregating the <code>unified_content_score</code> by <code>lifecycle_stage</code> immediately surfaces which stages are under-invested. Most brands discover they have strong Discovery content and reasonable Sales content, but almost nothing optimised for Support or Retention stages. These gaps are invisible in web analytics alone (support traffic is often suppressed by chatbots or gated documentation). The unified model makes them visible as low GEO citation rates on support-stage probe queries combined with high Reddit or community forum mention volume — a direct signal that your support content is losing ground to community alternatives.
+</p>
+
+<p><strong>Decision 4: Competitive threat assessment</strong></p>
+<p>
+  The <code>competitor_cited</code> field in <code>fact_ai_citation</code>, aggregated across probe queries by lifecycle stage, produces a competitive threat map with a specificity that no traditional competitive intelligence tool can match. It answers: on which specific query types is a specific competitor displacing us, in which AI engine, and at which stage in the buyer journey? A competitor gaining citation share in Consideration-stage queries is a near-term pipeline threat. A competitor gaining share in Support-stage queries is a churn risk. Separating these signals enables proportionate, targeted responses.
+</p>
+
+<p><strong>Decision 5: Schema and content quality investment ROI</strong></p>
+<p>
+  Schema changes — adding FAQPage, applying HowTo markup, updating <code>dateModified</code> — are low-cost interventions with variable ROI. The unified model makes the ROI measurable: run a structured probe set before and after each schema change, track GEO citation rate change, and correlate with web session change on the affected pages. Content quality investments (adding a definition block, a comparison table, a statistics section) are similarly testable. Over a quarter of deliberate A/B testing against the <code>fact_ai_citation</code> table produces a ranked list of the changes that actually move citation rates, as opposed to the changes theory suggests should work.
+</p>
+
+<h2>Implementation Architecture</h2>
+
+<p>
+  The unified model can be implemented at four levels of sophistication. Each level delivers value and can serve as a foundation for the next.
+</p>
+
+<p><strong>Level 1 — Spreadsheet (weeks 1–4)</strong></p>
+<p>
+  A Google Sheet or Notion database with one row per content asset, manually populated with monthly GEO probe results (tracked via <a href="/app/brand-monitor">Brand Monitor</a>), GA4 web session exports, and social analytics exports. This is sufficient to produce the first unified content score and identify the most obvious lifecycle-stage gaps. The manual cadence forces the discipline of asking the right questions before investing in automation.
+</p>
+
+<p><strong>Level 2 — Data warehouse (months 1–3)</strong></p>
+<p>
+  BigQuery or Snowflake hosts the dimension and fact tables. GA4 raw data streams via Google BigQuery Export. Social analytics data ingests via API connectors (LinkedIn Marketing API, Meta Graph API, Reddit API). GEO probe results ingest from Brand Monitor or a custom weekly probe script. A dbt model materialises <code>fact_unified_content_performance</code> on a weekly schedule. A Looker Studio or Metabase dashboard surfaces lifecycle-stage scorecards and the unified content score ranking.
+</p>
+
+<p><strong>Level 3 — Real-time pipeline (months 3–6)</strong></p>
+<p>
+  GEO probe events are pushed to a Pub/Sub topic or Kafka stream within minutes of running. Web sessions stream via Measurement Protocol to a custom endpoint alongside GA4. Social signals ingest via webhooks where platforms support them, or via a daily polling job. The data warehouse becomes near-real-time. Anomaly detection on GEO citation rate drops triggers a Slack notification before the weekly report cycle. This level is appropriate for brands where AI citation share is a board-level metric.
+</p>
+
+<p><strong>Level 4 — AI-augmented decisioning (months 6+)</strong></p>
+<p>
+  A language model with access to the unified data warehouse answers natural-language queries: "Which competitor gained the most GEO citation share last month and in which lifecycle stage?", "Which content assets have high social reach but have never appeared in an AI citation probe?", "What is the correlation between content freshness (days since last update) and GEO citation rate across our Support-stage assets?" At this level, the unified model becomes a conversational intelligence layer rather than a reporting layer.
+</p>
+
+<h2>The Metric That Does Not Yet Exist: AI-Influenced Revenue</h2>
+
+<p>
+  The most commercially significant metric in the unified model — the one CFOs will eventually demand — is <strong>AI-influenced revenue</strong>: the proportion of closed deals, product purchases, or trial conversions where an AI engine citation was present at some point in the buyer journey. No current analytics stack can produce this number directly. The referrer gap, the dark traffic problem, and the session-level (not person-level) nature of most web analytics make it structurally unobservable without additional instrumentation.
+</p>
+
+<p>
+  The practical approximation is a three-step model. First, define the probe query set for each lifecycle stage and run it weekly across all target AI engines — this produces the numerator: citation events with timestamps. Second, identify the cohort of web sessions classified as direct in the 72 hours following a citation probe that returned a positive result for a given asset. Third, apply the base direct-to-AI conversion rate (an industry estimate, or derived from any observable window where AI referrer headers are present) to scale the estimate. This is directional, not precise — but directional is sufficient to shift budget allocation and justify content investment in a way that "we cannot measure AI" is not.
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<p><strong>Do I need all three data streams to get value from this model?</strong></p>
+<p>
+  No. Start with two. The highest-value starting point for most teams is GEO plus Web — connecting AI citation rates to web session behaviour per content asset. Social analytics adds depth but requires more API integration effort. The dimension tables (dim_content_asset, dim_lifecycle_stage) are the critical infrastructure: once assets are tagged by lifecycle stage, any channel data joined to them becomes lifecycle-aware.
+</p>
+
+<p><strong>How often should GEO probes run?</strong></p>
+<p>
+  Weekly is the minimum cadence for an actionable signal. AI engines that use live retrieval (Perplexity, ChatGPT Browse, Gemini with web access) can reflect content and schema changes within days. Monthly probes obscure the change trajectory and make it impossible to attribute citation rate shifts to specific content or schema changes. For brands in active competitive markets, bi-weekly probes for Consideration-stage queries are justified given the commercial stakes of competitive citation displacement.
+</p>
+
+<p><strong>What should our AI probe query set include?</strong></p>
+<p>
+  Five to seven queries per lifecycle stage is a practical starting set — approximately 40–56 queries in total across all eight stages. Structure probe queries as realistic buyer questions: "what is [category]", "best [product] for [use case]", "[your brand] pricing", "how to set up [your product]", "[your brand] alternatives". Run identical queries across at least three engines (Perplexity, ChatGPT, Gemini) to detect engine-specific citation gaps. Rotate the query set quarterly to prevent optimisation against a fixed probe list rather than genuine buyer intent.
+</p>
+
+<p><strong>How do I handle AI engines that do not pass referrer headers?</strong></p>
+<p>
+  Three partial solutions exist. UTM-tag all asset canonical URLs that appear in AI citations — Perplexity's cited sources are linked and can carry UTM parameters if you add them via hreflang annotations. For engines that strip referrer entirely, use the time-window correlation approach: flag direct sessions landing on AI-cited assets within 48 hours of a positive probe event as <code>inferred_ai_referral = true</code>. Finally, implement a lightweight first-party signal by adding a query parameter to links in your llms.txt and structured data URL fields, and monitor for that parameter in your web analytics.
+</p>
+
+<p><strong>What is the minimum viable tech stack to implement this?</strong></p>
+<p>
+  Google Sheets (content asset registry) + GA4 (web sessions) + Brand Monitor (GEO probes) + a social analytics export from your primary platform. This covers Level 1 and produces the first unified content score within a week. The entire setup requires no engineering resources — only the discipline to run weekly probes and update the sheet. The jump from Level 1 to Level 2 (data warehouse) is warranted when the asset registry grows beyond 50 content pieces or when weekly manual updates consume more than two hours.
+</p>
+
+<h2>Starting This Week</h2>
+
+<p>
+  Unified analytics is not a project — it is a practice. The following four actions can be completed this week without engineering support:
+</p>
+
+<ol>
+  <li><strong>Tag your top 20 content assets by lifecycle stage.</strong> Open your GA4 content report, identify the 20 highest-traffic pages, and assign each one a lifecycle stage from the eight-phase framework. This is the seed data for your <code>dim_content_asset</code> table.</li>
+  <li><strong>Define your probe query set.</strong> Write five queries per lifecycle stage for your category. Use the buyer language you hear in sales calls and support tickets, not your internal product vocabulary. Forty queries is a complete starting set.</li>
+  <li><strong>Run your first GEO probe sweep.</strong> Use <a href="/app/brand-monitor">Brand Monitor</a> or query each engine manually and record whether your brand is cited, at what position, and with what sentiment. Record results in a spreadsheet alongside your content asset list.</li>
+  <li><strong>Identify your highest-priority gap.</strong> Which lifecycle stage has the lowest GEO citation rate and the highest web traffic? That gap — visible content that AI engines do not cite — is the highest-ROI content or schema fix available to you right now. A definition block, a FAQ section, or a structured table is typically all it takes to close it.</li>
+</ol>
+
+<p>
+  The organisations that will win on AI-mediated discovery are not those that invest the most — they are those that measure correctly, identify their gaps precisely, and fix the structural issues that prevent citation. The unified analytics model is the measurement layer that makes that precision possible.
+</p>
