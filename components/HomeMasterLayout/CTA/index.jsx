@@ -22,7 +22,7 @@ const CTA = () => {
               Start a conversation →
             </a>
             <a
-              href="https://www.linkedin.com/in/ipradhansk"
+              href="https://www.linkedin.com/in/pradhan-is"
               target="_blank"
               rel="noreferrer noopener"
               className="inline-flex items-center gap-2 border border-edge-dark text-sm font-medium text-ink-2 px-6 py-3 rounded-lg hover:border-ink hover:text-ink transition-colors"

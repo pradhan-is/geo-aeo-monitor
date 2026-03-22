@@ -32,6 +32,20 @@ const Hero = () => {
           {HERO_BIO}
         </p>
 
+        {/* Answer block — outcome signals for AI citation + human scanning */}
+        <dl className="mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl">
+          {[
+            { dt: 'CDP implementation', dd: 'Production-ready in 90 days. Hightouch + Databricks, GDPR-compliant.' },
+            { dt: 'Stack audit', dd: 'Full inventory, gap analysis & modernisation roadmap. Board-ready output.' },
+            { dt: 'Location', dd: 'Munich, Germany. Remote advisory across Europe. On-site workshops in DACH.' },
+          ].map(({ dt, dd }) => (
+            <div key={dt} className="border border-edge rounded-lg px-3.5 py-3 bg-surface">
+              <dt className="text-2xs font-bold uppercase tracking-[0.08em] text-accent mb-1">{dt}</dt>
+              <dd className="text-xs text-ink-2 leading-relaxed">{dd}</dd>
+            </div>
+          ))}
+        </dl>
+
         {/* Company strip — above CTAs: trust intercept before the ask */}
         <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 shrink-0">
