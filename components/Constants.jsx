@@ -17,7 +17,7 @@ const CONFIG = {
     ],
     "HOME_PAGE": {
         "META_TITLE": "Santosh Pradhan — MarTech & Salesforce Architect, Munich",
-        "META_DESCRIPTION": "MarTech Solutions Architect at ZEISS, Munich. Santosh Pradhan specialises in CDP architecture, Salesforce Marketing Cloud, first-party data strategy, and AI-driven personalisation for enterprise marketing.",
+        "META_DESCRIPTION": "Santosh Pradhan — MarTech Solutions Architect in Munich. CDP architecture, Salesforce Marketing Cloud, GDPR-compliant data activation for EU enterprises.",
         "HERO_EYEBROW": "MarTech Solutions Architect · Customer Data & Experience Systems · Munich",
         "HERO_TAGLINE": "Architect by background.\nBuilder by nature.",
         "HERO_BIO": "I design the systems that connect customer data to marketing execution — helping enterprises implement CDPs, rationalise their MarTech stack, and turn fragmented data into experiences that are actually personal.",
