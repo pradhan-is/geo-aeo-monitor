@@ -5,13 +5,16 @@ module.exports = {
     changefreq: 'daily',
     priority: 0.7,
     generateRobotsTxt: true,
-    robotsTxtOption: {
+    robotsTxtOptions: {
         policies: [
-            {userAgent: "*", "allow": "/"}
-        ]
+            { userAgent: '*', allow: '/', disallow: '/app/' },
+        ],
+        additionalSitemaps: [
+            siteUrl + '/sitemap.xml',
+        ],
     },
     exclude: [
-        ".env",
-        ".next"
-    ]
+        '/app/*',
+        '/api/*',
+    ],
 }

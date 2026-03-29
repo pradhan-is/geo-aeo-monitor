@@ -290,15 +290,15 @@ const CONFIG = {
                 {
                     "id": "2",
                     "category": "MarTech Tool",
-                    "service": "Brand Monitor",
-                    "desciption": "Track every mention of your brand across news, social, forums and the web. Free engines (Reddit, Hacker News, GDELT) run without any setup — add paid API connectors for deeper coverage. Results are analysed for sentiment and channel breakdown.",
+                    "service": "Brand Intelligence",
+                    "desciption": "Unified brand monitoring and GEO analytics platform. Track mentions across news, social, forums and the web; analyse AI citations and SERP AI overviews; and audit pages for generative engine optimisation — all from a single dashboard.",
                     "items": [
                         "Real-time mentions from Reddit, Hacker News and GDELT",
                         "Sentiment analysis (positive / neutral / negative)",
-                        "30-day volume trend and channel breakdown",
-                        "Optional paid connectors: NewsAPI, Brand24, Brandwatch, Meltwater, Cision"
+                        "AI citations tracking across ChatGPT, Perplexity, Claude and Google AI Overviews",
+                        "Page analyser for GEO readiness scoring"
                     ],
-                    "webUrl": "/app/brand-monitor"
+                    "webUrl": "/app/brand-intelligence"
                 }
             ],
             "RECOGNITIONS": [

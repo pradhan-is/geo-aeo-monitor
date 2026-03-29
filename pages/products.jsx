@@ -9,9 +9,9 @@ export default function ApplicationsPage() {
       <Head>
         <title>Products — Santosh Pradhan</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-        <meta name="description" content="Open-source applications and tools built by Santosh Pradhan — MarTech Solutions Architect in Munich, Germany." />
+        <meta name="description" content="Open-source tools built by Santosh Pradhan — Brand Intelligence (GEO analytics, AI citations, brand monitoring) and EventModeler (VS Code event-storming canvas)." />
         <meta property="og:title" content="Products — Santosh Pradhan" />
-        <meta property="og:description" content="Open-source applications and tools built by Santosh Pradhan." />
+        <meta property="og:description" content="Brand Intelligence and EventModeler — open-source MarTech tools built by Santosh Pradhan." />
         <meta property="og:type" content={CONFIG.META_OG_TYPE_WEBSITE} />
         <meta property="og:site_name" content={CONFIG.META_OG_SITENAME} />
         <meta property="og:url" content={`${CONFIG.HOST_URL}/products`} />
@@ -31,7 +31,7 @@ export default function ApplicationsPage() {
                 position: i + 1,
                 name: app.service,
                 description: app.desciption,
-                url: app.url || CONFIG.HOST_URL,
+                url: app.url || (app.webUrl ? CONFIG.HOST_URL + app.webUrl : CONFIG.HOST_URL),
               })),
             }),
           }}

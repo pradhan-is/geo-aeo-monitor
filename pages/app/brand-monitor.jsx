@@ -274,7 +274,7 @@ export default function BrandMonitorPage() {
   if (!ready) return null
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-surface">
       <Head>
         <title>Brand Monitor — Santosh Pradhan</title>
         <meta name="description" content="Track brand mentions across news, social, forums and the web." />
@@ -283,16 +283,18 @@ export default function BrandMonitorPage() {
 
       <style>{BM_VARS}</style>
 
-      {/* Compact page header */}
-      <div className="py-7 border-b border-edge">
-        <div className="container">
-          <p className="section-label">MarTech Tool</p>
-          <h1 className="text-2xl font-semibold text-ink mb-1">Brand Monitor</h1>
-          <p className="text-sm text-ink-2 leading-relaxed">
+      {/* Standalone app header */}
+      <header className="border-b border-edge bg-surface">
+        <div className="container py-4 flex items-center justify-between">
+          <div>
+            <span className="section-label">MarTech Tool</span>
+            <h1 className="text-xl font-semibold text-ink leading-tight">Brand Monitor</h1>
+          </div>
+          <p className="text-sm text-ink-2 hidden sm:block max-w-sm leading-relaxed">
             Track mentions, GEO signals, AI engine visibility, and SERP rankings for your brand.
           </p>
         </div>
-      </div>
+      </header>
 
       <div className="container py-8">
         <div className="max-w-4xl">
@@ -629,6 +631,26 @@ export default function BrandMonitorPage() {
 
         </div>
       </div>
-    </>
+
+      {/* Credits */}
+      <div className="border-t border-edge mt-10 py-5">
+        <div className="container">
+          <p className="text-2xs text-ink-3 text-center">
+            Built by{' '}
+            <a
+              href="https://pradhan.is"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline font-medium"
+            >
+              Santosh Pradhan
+            </a>
+            {' '}· MarTech Solutions Architect, Munich
+          </p>
+        </div>
+      </div>
+    </div>
   )
 }
+
+BrandMonitorPage.getLayout = page => page

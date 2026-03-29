@@ -5,10 +5,16 @@ import {
 } from 'lucide-react'
 
 const ENGINE_META = {
-  perplexity: { label: 'Perplexity', color: '#20808d', note: 'Live web citations' },
-  openai:     { label: 'ChatGPT',    color: '#10b981', note: 'GPT-4o mini' },
-  anthropic:  { label: 'Claude',     color: '#ef4444', note: 'claude-haiku' },
-  gemini:     { label: 'Gemini',     color: '#4285f4', note: 'gemini-2.0-flash' },
+  // Paid
+  perplexity:   { label: 'Perplexity',       color: '#20808d', note: 'Live web citations',        free: false },
+  openai:       { label: 'ChatGPT',           color: '#10b981', note: 'GPT-4o mini',               free: false },
+  anthropic:    { label: 'Claude',            color: '#ef4444', note: 'claude-haiku',              free: false },
+  gemini:       { label: 'Gemini',            color: '#4285f4', note: 'gemini-2.0-flash',          free: false },
+  // Free
+  groq:         { label: 'Groq',              color: '#f97316', note: 'LLaMA 3.3 70B — free',     free: true  },
+  tavily:       { label: 'Tavily AI',         color: '#7c3aed', note: 'AI search + citations — free', free: true },
+  brave_search: { label: 'Brave Search',      color: '#e65b00', note: 'Web ranking probe — free', free: true  },
+  you_com:      { label: 'You.com',           color: '#0284c7', note: 'AI search snippets — free',free: true  },
 }
 
 function timeAgo(isoStr) {
@@ -129,7 +135,7 @@ export default function AiProbes({ brandName, domain, searchTerms, keys, cachedD
       {configuredEngines.length === 0 && (
         <div style={{ padding: '10px 14px', borderRadius: 9, background: '#fffbeb', border: '1px solid #fde68a', color: '#92400e', fontSize: 13, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
           <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 1 }} />
-          <span>No AI engine keys configured. Add Perplexity, OpenAI, Anthropic, or Gemini in API Keys above.</span>
+          <span>No AI engine keys configured. Free options: <strong>Groq</strong>, <strong>Tavily AI</strong>, <strong>Brave Search</strong>, <strong>You.com</strong> — add any one in Config above.</span>
         </div>
       )}
 
@@ -180,9 +186,10 @@ export default function AiProbes({ brandName, domain, searchTerms, keys, cachedD
                   <button onClick={() => setExpanded(isExpanded ? null : engine)}
                     style={{ width: '100%', padding: '14px 16px', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left' }}>
                     <div style={{ width: 10, height: 10, borderRadius: '50%', background: meta.color, flexShrink: 0 }} />
-                    <div style={{ flex: 1 }}>
+                    <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                       <span style={{ fontSize: 13, fontWeight: 600, color: '#202124' }}>{meta.label}</span>
-                      <span style={{ fontSize: 11, color: '#80868b', marginLeft: 8 }}>{meta.note}</span>
+                      {meta.free && <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 6px', borderRadius: 20, background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0' }}>Free</span>}
+                      <span style={{ fontSize: 11, color: '#80868b' }}>{meta.note}</span>
                     </div>
                     {brandProbe && !brandProbe.error && (
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

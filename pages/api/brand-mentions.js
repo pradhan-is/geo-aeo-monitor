@@ -21,7 +21,7 @@ function detectSentiment(text, brandName) {
 
 function channelFor(key) {
   const map = {
-    newsapi:'news', currentsapi:'news', thenewsapi:'news', gdelt:'news',
+    newsapi:'news', currentsapi:'news', thenewsapi:'news', gdelt:'news', google_news:'news',
     reddit:'social', hackernews:'forum', mastodon:'social',
     brand24:'social', mention:'social', brandwatch:'social',
     meltwater:'news', cision:'news', semrush_brand:'search',
@@ -254,6 +254,64 @@ async function fetchCision(token, brandName) {
   }))
 }
 
+function parseRelativeDate(dateStr) {
+  if (!dateStr) return Math.floor(Date.now() / 1000)
+  const direct = new Date(dateStr)
+  if (!isNaN(direct.getTime())) return Math.floor(direct.getTime() / 1000)
+  const now = Date.now()
+  const m = dateStr.match(/(\d+)\s+(second|minute|hour|day|week|month|year)/)
+  if (!m) return Math.floor(now / 1000)
+  const n = parseInt(m[1], 10)
+  const ms = { second:1000, minute:60000, hour:3600000, day:86400000, week:604800000, month:2592000000, year:31536000000 }
+  return Math.floor((now - n * (ms[m[2]] || 0)) / 1000)
+}
+
+async function fetchGoogleNews(apiKey, brandName, domain) {
+  const queries = [brandName]
+  // If domain provided, also search for articles referencing the brand site
+  if (domain) queries.push('"' + domain + '"')
+
+  const seen = new Set()
+  const results = []
+
+  for (const q of queries) {
+    const url = new URL('https://www.searchapi.io/api/v1/search')
+    url.searchParams.set('engine',  'google_news')
+    url.searchParams.set('q',       q)
+    url.searchParams.set('api_key', apiKey)
+    url.searchParams.set('num',     '20')
+
+    const res = await fetch(url.toString(), {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    })
+    if (!res.ok) throw new Error('SearchAPI Google News ' + res.status + ': ' + (await res.text()).slice(0, 120))
+    const data = await res.json()
+
+    // SearchAPI Google News returns organic_results or news_results
+    const articles = data.organic_results || data.news_results || []
+    for (const a of articles) {
+      const link = a.link || a.url || ''
+      if (!link || seen.has(link)) continue
+      seen.add(link)
+      results.push({
+        connector_key: 'google_news',
+        source_name:   a.source?.name || (typeof a.source === 'string' ? a.source : '') || 'Google News',
+        channel:       'news',
+        title:         a.title    || '',
+        url:           link,
+        snippet:       a.snippet  || a.description || '',
+        author:        '',
+        published_at:  parseRelativeDate(a.date || a.published_date || ''),
+        reach:         null,
+        // flag articles found via the domain URL query
+        via_domain_url: q !== brandName,
+      })
+    }
+  }
+  return results
+}
+
 function buildAnalytics(mentions) {
   const chMap = {}
   const sentMap = {}
@@ -306,6 +364,7 @@ export default async function handler(req, res) {
   ]
 
   const paidJobs = []
+  if (keys.searchapi)     paidJobs.push(fetchGoogleNews(keys.searchapi, brandName, domain).then(add(raw)).catch(err('google_news')))
   if (keys.newsapi)       paidJobs.push(fetchNewsAPI(keys.newsapi, brandName).then(add(raw)).catch(err('newsapi')))
   if (keys.currentsapi)   paidJobs.push(fetchCurrentsAPI(keys.currentsapi, brandName).then(add(raw)).catch(err('currentsapi')))
   if (keys.thenewsapi)    paidJobs.push(fetchTheNewsAPI(keys.thenewsapi, brandName).then(add(raw)).catch(err('thenewsapi')))
@@ -339,6 +398,7 @@ export default async function handler(req, res) {
       sentiment: detectSentiment(text, brandName),
       published_at: r.published_at || Math.floor(Date.now() / 1000),
       reach: r.reach ?? null,
+      via_domain_url: r.via_domain_url || false,
     })
   }
 

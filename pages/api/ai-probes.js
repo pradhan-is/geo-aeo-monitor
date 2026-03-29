@@ -21,12 +21,16 @@ function buildPrompts(brandName, domain, searchTerms) {
 
 // ─── Response parser ───────────────────────────────────────────────────────
 
-function parseResponse(text, brandName, domain) {
+function parseResponse(text, brandName, domain, citedUrls = []) {
   const lower      = text.toLowerCase()
   const brandLower = brandName.toLowerCase()
   const brandMentioned = lower.includes(brandLower)
-  const domainCited    = domain
-    ? lower.includes(domain.toLowerCase().replace(/^https?:\/\//, ''))
+
+  const domainHost = domain
+    ? domain.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+    : ''
+  const domainCited = domainHost
+    ? lower.includes(domainHost) || citedUrls.some(u => u.toLowerCase().includes(domainHost))
     : false
 
   let brandRank = null
@@ -40,15 +44,20 @@ function parseResponse(text, brandName, domain) {
       }
     }
   }
+  // For search-based engines: rank = position of brand domain in citedUrls
+  if (!brandRank && domainHost && citedUrls.length) {
+    const idx = citedUrls.findIndex(u => u.toLowerCase().includes(domainHost))
+    if (idx >= 0) brandRank = idx + 1
+  }
 
   const positiveWords = ['leading','trusted','innovative','best','top','excellent','popular','renowned','award','strong']
   const negativeWords  = ['poor','failing','controversial','issue','problem','limited','weak','criticism']
   const sentiment = (() => {
     const idx = lower.indexOf(brandLower)
     if (idx === -1) return 'neutral'
-    const window = lower.slice(Math.max(0, idx - 200), idx + 300)
-    const pos = positiveWords.filter(w => window.includes(w)).length
-    const neg = negativeWords.filter(w => window.includes(w)).length
+    const ctx = lower.slice(Math.max(0, idx - 200), idx + 300)
+    const pos = positiveWords.filter(w => ctx.includes(w)).length
+    const neg = negativeWords.filter(w => ctx.includes(w)).length
     return pos > neg ? 'positive' : neg > pos ? 'negative' : 'neutral'
   })()
 
@@ -63,11 +72,11 @@ function parseResponse(text, brandName, domain) {
     }
   }
 
-  const sentences   = text.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/)
-  const brandSent   = sentences.find(s => s.toLowerCase().includes(brandLower)) || ''
-  const excerpt     = brandSent.length > 250 ? brandSent.slice(0, 247) + '…' : brandSent
+  const sentences = text.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/)
+  const brandSent = sentences.find(s => s.toLowerCase().includes(brandLower)) || ''
+  const excerpt   = brandSent.length > 250 ? brandSent.slice(0, 247) + '...' : brandSent
 
-  return { brandMentioned, brandRank, domainCited, sentiment, competitors: competitors.slice(0, 8), excerpt }
+  return { brandMentioned, brandRank, domainCited, sentiment, competitors: competitors.slice(0, 8), excerpt, citedUrls }
 }
 
 // ─── Engine callers ────────────────────────────────────────────────────────
@@ -138,18 +147,102 @@ async function probeGemini(apiKey, query) {
   return { text, tokens: data.usageMetadata?.totalTokenCount || 0 }
 }
 
+// ─── Free engine callers ───────────────────────────────────────────────────
+
+async function probeGroq(apiKey, query) {
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'llama-3.3-70b-versatile',
+      messages: [{ role: 'user', content: query }],
+      max_tokens: 512,
+    }),
+    signal: AbortSignal.timeout(30000),
+  })
+  if (!res.ok) throw new Error(`Groq ${res.status}: ${(await res.text()).slice(0, 120)}`)
+  const data = await res.json()
+  return { text: data.choices?.[0]?.message?.content || '', tokens: data.usage?.total_tokens || 0 }
+}
+
+async function probeTavily(apiKey, query) {
+  const res = await fetch('https://api.tavily.com/search', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      api_key:        apiKey,
+      query,
+      search_depth:   'advanced',
+      include_answer: true,
+      max_results:    7,
+    }),
+    signal: AbortSignal.timeout(30000),
+  })
+  if (!res.ok) throw new Error(`Tavily ${res.status}: ${(await res.text()).slice(0, 120)}`)
+  const data       = await res.json()
+  const answer     = typeof data.answer === 'string' ? data.answer : ''
+  const snippets   = (data.results || []).map(r => (r.title || '') + ' ' + (r.content || '')).join(' ')
+  const citedUrls  = (data.results || []).map(r => r.url).filter(Boolean)
+  return { text: answer + ' ' + snippets, tokens: 0, citedUrls }
+}
+
+async function probeBraveSearch(apiKey, query) {
+  const url = new URL('https://api.search.brave.com/res/v1/web/search')
+  url.searchParams.set('q',     query)
+  url.searchParams.set('count', '10')
+  const res = await fetch(url.toString(), {
+    headers: {
+      Accept:                  'application/json',
+      'Accept-Encoding':       'gzip',
+      'X-Subscription-Token':  apiKey,
+    },
+    signal: AbortSignal.timeout(30000),
+  })
+  if (!res.ok) throw new Error(`Brave ${res.status}: ${(await res.text()).slice(0, 120)}`)
+  const data      = await res.json()
+  const results   = data.web?.results || []
+  const text      = results.map(r => (r.title || '') + ' ' + (r.description || '')).join(' ')
+  const citedUrls = results.map(r => r.url).filter(Boolean)
+  return { text, tokens: 0, citedUrls }
+}
+
+async function probeYouCom(apiKey, query) {
+  const url = new URL('https://api.ydc-index.io/search')
+  url.searchParams.set('query', query)
+  const res = await fetch(url.toString(), {
+    headers: { 'X-API-Key': apiKey },
+    signal: AbortSignal.timeout(30000),
+  })
+  if (!res.ok) throw new Error(`You.com ${res.status}: ${(await res.text()).slice(0, 120)}`)
+  const data      = await res.json()
+  const aiText    = (data.ai_snippets || []).map(s => s.snippet || '').join(' ')
+  const hitText   = (data.hits || []).map(h => (h.title || '') + ' ' + (h.snippets || []).join(' ')).join(' ')
+  const citedUrls = (data.hits || []).map(h => h.url).filter(Boolean)
+  return { text: aiText + ' ' + hitText, tokens: 0, citedUrls }
+}
+
 const ENGINE_CALLERS = {
-  perplexity: (key, q) => probePerplexity(key, q),
-  openai:     (key, q) => probeOpenAI(key, q),
-  anthropic:  (key, q) => probeAnthropic(key, q),
-  gemini:     (key, q) => probeGemini(key, q),
+  // Paid
+  perplexity:   (key, q) => probePerplexity(key, q),
+  openai:       (key, q) => probeOpenAI(key, q),
+  anthropic:    (key, q) => probeAnthropic(key, q),
+  gemini:       (key, q) => probeGemini(key, q),
+  // Free
+  groq:         (key, q) => probeGroq(key, q),
+  tavily:       (key, q) => probeTavily(key, q),
+  brave_search: (key, q) => probeBraveSearch(key, q),
+  you_com:      (key, q) => probeYouCom(key, q),
 }
 
 const ENGINE_LABELS = {
-  perplexity: 'Perplexity',
-  openai:     'ChatGPT',
-  anthropic:  'Claude',
-  gemini:     'Gemini',
+  perplexity:   'Perplexity',
+  openai:       'ChatGPT',
+  anthropic:    'Claude',
+  gemini:       'Gemini',
+  groq:         'Groq (LLaMA 3.3)',
+  tavily:       'Tavily AI',
+  brave_search: 'Brave Search',
+  you_com:      'You.com',
 }
 
 // ─── Route Handler ─────────────────────────────────────────────────────────
@@ -168,7 +261,7 @@ export default async function handler(req, res) {
 
   if (engines.length === 0) {
     return res.status(400).json({
-      error: 'No AI engine keys configured. Add Perplexity, OpenAI, Gemini, or Anthropic in API Keys.',
+      error: 'No AI engine keys configured. Free options: Groq, Tavily, Brave Search, You.com. Paid: Perplexity, OpenAI, Anthropic, Gemini.',
     })
   }
 
@@ -193,8 +286,8 @@ export default async function handler(req, res) {
           error:          null,
         }
         try {
-          const { text, tokens } = await ENGINE_CALLERS[engine](keys[engine], prompt.query)
-          Object.assign(result, parseResponse(text, brandName, domain || ''))
+          const { text, tokens, citedUrls = [] } = await ENGINE_CALLERS[engine](keys[engine], prompt.query)
+          Object.assign(result, parseResponse(text, brandName, domain || '', citedUrls))
           result.tokensUsed = tokens
         } catch (err) {
           result.error = err.message

@@ -1,7 +1,6 @@
 import Head from 'next/head'
 import { serialize } from 'next-mdx-remote/serialize'
 import { MDXRemote } from 'next-mdx-remote'
-import { useRouter } from 'next/router'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -51,8 +50,8 @@ const PostPage = ({
   mdxSource,
   posts,
 }) => {
-  const router = useRouter()
   const author = AUTHORS[authorId]
+  const postUrl = CONFIG.HOST_URL + '/blogs/' + slug
 
   return (
     <>
@@ -72,7 +71,7 @@ const PostPage = ({
         <meta property="og:description" content={metaDescription} />
         <meta property="og:type" content={CONFIG.META_OG_TYPE_ARTICLE} />
         <meta property="og:site_name" content={CONFIG.META_OG_SITENAME} />
-        <meta property="og:url" content={`${CONFIG.HOST_URL}${router.asPath}`} />
+        <meta property="og:url" content={postUrl} />
         <meta property="og:locale" content="en_US" />
         <meta property="article:section" content={category} />
         <meta property="article:publisher" content="https://www.linkedin.com/in/pradhan-is/" />
@@ -80,7 +79,7 @@ const PostPage = ({
         <meta property="article:modified_time" content={modifiedTime} />
         <meta property="og:updated_time" content={updatedTime} />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={`https://www.pradhan.is${router.asPath}`} />
+        <link rel="canonical" href={postUrl} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -103,8 +102,8 @@ const PostPage = ({
                 name: 'Santosh Pradhan',
                 url: 'https://www.pradhan.is',
               },
-              url: `https://www.pradhan.is${router.asPath}`,
-              mainEntityOfPage: `https://www.pradhan.is${router.asPath}`,
+              url: postUrl,
+              mainEntityOfPage: postUrl,
             }),
           }}
         />
