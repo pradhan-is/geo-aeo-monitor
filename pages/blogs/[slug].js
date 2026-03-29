@@ -78,6 +78,14 @@ const PostPage = ({
         <meta property="article:published_time" content={publishedTime} />
         <meta property="article:modified_time" content={modifiedTime} />
         <meta property="og:updated_time" content={updatedTime} />
+        {/* Twitter / X card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@ipradhansk" />
+        <meta name="twitter:creator" content="@ipradhansk" />
+        <meta name="twitter:title" content={metaTitle || title} />
+        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:image" content={thumbnailUrl ? 'https://www.pradhan.is' + thumbnailUrl : 'https://www.pradhan.is/img/og-default.jpg'} />
+
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={postUrl} />
         <script
@@ -104,6 +112,20 @@ const PostPage = ({
               },
               url: postUrl,
               mainEntityOfPage: postUrl,
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.pradhan.is' },
+                { '@type': 'ListItem', position: 2, name: 'Blogs', item: 'https://www.pradhan.is/blogs' },
+                { '@type': 'ListItem', position: 3, name: title, item: postUrl },
+              ],
             }),
           }}
         />

@@ -47,7 +47,7 @@ export default function Home({ posts = [] }) {
         <meta property="og:locale" content="en_US" />
         <meta property="og:title" content={CONFIG.HOME_PAGE.META_TITLE} />
         <meta property="og:description" content={CONFIG.HOME_PAGE.META_DESCRIPTION} />
-        <meta property="og:image" content={`${CONFIG.HOST_URL}/img/profile.png`} />
+        <meta property="og:image" content={`${CONFIG.HOST_URL}/img/profile.jpeg`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Santosh Pradhan — MarTech Solutions Architect, Munich" />
@@ -58,7 +58,7 @@ export default function Home({ posts = [] }) {
         <meta name="twitter:creator" content="@ipradhansk" />
         <meta name="twitter:title" content={CONFIG.HOME_PAGE.META_TITLE} />
         <meta name="twitter:description" content={CONFIG.HOME_PAGE.META_DESCRIPTION} />
-        <meta name="twitter:image" content={`${CONFIG.HOST_URL}/img/profile.png`} />
+        <meta name="twitter:image" content={`${CONFIG.HOST_URL}/img/profile.jpeg`} />
 
         {/* Structured data */}
         <script
@@ -76,6 +76,19 @@ export default function Home({ posts = [] }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(CONFIG.HOME_ORGANIZATION_SCHEMA) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'Site Navigation',
+            itemListElement: [
+              { '@type': 'SiteNavigationElement', position: 1, name: 'Blogs', url: CONFIG.HOST_URL + '/blogs' },
+              { '@type': 'SiteNavigationElement', position: 2, name: 'Products', url: CONFIG.HOST_URL + '/products' },
+              { '@type': 'SiteNavigationElement', position: 3, name: 'MarTech Stack Builder', url: CONFIG.HOST_URL + '/stack-builder' },
+            ],
+          }) }}
         />
       </Head>
       <Hero />

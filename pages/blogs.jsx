@@ -57,8 +57,35 @@ export default function BlogsPage({ posts }) {
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={CONFIG.META_OG_SITENAME} />
         <meta property="og:url" content={`${CONFIG.HOST_URL}/blogs`} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:image" content={`${CONFIG.HOST_URL}/img/profile.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Blogs — Santosh Pradhan, MarTech Solutions Architect, Munich" />
+
+        {/* Twitter / X card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@ipradhansk" />
+        <meta name="twitter:creator" content="@ipradhansk" />
+        <meta name="twitter:title" content={CONFIG.BLOGS_PAGE?.META_TITLE || 'Blogs — Santosh Pradhan'} />
+        <meta name="twitter:description" content={CONFIG.BLOGS_PAGE?.META_DESCRIPTION || 'MarTech insights and articles by Santosh Pradhan'} />
+        <meta name="twitter:image" content={`${CONFIG.HOST_URL}/img/profile.png`} />
+
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={`${CONFIG.HOST_URL}/blogs`} />
+
+        {/* Structured data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: CONFIG.HOST_URL },
+              { '@type': 'ListItem', position: 2, name: 'Blogs', item: CONFIG.HOST_URL + '/blogs' },
+            ],
+          }) }}
+        />
       </Head>
 
       {/* Page header */}

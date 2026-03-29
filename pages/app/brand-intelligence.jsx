@@ -4,7 +4,7 @@
  * Collect mode  → configure brand, fetch mentions / GEO / AI probes / SERP
  * Analyze mode  → visualise collected data; greyed-out preview when data absent
  *
- * Persists to the same localStorage keys used by brand-monitor:
+ * Persists state to localStorage:
  *   bm_config · bm_keys · bm_results · bm_geo · bm_probes · bm_serp
  */
 
@@ -597,7 +597,7 @@ function OnboardingPage({ onOpenSettings }) {
   )
 }
 
-// ── Inline Brand Monitor helpers (config inputs / key fields) ─────────────────
+// ── Inline config input helpers ───────────────────────────────────────────────
 
 function KeyField({ label, keyName, keys, onUpdate, link, placeholder='••••••••••••••••', type='password', badge }) {
   const val=keys[keyName]||'', isSet=val.trim().length>0
@@ -1793,7 +1793,7 @@ export default function BrandIntelligence() {
     localStorage.setItem('bm_config', JSON.stringify({ brandName, domain, searchTerms, sitemapUrl, maxPages }))
   }, [brandName, domain, searchTerms, sitemapUrl, maxPages, ready])
 
-  // Hydrate from localStorage (reuses brand-monitor keys)
+  // Hydrate from localStorage
   useEffect(() => {
     try {
       const cfg = JSON.parse(localStorage.getItem('bm_config') || 'null')

@@ -3,39 +3,79 @@ import CONFIG from '../components/Constants'
 
 export default function ApplicationsPage() {
   const apps = CONFIG.STATIC_CONTENT['en']['FRAMEWORKS_LIST']
+  const HOST = CONFIG.HOST_URL
+
+  // One SoftwareApplication node per tool — more precise than ItemList for AI and Google Rich Results
+  const schemas = apps.map(app => ({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': app.webUrl ? HOST + app.webUrl + '#app' : HOST + '/products#' + app.id,
+    name: app.service,
+    description: app.desciption,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: app.url || (app.webUrl ? HOST + app.webUrl : HOST + '/products'),
+    downloadUrl: app.url || undefined,
+    featureList: (app.items || []).join(', '),
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+    author: {
+      '@type': 'Person',
+      name: 'Santosh Pradhan',
+      url: HOST,
+      jobTitle: 'MarTech Solutions Architect',
+      worksFor: { '@type': 'Organization', name: 'ZEISS Group' },
+    },
+    creator: { '@type': 'Person', name: 'Santosh Pradhan', url: HOST },
+  }))
 
   return (
     <>
       <Head>
-        <title>Products — Santosh Pradhan</title>
+        <title>Products &amp; Tools — Santosh Pradhan | MarTech Solutions Architect</title>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-        <meta name="description" content="Open-source tools built by Santosh Pradhan — Brand Intelligence (GEO analytics, AI citations, brand monitoring) and EventModeler (VS Code event-storming canvas)." />
-        <meta property="og:title" content="Products — Santosh Pradhan" />
-        <meta property="og:description" content="Brand Intelligence and EventModeler — open-source MarTech tools built by Santosh Pradhan." />
+        <meta
+          name="description"
+          content="Open-source MarTech tools by Santosh Pradhan: Brand Intelligence (GEO analytics, AI citation tracking, SERP AI monitoring) and EventModeler (VS Code event-storming canvas for DDD teams)."
+        />
+        <meta name="keywords" content="brand intelligence tool, GEO analytics, AI citation tracking, MarTech tools, EventModeler, VS Code event storming, open source MarTech, Santosh Pradhan tools" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={HOST + '/products'} />
+
         <meta property="og:type" content={CONFIG.META_OG_TYPE_WEBSITE} />
         <meta property="og:site_name" content={CONFIG.META_OG_SITENAME} />
-        <meta property="og:url" content={`${CONFIG.HOST_URL}/products`} />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={`${CONFIG.HOST_URL}/products`} />
+        <meta property="og:url" content={HOST + '/products'} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content="Products &amp; Tools — Santosh Pradhan" />
+        <meta property="og:description" content="Brand Intelligence and EventModeler — open-source MarTech tools built by Santosh Pradhan, MarTech Solutions Architect in Munich." />
+        <meta property="og:image" content={HOST + '/img/profile.png'} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Products by Santosh Pradhan — MarTech Solutions Architect, Munich" />
+
+        {/* Twitter / X card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@ipradhansk" />
+        <meta name="twitter:creator" content="@ipradhansk" />
+        <meta name="twitter:title" content="Products &amp; Tools — Santosh Pradhan" />
+        <meta name="twitter:description" content="Brand Intelligence and EventModeler — open-source MarTech tools built by Santosh Pradhan, MarTech Solutions Architect in Munich." />
+        <meta name="twitter:image" content={HOST + '/img/profile.png'} />
+
+        {/* BreadcrumbList */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'ItemList',
-              name: 'Applications by Santosh Pradhan',
-              description: 'Open-source tools and applications built by Santosh Pradhan',
-              author: { '@type': 'Person', name: 'Santosh Pradhan', url: 'https://www.pradhan.is' },
-              itemListElement: apps.map((app, i) => ({
-                '@type': 'ListItem',
-                position: i + 1,
-                name: app.service,
-                description: app.desciption,
-                url: app.url || (app.webUrl ? CONFIG.HOST_URL + app.webUrl : CONFIG.HOST_URL),
-              })),
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: HOST },
+              { '@type': 'ListItem', position: 2, name: 'Products', item: HOST + '/products' },
+            ],
+          }) }}
         />
+
+        {schemas.map((s, i) => (
+          <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+        ))}
       </Head>
 
       <div className="py-14 border-b border-edge">
@@ -43,7 +83,7 @@ export default function ApplicationsPage() {
           <p className="section-label">Open source</p>
           <h1 className="text-3xl font-semibold text-ink mb-3">Products</h1>
           <p className="text-sm text-ink-2 max-w-lg leading-relaxed">
-            Tools and applications built to solve real problems in software architecture and marketing technology.
+            Tools built to solve real problems in marketing technology — free to use, no account required.
           </p>
         </div>
       </div>

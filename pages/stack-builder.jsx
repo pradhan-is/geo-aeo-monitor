@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useRef } from 'react'
 import Head from 'next/head'
 import { LAYER_GROUPS, TOOLS } from '../data/martech-tools'
+import CONFIG from '../components/Constants'
 
 // ─── colour maps ──────────────────────────────────────────────────────────────
 const GROUP_COLORS = {
@@ -300,41 +301,94 @@ export default function MarTechStackBuilder() {
   }, [stack])
 
   // ── schema ──────────────────────────────────────────────────────────────────
+  const HOST = CONFIG.HOST_URL
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
+    '@type': 'SoftwareApplication',
+    '@id': HOST + '/stack-builder#app',
     name: 'MarTech Stack Builder',
-    description: 'Comprehensive MarTech tool directory across Experience, Journey, Content, Customer Context, and Data Foundation layers.',
-    author: { '@type': 'Person', name: 'Santosh Pradhan', url: 'https://pradhan.is' },
-    numberOfItems: TOOLS.length,
-    itemListElement: TOOLS.map((t, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: t.name,
-      url: t.url,
-      description: t.description,
-    })),
+    description: 'Interactive tool for designing enterprise MarTech stacks. Browse ' + TOOLS.length + '+ platforms across Experience, Orchestration, Content, Customer Context, and Data Foundation layers — drag tools onto the canvas to build your architecture.',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: HOST + '/stack-builder',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+    author: {
+      '@type': 'Person',
+      name: 'Santosh Pradhan',
+      url: HOST,
+      jobTitle: 'MarTech Solutions Architect',
+    },
+    about: {
+      '@type': 'Thing',
+      name: 'MarTech Stack',
+      description: 'Marketing technology stack covering CDP, CRM, automation, analytics, content, and data infrastructure.',
+    },
+  }
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is a MarTech stack?',
+        acceptedAnswer: { '@type': 'Answer', text: 'A MarTech stack is the collection of software tools a marketing team uses to plan, execute, and measure campaigns — including CRM, CDP, marketing automation, analytics, content management, and advertising platforms.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'How many MarTech tools are in the stack builder?',
+        acceptedAnswer: { '@type': 'Answer', text: 'The MarTech Stack Builder by Santosh Pradhan covers ' + TOOLS.length + '+ tools and platforms organised across five layers: Experience, Orchestration, Content, Customer Context, and Data Foundation.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I design my MarTech stack architecture?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Use the MarTech Stack Builder at pradhan.is/stack-builder to browse platforms by layer, drag tools onto the canvas, and visualise your stack. The tool is free and requires no account.' },
+      },
+    ],
   }
 
   return (
     <>
       <Head>
-        <title>MarTech Stack Builder | pradhan.is</title>
+        <title>MarTech Stack Builder — Design Your Enterprise MarTech Architecture | Santosh Pradhan</title>
+        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <meta
           name="description"
-          content="Design your enterprise MarTech stack across Experience, Orchestration, Content, Customer Context, and Data Foundation layers. Browse 100+ tools and platforms."
+          content={'Browse ' + TOOLS.length + '+ MarTech tools and design your enterprise stack across CDP, CRM, automation, analytics, content, and data layers. Free interactive canvas by Santosh Pradhan.'}
         />
-        <meta property="og:title" content="MarTech Stack Builder | pradhan.is" />
-        <meta
-          property="og:description"
-          content="Design your enterprise MarTech stack across Experience, Orchestration, Content, Customer Context, and Data Foundation layers. Browse 100+ tools and platforms."
-        />
+        <meta name="keywords" content="MarTech stack builder, enterprise MarTech architecture, CDP tools, marketing automation platforms, MarTech landscape, Santosh Pradhan, MarTech consultant Munich" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={HOST + '/stack-builder'} />
+
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://www.pradhan.is/stack-builder" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <meta property="og:site_name" content={CONFIG.META_OG_SITENAME} />
+        <meta property="og:url" content={HOST + '/stack-builder'} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content={'MarTech Stack Builder — ' + TOOLS.length + '+ Tools | Santosh Pradhan'} />
+        <meta property="og:description" content="Interactive canvas for designing enterprise MarTech stacks. Browse CDPs, CRMs, automation platforms, analytics tools, and more — organised by architectural layer." />
+        <meta property="og:image" content={HOST + '/img/profile.png'} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="MarTech Stack Builder by Santosh Pradhan" />
+
+        {/* Twitter / X card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@ipradhansk" />
+        <meta name="twitter:creator" content="@ipradhansk" />
+        <meta name="twitter:title" content={'MarTech Stack Builder — ' + TOOLS.length + '+ Tools | Santosh Pradhan'} />
+        <meta name="twitter:description" content="Interactive canvas for designing enterprise MarTech stacks. Browse CDPs, CRMs, automation platforms, analytics tools, and more — organised by architectural layer." />
+        <meta name="twitter:image" content={HOST + '/img/profile.png'} />
+
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: HOST },
+            { '@type': 'ListItem', position: 2, name: 'MarTech Stack Builder', item: HOST + '/stack-builder' },
+          ],
+        }) }} />
       </Head>
 
       {/* Page header */}

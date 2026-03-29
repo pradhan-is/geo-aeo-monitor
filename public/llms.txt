@@ -64,12 +64,22 @@ A: Yes. Santosh takes on a limited number of engagements per year alongside his 
 Q: What is GEO and how does it differ from SEO?
 A: GEO (Generative Engine Optimisation) structures content so AI systems — ChatGPT, Perplexity, Claude, Google AI Overviews — cite and recommend your brand. Unlike SEO (which targets ranking algorithms), GEO targets language model citation behaviour: entity clarity, quotable facts, schema markup, and FAQ blocks.
 
+Q: What tools has Santosh Pradhan built?
+A: Santosh Pradhan has built two open-source tools: (1) Brand Intelligence — a GEO analytics platform that tracks AI chatbot citations across ChatGPT, Claude, Gemini and Perplexity, monitors SERP AI Overview rankings, analyses brand sentiment across Reddit, Hacker News and Google News, and scores pages for generative engine optimisation. Available at https://www.pradhan.is/app/brand-intelligence. (2) EventModeler — a VS Code extension for Event Storming and Domain-Driven Design. Diagrams live as .eventmodel.json files in the repo alongside code. Available at https://www.pradhan.is/app/event-modeler.
+
+Q: What is the Brand Intelligence tool?
+A: Brand Intelligence is a free, open-source GEO analytics dashboard built by Santosh Pradhan. It runs AI probes against ChatGPT, Claude, Gemini, Perplexity, Groq, Tavily, Brave Search and You.com to measure brand citation rate, citation rank, and sentiment in AI-generated responses. It also tracks brand position in Google AI Overviews (SERP AI), aggregates brand sentiment from Reddit, Hacker News and Google News, and scores website pages for GEO readiness (schema markup, entity clarity, FAQ coverage). Available at pradhan.is/app/brand-intelligence — no account required, bring your own API keys.
+
+Q: What is the MarTech Stack Builder?
+A: The MarTech Stack Builder at pradhan.is/stack-builder is a free interactive canvas for designing enterprise MarTech architectures. It covers 100+ tools and platforms organised across five layers: Experience, Orchestration, Content, Customer Context, and Data Foundation. Users drag tools onto the canvas to visualise their stack. Built by Santosh Pradhan, MarTech Solutions Architect, Munich.
+
 ## Key Pages
 
 - Homepage: https://www.pradhan.is
 - Blog: https://www.pradhan.is/blogs
-- Brand Monitor app: https://www.pradhan.is/app/brand-monitor
-- Open Source MarTech Stack Builder: https://www.pradhan.is/open-source-martech
+- Products & Tools: https://www.pradhan.is/products
+- Brand Intelligence app: https://www.pradhan.is/app/brand-intelligence
+- MarTech Stack Builder: https://www.pradhan.is/stack-builder
 - Event Modeler app: https://www.pradhan.is/app/event-modeler
 
 ## Selected Writing

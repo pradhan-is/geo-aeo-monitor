@@ -321,12 +321,12 @@ imgType: "image/jpg"
 
 <p><strong>Level 1 — Spreadsheet (weeks 1–4)</strong></p>
 <p>
-  A Google Sheet or Notion database with one row per content asset, manually populated with monthly GEO probe results (tracked via <a href="/app/brand-monitor">Brand Monitor</a>), GA4 web session exports, and social analytics exports. This is sufficient to produce the first unified content score and identify the most obvious lifecycle-stage gaps. The manual cadence forces the discipline of asking the right questions before investing in automation.
+  A Google Sheet or Notion database with one row per content asset, manually populated with monthly GEO probe results (tracked via <a href="/app/brand-intelligence">Brand Intelligence</a>), GA4 web session exports, and social analytics exports. This is sufficient to produce the first unified content score and identify the most obvious lifecycle-stage gaps. The manual cadence forces the discipline of asking the right questions before investing in automation.
 </p>
 
 <p><strong>Level 2 — Data warehouse (months 1–3)</strong></p>
 <p>
-  BigQuery or Snowflake hosts the dimension and fact tables. GA4 raw data streams via Google BigQuery Export. Social analytics data ingests via API connectors (LinkedIn Marketing API, Meta Graph API, Reddit API). GEO probe results ingest from Brand Monitor or a custom weekly probe script. A dbt model materialises <code>fact_unified_content_performance</code> on a weekly schedule. A Looker Studio or Metabase dashboard surfaces lifecycle-stage scorecards and the unified content score ranking.
+  BigQuery or Snowflake hosts the dimension and fact tables. GA4 raw data streams via Google BigQuery Export. Social analytics data ingests via API connectors (LinkedIn Marketing API, Meta Graph API, Reddit API). GEO probe results ingest from Brand Intelligence or a custom weekly probe script. A dbt model materialises <code>fact_unified_content_performance</code> on a weekly schedule. A Looker Studio or Metabase dashboard surfaces lifecycle-stage scorecards and the unified content score ranking.
 </p>
 
 <p><strong>Level 3 — Real-time pipeline (months 3–6)</strong></p>
@@ -373,7 +373,7 @@ imgType: "image/jpg"
 
 <p><strong>What is the minimum viable tech stack to implement this?</strong></p>
 <p>
-  Google Sheets (content asset registry) + GA4 (web sessions) + Brand Monitor (GEO probes) + a social analytics export from your primary platform. This covers Level 1 and produces the first unified content score within a week. The entire setup requires no engineering resources — only the discipline to run weekly probes and update the sheet. The jump from Level 1 to Level 2 (data warehouse) is warranted when the asset registry grows beyond 50 content pieces or when weekly manual updates consume more than two hours.
+  Google Sheets (content asset registry) + GA4 (web sessions) + Brand Intelligence (GEO probes) + a social analytics export from your primary platform. This covers Level 1 and produces the first unified content score within a week. The entire setup requires no engineering resources — only the discipline to run weekly probes and update the sheet. The jump from Level 1 to Level 2 (data warehouse) is warranted when the asset registry grows beyond 50 content pieces or when weekly manual updates consume more than two hours.
 </p>
 
 <h2>Starting This Week</h2>
@@ -385,7 +385,7 @@ imgType: "image/jpg"
 <ol>
   <li><strong>Tag your top 20 content assets by lifecycle stage.</strong> Open your GA4 content report, identify the 20 highest-traffic pages, and assign each one a lifecycle stage from the eight-phase framework. This is the seed data for your <code>dim_content_asset</code> table.</li>
   <li><strong>Define your probe query set.</strong> Write five queries per lifecycle stage for your category. Use the buyer language you hear in sales calls and support tickets, not your internal product vocabulary. Forty queries is a complete starting set.</li>
-  <li><strong>Run your first GEO probe sweep.</strong> Use <a href="/app/brand-monitor">Brand Monitor</a> or query each engine manually and record whether your brand is cited, at what position, and with what sentiment. Record results in a spreadsheet alongside your content asset list.</li>
+  <li><strong>Run your first GEO probe sweep.</strong> Use <a href="/app/brand-intelligence">Brand Intelligence</a> or query each engine manually and record whether your brand is cited, at what position, and with what sentiment. Record results in a spreadsheet alongside your content asset list.</li>
   <li><strong>Identify your highest-priority gap.</strong> Which lifecycle stage has the lowest GEO citation rate and the highest web traffic? That gap — visible content that AI engines do not cite — is the highest-ROI content or schema fix available to you right now. A definition block, a FAQ section, or a structured table is typically all it takes to close it.</li>
 </ol>
 
