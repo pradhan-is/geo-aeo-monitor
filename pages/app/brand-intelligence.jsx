@@ -9,7 +9,8 @@
  */
 
 import Head   from 'next/head'
-import { useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/router'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   AreaChart, Area, BarChart, Bar,
   PieChart, Pie, Cell,
@@ -503,7 +504,13 @@ const ONBOARD_FEATURES = [
   { icon: Link2,         color: '#ca8a04', title: 'Citation Tracking', desc: 'See exactly which pages are cited in AI answers, at what rank, and across how many engines — SERP AI and chatbots combined.' },
 ]
 
-function OnboardingPage({ onOpenSettings }) {
+const ONBOARD_STEPS = [
+  { num: '01', label: 'Configure', desc: 'Enter your brand name, domain, and API keys for the engines you want to probe.', color: '#60a5fa' },
+  { num: '02', label: 'Run',       desc: 'Trigger AI probes, SERP checks, sentiment fetches and GEO scans with one click per source.', color: '#a78bfa' },
+  { num: '03', label: 'Analyse',   desc: 'Explore your citation rate, SERP AI rank, sentiment trends and page-level GEO scores.', color: '#34d399' },
+]
+
+function OnboardingPage({ onOpenConfig }) {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #1a3a8f 100%)', position: 'relative' }}>
       {/* Dot grid overlay */}
@@ -529,23 +536,45 @@ function OnboardingPage({ onOpenSettings }) {
           </span>
         </h1>
 
-        <p style={{ fontSize: 18, color: '#bfdbfe', maxWidth: 540, lineHeight: 1.7, marginBottom: 44 }}>
+        <p style={{ fontSize: 18, color: '#bfdbfe', maxWidth: 540, lineHeight: 1.7, marginBottom: 48 }}>
           Track AI chatbot citations, SERP AI rankings, brand sentiment and GEO readiness — all in one unified intelligence dashboard.
         </p>
 
+        {/* 3-step flow */}
+        <div style={{ display: 'flex', alignItems: 'stretch', gap: 0, marginBottom: 48, flexWrap: 'wrap', justifyContent: 'center' }}>
+          {ONBOARD_STEPS.map(function(step, i) {
+            return (
+              <div key={step.num} style={{ display: 'flex', alignItems: 'stretch' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 14, padding: '22px 28px', width: 200, textAlign: 'center', backdropFilter: 'blur(8px)' }}>
+                  <div style={{ width: 38, height: 38, borderRadius: '50%', background: step.color + '22', border: '1.5px solid ' + step.color + '55', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
+                    <span style={{ fontSize: 11, fontWeight: 800, color: step.color, letterSpacing: '0.04em' }}>{step.num}</span>
+                  </div>
+                  <p style={{ fontSize: 14, fontWeight: 700, color: '#fff', marginBottom: 8 }}>{step.label}</p>
+                  <p style={{ fontSize: 12, color: '#93c5fd', lineHeight: 1.55 }}>{step.desc}</p>
+                </div>
+                {i < ONBOARD_STEPS.length - 1 && (
+                  <div style={{ display: 'flex', alignItems: 'center', padding: '0 6px' }}>
+                    <ArrowRight size={16} style={{ color: 'rgba(255,255,255,0.25)' }}/>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+
         <button
-          onClick={onOpenSettings}
+          onClick={onOpenConfig}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#ffffff', color: '#202124', fontSize: 15, fontWeight: 700, padding: '14px 30px', borderRadius: 12, border: 'none', cursor: 'pointer', boxShadow: '0 4px 24px rgba(0,0,0,0.3)', transition: 'transform .15s, box-shadow .15s' }}
           onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 10px 36px rgba(0,0,0,0.35)' }}
           onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 4px 24px rgba(0,0,0,0.3)' }}
         >
           <Settings size={16}/>
-          Get started — configure your brand
+          Step 1 — Configure your brand
           <ArrowRight size={15}/>
         </button>
 
         {/* Stat strip */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '24px 56px', marginTop: 60 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '24px 56px', marginTop: 56 }}>
           {[['8','AI engines probed'],['12+','Data sources monitored'],['50+','GEO signals checked'],['Free','to use — BYO API keys']].map(function(item) {
             return (
               <div key={item[1]} style={{ textAlign: 'center' }}>
@@ -584,12 +613,86 @@ function OnboardingPage({ onOpenSettings }) {
             Free to use. Bring your own API keys. No brand data stored server-side.
           </p>
           <button
-            onClick={onOpenSettings}
+            onClick={onOpenConfig}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.25)', color: '#e0f2fe', fontSize: 13, fontWeight: 600, padding: '10px 22px', borderRadius: 10, cursor: 'pointer', transition: 'background .15s' }}
             onMouseEnter={function(e) { e.currentTarget.style.background = 'rgba(255,255,255,0.18)' }}
             onMouseLeave={function(e) { e.currentTarget.style.background = 'rgba(255,255,255,0.1)' }}
           >
-            <Settings size={13}/>Open Settings to begin
+            <Settings size={13}/> Get started — configure now
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ── Full-page config screen (shown to new users from onboarding CTAs) ──────────
+
+function ConfigPage({ onBack, brandName, setBrandName, domain, setDomain,
+  searchTerms, setSearchTerms, sitemapUrl, setSitemapUrl, maxPages, setMaxPages,
+  keys, updateKey, credFileRef, importCreds, credMsg }) {
+  return (
+    <div className="min-h-screen bg-surface flex flex-col">
+      {/* Top bar */}
+      <div className="border-b border-edge bg-white sticky top-0 z-30">
+        <div className="container py-3 flex items-center gap-3">
+          <Activity size={15} className="text-accent shrink-0"/>
+          <span className="text-sm font-bold text-ink">Brand Intelligence</span>
+          <span className="text-ink-3 text-sm mx-1">/</span>
+          <span className="text-sm text-ink-2">Configure</span>
+        </div>
+      </div>
+
+      <div className="container py-10 max-w-2xl">
+        {/* Step indicator */}
+        <div className="flex items-center gap-3 mb-8">
+          {ONBOARD_STEPS.map(function(step, i) {
+            const active = i === 0
+            return (
+              <div key={step.num} className="flex items-center gap-3">
+                <div className={'flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full ' + (active ? 'bg-accent text-white' : 'bg-surface-alt text-ink-3 border border-edge')}>
+                  <span>{step.num}</span>
+                  <span>{step.label}</span>
+                </div>
+                {i < ONBOARD_STEPS.length - 1 && <ArrowRight size={13} className="text-edge-dark shrink-0"/>}
+              </div>
+            )
+          })}
+        </div>
+
+        <h1 className="text-2xl font-bold text-ink mb-1">Configure your brand</h1>
+        <p className="text-sm text-ink-2 mb-8 leading-relaxed">
+          Enter your brand name, domain, and API keys for the data sources you want to monitor.
+          Everything is stored locally in your browser — nothing is sent to our servers.
+        </p>
+
+        {/* Privacy note */}
+        <div className="mb-6 px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800 leading-relaxed">
+          API keys are stored only in your browser (localStorage) and sent only when fetching data — never stored server-side.
+          Reddit, Hacker News and GDELT are always free with no key required.
+        </div>
+
+        <CollectConfig
+          brandName={brandName} setBrandName={setBrandName}
+          domain={domain} setDomain={setDomain}
+          searchTerms={searchTerms} setSearchTerms={setSearchTerms}
+          sitemapUrl={sitemapUrl} setSitemapUrl={setSitemapUrl}
+          maxPages={maxPages} setMaxPages={setMaxPages}
+          keys={keys} updateKey={updateKey}
+          credFileRef={credFileRef} importCreds={importCreds} credMsg={credMsg}
+        />
+
+        {/* Done CTA */}
+        <div className="mt-8 pt-6 border-t border-edge flex items-center justify-between">
+          <p className="text-xs text-ink-3">Brand name is required to continue.</p>
+          <button
+            onClick={onBack}
+            disabled={brandName.trim().length < 2}
+            className="inline-flex items-center gap-2 bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-accent-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <Check size={14}/>
+            Done — go to dashboard
+            <ArrowRight size={14}/>
           </button>
         </div>
       </div>
@@ -1760,8 +1863,11 @@ const ANALYZE_TABS = [
 // ── Main page ─────────────────────────────────────────────────────────────────
 
 export default function BrandIntelligence() {
+  const router = useRouter()
+
   const [ready,        setReady]        = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [configView,   setConfigView]   = useState(false)
   const [dataOpen,     setDataOpen]     = useState(false)
   const [collectTab,   setCollectTab]   = useState('mentions')
   const [analyzeTab,   setAnalyzeTab]   = useState('darkfunnel')
@@ -1884,10 +1990,46 @@ export default function BrandIntelligence() {
   const dataStatus = { mentions:!!mentionsData, geo:!!geoData, probes:!!probesData, serp:!!serpData }
   const hasConfig  = brandName.trim().length >= 2
 
-  // Open data collection panel (or settings if not configured yet)
+  // ── URL-driven navigation ─────────────────────────────────────────────────────
+  // view: 'landing' | 'config' | 'run' | 'analyse'
+  const BASE = '/app/brand-intelligence'
+  const navigateTo = useCallback(function(view) {
+    if (view === 'config') {
+      setConfigView(true); setDataOpen(false)
+      router.push(BASE + '?view=config', undefined, { shallow: true })
+    } else if (view === 'run') {
+      setConfigView(false); setDataOpen(true)
+      router.push(BASE + '?view=run', undefined, { shallow: true })
+    } else if (view === 'analyse') {
+      setConfigView(false); setDataOpen(false)
+      router.push(BASE + '?view=analyse', undefined, { shallow: true })
+    } else {
+      setConfigView(false); setDataOpen(false)
+      router.push(BASE, undefined, { shallow: true })
+    }
+  }, [router])
+
+  // Sync state from URL on initial ready + browser back/forward
+  useEffect(function() {
+    if (!ready) return
+    const v = router.query.view
+    if (v === 'config') { setConfigView(true); setDataOpen(false) }
+    else if (v === 'run') {
+      if (brandName.trim().length >= 2) { setConfigView(false); setDataOpen(true) }
+      else { setConfigView(true); setDataOpen(false); router.replace(BASE + '?view=config', undefined, { shallow: true }) }
+    } else if (v === 'analyse') {
+      if (brandName.trim().length >= 2) { setConfigView(false); setDataOpen(false) }
+      else { setConfigView(true); setDataOpen(false); router.replace(BASE + '?view=config', undefined, { shallow: true }) }
+    } else {
+      setConfigView(false); setDataOpen(false)
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, router.query.view])
+
+  // Open data collection panel (or config view if not configured yet)
   const goCollect = function(tabId) {
-    if (!hasConfig) { setSettingsOpen(true); return }
-    setCollectTab(tabId); setDataOpen(true)
+    if (!hasConfig) { navigateTo('config'); return }
+    setCollectTab(tabId); navigateTo('run')
   }
 
   // Page filter helpers
@@ -1918,10 +2060,27 @@ export default function BrandIntelligence() {
         credFileRef={credFileRef} importCreds={importCreds} credMsg={credMsg}
       />
 
+      {/* ── Full-page config (new users clicking onboarding CTAs) ── */}
+      {configView && (
+        <ConfigPage
+          onBack={() => navigateTo(hasConfig ? 'analyse' : 'landing')}
+          brandName={brandName} setBrandName={setBrandName}
+          domain={domain} setDomain={setDomain}
+          searchTerms={searchTerms} setSearchTerms={setSearchTerms}
+          sitemapUrl={sitemapUrl} setSitemapUrl={setSitemapUrl}
+          maxPages={maxPages} setMaxPages={setMaxPages}
+          keys={keys} updateKey={updateKey}
+          credFileRef={credFileRef} importCreds={importCreds} credMsg={credMsg}
+        />
+      )}
+
       {/* ── Onboarding: full-screen when brand not configured ── */}
-      {!hasConfig ? (
-        <OnboardingPage onOpenSettings={() => setSettingsOpen(true)}/>
-      ) : (
+      {!configView && !hasConfig && (
+        <OnboardingPage onOpenConfig={() => navigateTo('config')}/>
+      )}
+
+      {/* ── Main app: shown only when configured and not in config view ── */}
+      {!configView && hasConfig && (
         <>
           {/* ── Header ── */}
           <header className="border-b border-edge bg-white sticky top-0 z-30">
@@ -1952,7 +2111,7 @@ export default function BrandIntelligence() {
 
                 {/* Data Sources toggle */}
                 <button
-                  onClick={() => setDataOpen(function(v) { return !v })}
+                  onClick={() => navigateTo(dataOpen ? 'analyse' : 'run')}
                   className={'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ' + (dataOpen ? 'bg-ink text-white border-ink' : 'text-ink-2 border-edge hover:border-ink-3 hover:text-ink')}>
                   {dataOpen ? <X size={11}/> : <Database size={11}/>}
                   {dataOpen ? 'Close' : 'Data Sources'}
