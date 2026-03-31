@@ -1,7 +1,7 @@
-# *
+# robots.txt — https://www.pradhan.is
 User-agent: *
 Allow: /
-Disallow: /app/
+Disallow: /api/
 
 # Host
 Host: https://www.pradhan.is

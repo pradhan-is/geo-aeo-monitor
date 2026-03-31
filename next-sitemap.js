@@ -7,14 +7,18 @@ module.exports = {
     generateRobotsTxt: true,
     robotsTxtOptions: {
         policies: [
-            { userAgent: '*', allow: '/', disallow: '/app/' },
+            {
+                userAgent: '*',
+                allow: '/',
+                disallow: ['/api/'],
+            },
         ],
         additionalSitemaps: [
-            siteUrl + '/sitemap.xml',
+            `${siteUrl}/sitemap.xml`,
         ],
     },
     exclude: [
-        '/app/*',
         '/api/*',
+        '/404',
     ],
 }

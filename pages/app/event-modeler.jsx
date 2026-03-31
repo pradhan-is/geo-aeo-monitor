@@ -18,7 +18,8 @@ export default function EventModelerPage() {
       <Head>
         <title>EventModeler — Santosh Pradhan</title>
         <meta name="description" content="Web-based Event Modelling canvas. Map domain events, commands, read models and swimlanes. Export as JSON, Markdown, OpenAPI, or Mermaid." />
-        <meta name="robots" content="noindex" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://www.pradhan.is/app/event-modeler" />
       </Head>
 
       {/*

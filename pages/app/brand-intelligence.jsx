@@ -2706,7 +2706,8 @@ export default function BrandIntelligence() {
       <Head>
         <title>Brand Intelligence — Santosh Pradhan</title>
         <meta name="description" content="Unified brand monitoring and GEO analytics: AI citations, SERP AI rankings, brand sentiment, dark funnel signals and page optimization." />
-        <meta name="robots" content="noindex" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://www.pradhan.is/app/brand-intelligence" />
       </Head>
       <style>{BM_VARS}</style>
 
