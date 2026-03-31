@@ -23,6 +23,35 @@ import { expiresAt }       from '../../lib/cache-ttl'
 
 const VALID_TYPES = new Set(['mentions', 'geo', 'probes', 'serp'])
 
+function buildMentionAnalytics(mentions, periodDays) {
+  const chMap = {}, sentMap = {}, srcMap = {}, dayMap = {}, queryMap = {}, domainMap = {}
+  mentions.forEach(function(m) {
+    chMap[m.channel]       = (chMap[m.channel]       || 0) + 1
+    sentMap[m.sentiment]   = (sentMap[m.sentiment]   || 0) + 1
+    srcMap[m.source_name]  = (srcMap[m.source_name]  || 0) + 1
+    if (m.matched_query)  queryMap[m.matched_query]  = (queryMap[m.matched_query]  || 0) + 1
+    if (m.matched_domain) domainMap[m.matched_domain] = (domainMap[m.matched_domain] || 0) + 1
+    if (m.published_at) {
+      const day = new Date(m.published_at * 1000).toISOString().slice(0, 10)
+      dayMap[day] = (dayMap[day] || 0) + 1
+    }
+  })
+  const now = Date.now()
+  const trend = []
+  for (var i = periodDays - 1; i >= 0; i--) {
+    const d = new Date(now - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+    trend.push({ day: d, n: dayMap[d] || 0 })
+  }
+  return {
+    channels:   Object.entries(chMap).sort(function(a,b){return b[1]-a[1]}).map(function([channel,n]){return{channel,n}}),
+    sentiments: Object.entries(sentMap).map(function([sentiment,n]){return{sentiment,n}}),
+    trend,
+    topSources: Object.entries(srcMap).sort(function(a,b){return b[1]-a[1]}).slice(0,10).map(function([source_name,n]){return{source_name,n}}),
+    byQuery:    Object.entries(queryMap).sort(function(a,b){return b[1]-a[1]}).map(function([query,n]){return{query,n}}),
+    byDomain:   Object.entries(domainMap).sort(function(a,b){return b[1]-a[1]}).map(function([domain,n]){return{domain,n}}),
+  }
+}
+
 function mapGeoPage(p) {
   return {
     url:            p.url,
@@ -53,18 +82,24 @@ export default async function handler(req, res) {
     const result = {}
     requested.forEach(t => { result[t] = null })
 
-    // ── mentions: TTL-based brand_cache ───────────────────────────────────
+    // ── mentions: always-current from brand_mentions ─────────────────────
     if (requested.includes('mentions')) {
-      const now = new Date().toISOString()
-      const { data } = await db
-        .from('brand_cache')
-        .select('payload, fetched_at')
+      const { data: rows } = await db
+        .from('brand_mentions')
+        .select('connector_key, source_name, channel, title, url, snippet, author, sentiment, published_at, reach, matched_query, matched_domain, created_at')
         .eq('org_id', orgId)
-        .eq('result_type', 'mentions')
-        .eq('cache_key', 'default')
-        .gt('expires_at', now)
-        .maybeSingle()
-      if (data) result['mentions'] = { ...data.payload, _cachedAt: data.fetched_at }
+        .order('published_at', { ascending: false })
+        .limit(1000)
+
+      if (rows && rows.length > 0) {
+        result['mentions'] = {
+          mentions:  rows,
+          analytics: buildMentionAnalytics(rows, 90),
+          periodDays: 90,
+          syncedAt:  rows[0].created_at,
+          _cachedAt: rows[0].created_at,
+        }
+      }
     }
 
     // ── geo: always-current from brand_geo_pages ──────────────────────────

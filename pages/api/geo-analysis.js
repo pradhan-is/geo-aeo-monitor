@@ -430,12 +430,29 @@ export default async function handler(req, res) {
   const needsWork  = results.filter(r => r.category === 'needs-work').sort((a, b) => a.geoScore - b.geoScore).slice(0, 100)
   const total      = results.length
 
-  // Fire-and-forget incremental save — never blocks the response
+  // Build response from current run
+  const currentAvgScore = total > 0 ? Math.round(results.reduce((a, r) => a + r.geoScore, 0) / total) : 0
+  const currentPayload = {
+    domain,
+    totalAnalyzed: total,
+    totalUrls: urls.length,
+    optimized,
+    needsWork,
+    avgScore: currentAvgScore,
+    scoreDistribution: {
+      excellent: results.filter(r => r.geoScore >= 75).length,
+      good:      results.filter(r => r.geoScore >= 55 && r.geoScore < 75).length,
+      fair:      results.filter(r => r.geoScore >= 35 && r.geoScore < 55).length,
+      poor:      results.filter(r => r.geoScore < 35).length,
+    },
+    debug,
+  }
+
+  // When org-based: upsert pages then return full accumulated set from DB
   if (orgId && results.length > 0) {
     try {
       const db = getServerClient()
       if (db) {
-        // Upsert each page by (org_id, url) — re-auditing updates the score in-place
         const pageRows = results.map(r => ({
           org_id:          orgId,
           url:             r.url,
@@ -449,25 +466,45 @@ export default async function handler(req, res) {
           content_preview: r.contentPreview,
           audited_at:      new Date().toISOString(),
         }))
-        await db.from('brand_geo_pages')
-          .upsert(pageRows, { onConflict: 'org_id,url' })
+        await db.from('brand_geo_pages').upsert(pageRows, { onConflict: 'org_id,url' })
+
+        // Query all accumulated pages for this org
+        const { data: allPages } = await db
+          .from('brand_geo_pages')
+          .select('url, title, geo_score, signals, strengths, weaknesses, category, word_count, content_preview, audited_at')
+          .eq('org_id', orgId)
+          .order('geo_score', { ascending: false })
+
+        if (allPages && allPages.length > 0) {
+          const allOptimized = allPages.filter(p => p.category === 'optimized')
+          const allNeedsWork = allPages.filter(p => p.category === 'needs-work').reverse()
+          const allTotal     = allPages.length
+          const allAvg       = Math.round(allPages.reduce((s, p) => s + p.geo_score, 0) / allTotal)
+          const mapPage = p => ({
+            url: p.url, title: p.title, geoScore: p.geo_score,
+            signals: p.signals, strengths: p.strengths, weaknesses: p.weaknesses,
+            category: p.category, wordCount: p.word_count, contentPreview: p.content_preview,
+            auditedAt: p.audited_at,
+          })
+          return res.status(200).json({
+            domain,
+            totalAnalyzed: allTotal,
+            totalUrls: urls.length,
+            optimized: allOptimized.map(mapPage),
+            needsWork: allNeedsWork.map(mapPage),
+            avgScore: allAvg,
+            scoreDistribution: {
+              excellent: allPages.filter(p => p.geo_score >= 75).length,
+              good:      allPages.filter(p => p.geo_score >= 55 && p.geo_score < 75).length,
+              fair:      allPages.filter(p => p.geo_score >= 35 && p.geo_score < 55).length,
+              poor:      allPages.filter(p => p.geo_score < 35).length,
+            },
+            debug,
+          })
+        }
       }
     } catch (_) {}
   }
 
-  return res.status(200).json({
-    domain,
-    totalAnalyzed: total,
-    totalUrls: urls.length,
-    optimized,
-    needsWork,
-    avgScore: total > 0 ? Math.round(results.reduce((a, r) => a + r.geoScore, 0) / total) : 0,
-    scoreDistribution: {
-      excellent: results.filter(r => r.geoScore >= 75).length,
-      good:      results.filter(r => r.geoScore >= 55 && r.geoScore < 75).length,
-      fair:      results.filter(r => r.geoScore >= 35 && r.geoScore < 55).length,
-      poor:      results.filter(r => r.geoScore < 35).length,
-    },
-    debug,
-  })
+  return res.status(200).json(currentPayload)
 }

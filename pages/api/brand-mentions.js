@@ -575,21 +575,28 @@ export default async function handler(req, res) {
     } catch (_) {}
   }
 
-  // Update brand_cache summary for TTL-based loading
+  // When org-based: query all accumulated mentions from DB and return the merged full set
+  let responseMentions = deduped
+  let responseAnalytics = analytics
   if (orgId && db) {
     try {
-      await db.from('brand_cache').upsert({
-        org_id: orgId, result_type: 'mentions', cache_key: 'default',
-        payload: { mentions: deduped, analytics, periodDays, errors, syncedAt },
-        fetched_at: new Date().toISOString(),
-        expires_at: expiresAt('mentions').toISOString(),
-      }, { onConflict: 'org_id,result_type,cache_key' })
+      const { data: allRows } = await db
+        .from('brand_mentions')
+        .select('connector_key, source_name, channel, title, url, snippet, author, sentiment, published_at, reach, matched_query, matched_domain, created_at')
+        .eq('org_id', orgId)
+        .order('published_at', { ascending: false })
+        .limit(1000)
+
+      if (allRows && allRows.length > 0) {
+        responseMentions  = allRows
+        responseAnalytics = buildAnalytics(allRows, periodDays)
+      }
     } catch (_) {}
   }
 
   return res.status(200).json({
-    mentions: deduped,
-    analytics,
+    mentions: responseMentions,
+    analytics: responseAnalytics,
     periodDays,
     errors,
     syncedAt,

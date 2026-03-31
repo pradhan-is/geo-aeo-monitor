@@ -155,17 +155,15 @@ export default async function handler(req, res) {
     try {
       const db = getServerClient()
       if (db) {
-        const runDate      = new Date().toISOString().slice(0, 10)
+        const runDate      = responsePayload.fetchedAt.slice(0, 10)
         const mentionCount = organic.length
         const aiOvCount    = responsePayload.terms.filter(t => t.aiOverview).length
 
-        // Strip _raw from each term before storing — keeps row sizes manageable
         const termsForDb = responsePayload.terms.map(t => {
           const { _raw, ...rest } = t
           return rest
         })
 
-        // Append run to time-series table — upserts if already ran today
         await db.from('brand_serp_runs').upsert({
           org_id:            orgId,
           run_date:          runDate,
@@ -174,9 +172,25 @@ export default async function handler(req, res) {
           ai_overview_count: aiOvCount,
           search_terms:      searchTerms,
         }, { onConflict: 'org_id,run_date' })
+
+        // Query all runs for trend data and merge into response
+        const { data: allRuns } = await db
+          .from('brand_serp_runs')
+          .select('run_date, mention_count, ai_overview_count')
+          .eq('org_id', orgId)
+          .order('run_date', { ascending: true })
+          .limit(90)
+
+        const trend = (allRuns || []).map(r => ({
+          run_date:          r.run_date,
+          mention_count:     r.mention_count,
+          ai_overview_count: r.ai_overview_count,
+        }))
+
+        return res.status(200).json({ ...responsePayload, trend })
       }
     } catch (_) {}
   }
 
-  return res.status(200).json(responsePayload)
+  return res.status(200).json({ ...responsePayload, trend: [] })
 }

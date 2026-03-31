@@ -299,6 +299,8 @@ export default async function handler(req, res) {
     )
   )
 
+  const runAt = new Date().toISOString()
+
   if (orgId) {
     try {
       const db = getServerClient()
@@ -306,9 +308,8 @@ export default async function handler(req, res) {
         const cited        = results.filter(r => r.brandMentioned).length
         const total        = results.length
         const citationRate = total > 0 ? Math.round((cited / total) * 10000) / 100 : 0
-        const runDate      = new Date().toISOString().slice(0, 10)
+        const runDate      = runAt.slice(0, 10)
 
-        // Append run to time-series table — upserts if already ran today
         await db.from('brand_probe_runs').upsert({
           org_id:        orgId,
           run_date:      runDate,
@@ -318,15 +319,26 @@ export default async function handler(req, res) {
           citation_rate: citationRate,
           brand_name:    brandName,
         }, { onConflict: 'org_id,run_date' })
+
+        // Query all runs for trend data and merge into response
+        const { data: allRuns } = await db
+          .from('brand_probe_runs')
+          .select('run_date, cited_count, total_count, citation_rate, created_at')
+          .eq('org_id', orgId)
+          .order('run_date', { ascending: true })
+          .limit(90)
+
+        const trend = (allRuns || []).map(r => ({
+          run_date:      r.run_date,
+          cited_count:   r.cited_count,
+          total_count:   r.total_count,
+          citation_rate: r.citation_rate,
+        }))
+
+        return res.status(200).json({ results, brandName, domain, searchTerms, runAt, trend })
       }
     } catch (_) {}
   }
 
-  return res.status(200).json({
-    results,
-    brandName,
-    domain,
-    searchTerms,
-    runAt: new Date().toISOString(),
-  })
+  return res.status(200).json({ results, brandName, domain, searchTerms, runAt, trend: [] })
 }
