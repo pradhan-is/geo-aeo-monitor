@@ -5,12 +5,12 @@
  * Analyze mode  → visualise collected data; greyed-out preview when data absent
  *
  * Persists state to localStorage:
- *   bm_config · bm_keys · bm_results · bm_geo · bm_probes · bm_serp
+ *   bm_config · bm_keys · bm_results · bm_geo · bm_probes · bm_serp · bm_org
  */
 
 import Head   from 'next/head'
 import { useRouter } from 'next/router'
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import {
   AreaChart, Area, BarChart, Bar,
   PieChart, Pie, Cell,
@@ -24,6 +24,7 @@ import {
   MessageCircle, Link2, FileCheck, Minus,
   Globe, CheckCircle, AlertCircle, Settings,
   Database, ArrowRight, Activity,
+  Building2, KeyRound, Copy, Eye, EyeOff, CloudUpload, CloudDownload, Unplug,
 } from 'lucide-react'
 
 import BrandMentions from '../../components/brand-monitor/BrandMentions'
@@ -375,6 +376,115 @@ function deriveLeadSignals(mentionsData) {
   return Object.values(byChannel)
 }
 
+// ── Shared mention filter ──────────────────────────────────────────────────────
+
+function filterMentionsList(mentions, filterChannel, filterSentiment, selectedKws, kwMode, selectedDomains) {
+  let list = mentions || []
+  if (filterChannel)   list = list.filter(function(m){ return m.channel === filterChannel })
+  if (filterSentiment) list = list.filter(function(m){ return m.sentiment === filterSentiment })
+  if (selectedKws.length > 0) {
+    if (kwMode === 'any') {
+      list = list.filter(function(m){ return selectedKws.includes(m.matched_query) })
+    } else {
+      list = list.filter(function(m){
+        var hay = ((m.title||'') + ' ' + (m.snippet||'')).toLowerCase()
+        return selectedKws.every(function(kw){ return hay.includes(kw.toLowerCase()) })
+      })
+    }
+  }
+  if (selectedDomains.length > 0) {
+    list = list.filter(function(m){ return m.matched_domain && selectedDomains.includes(m.matched_domain) })
+  }
+  return list
+}
+
+const ANALYSE_KW_COLORS = ['#1a73e8','#10b981','#f59e0b','#8b5cf6','#ef4444']
+
+function AnalysisFilterBar({ allKeywords, monitoredDomains, mentionsData,
+  filterChannel, setFilterChannel, filterSentiment, setFilterSentiment,
+  selectedKws, setSelectedKws, kwMode, setKwMode, selectedDomains, setSelectedDomains }) {
+  const mentions = mentionsData?.mentions || []
+  const channels = Array.from(new Set(mentions.map(function(m){ return m.channel }).filter(Boolean))).sort()
+  function toggleKw(kw) {
+    setSelectedKws(function(prev){ return prev.includes(kw) ? prev.filter(function(k){ return k!==kw }) : prev.concat([kw]) })
+  }
+  function toggleDomain(d) {
+    setSelectedDomains(function(prev){ return prev.includes(d) ? prev.filter(function(x){ return x!==d }) : prev.concat([d]) })
+  }
+  return (
+    <div className="flex flex-wrap items-start gap-x-5 gap-y-3 mb-5 p-3 bg-surface-alt rounded-xl border border-edge">
+      {/* Channel */}
+      <div className="flex items-center gap-2">
+        <span className="text-2xs font-semibold text-ink-3 uppercase tracking-[0.06em]">Channel</span>
+        <select value={filterChannel} onChange={function(e){ setFilterChannel(e.target.value) }}
+          className="text-2xs border border-edge rounded-lg px-2 py-1 text-ink bg-white focus:outline-none focus:border-accent">
+          <option value="">All</option>
+          {channels.map(function(ch){ return <option key={ch} value={ch}>{ch.charAt(0).toUpperCase()+ch.slice(1)}</option> })}
+        </select>
+      </div>
+      {/* Sentiment */}
+      <div className="flex items-center gap-2">
+        <span className="text-2xs font-semibold text-ink-3 uppercase tracking-[0.06em]">Sentiment</span>
+        <select value={filterSentiment} onChange={function(e){ setFilterSentiment(e.target.value) }}
+          className="text-2xs border border-edge rounded-lg px-2 py-1 text-ink bg-white focus:outline-none focus:border-accent">
+          <option value="">All</option>
+          <option value="positive">Positive</option>
+          <option value="neutral">Neutral</option>
+          <option value="negative">Negative</option>
+        </select>
+      </div>
+      {/* Keywords */}
+      {allKeywords.length > 0 && (
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-2xs font-semibold text-ink-3 uppercase tracking-[0.06em]">Keywords</span>
+          <div className="flex gap-1 flex-wrap">
+            {allKeywords.map(function(kw, i){
+              var color = ANALYSE_KW_COLORS[i % ANALYSE_KW_COLORS.length]
+              var active = selectedKws.includes(kw)
+              return (
+                <button key={kw} onClick={function(){ toggleKw(kw) }}
+                  className={'text-2xs font-semibold px-2.5 py-1 rounded-lg border transition-all '+(active?'text-white border-transparent':'text-ink-2 border-edge hover:border-ink-3')}
+                  style={active?{background:color,borderColor:color}:{}}>
+                  {kw}
+                </button>
+              )
+            })}
+          </div>
+          {selectedKws.length > 1 && (
+            <div className="flex gap-0.5 ml-1">
+              {['any','all'].map(function(mode){
+                return (
+                  <button key={mode} onClick={function(){ setKwMode(mode) }}
+                    className={'text-2xs font-semibold px-2 py-0.5 rounded-md border transition-all '+(kwMode===mode?'bg-ink text-white border-ink':'text-ink-3 border-edge hover:border-ink-3')}>
+                    {mode.toUpperCase()}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      )}
+      {/* Domains */}
+      {monitoredDomains.length > 0 && (
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-2xs font-semibold text-ink-3 uppercase tracking-[0.06em]">Domain</span>
+          <div className="flex gap-1 flex-wrap">
+            {monitoredDomains.map(function(d){
+              var active = selectedDomains.includes(d)
+              return (
+                <button key={d} onClick={function(){ toggleDomain(d) }}
+                  className={'text-2xs font-mono px-2.5 py-1 rounded-lg border transition-all '+(active?'bg-teal-600 text-white border-teal-600':'text-ink-2 border-edge hover:border-ink-3')}>
+                  {d}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 // ── Shared UI helpers ─────────────────────────────────────────────────────────
 
 function fmtEur(n) { return n>=1000?'€'+(n/1000).toFixed(1)+'k':'€'+n }
@@ -628,9 +738,12 @@ function OnboardingPage({ onOpenConfig }) {
 
 // ── Full-page config screen (shown to new users from onboarding CTAs) ──────────
 
-function ConfigPage({ onBack, brandName, setBrandName, domain, setDomain,
-  searchTerms, setSearchTerms, sitemapUrl, setSitemapUrl, maxPages, setMaxPages,
-  keys, updateKey, credFileRef, importCreds, credMsg }) {
+function ConfigPage({ onBack, brandName, setBrandName, brandDescription, setBrandDescription,
+  geoGoals, setGeoGoals, monitoredDomains, setMonitoredDomains,
+  searchTerms, setSearchTerms, monitoringPeriodDays, setMonitoringPeriodDays,
+  sitemapUrl, setSitemapUrl, maxPages, setMaxPages,
+  keys, updateKey, credFileRef, importCreds, credMsg,
+  orgId, orgName, orgSecret, onOrgCreated, onOrgConnected, onOrgSync, onOrgPull, onOrgDisconnect }) {
   return (
     <div className="min-h-screen bg-surface flex flex-col">
       {/* Top bar */}
@@ -668,18 +781,25 @@ function ConfigPage({ onBack, brandName, setBrandName, domain, setDomain,
 
         {/* Privacy note */}
         <div className="mb-6 px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800 leading-relaxed">
-          API keys are stored only in your browser (localStorage) and sent only when fetching data — never stored server-side.
+          API keys are stored in your browser (localStorage) and sent only when fetching data.
+          If you sync to an organisation, settings including API keys are stored encrypted in your Supabase instance.
           Reddit, Hacker News and GDELT are always free with no key required.
         </div>
 
         <CollectConfig
           brandName={brandName} setBrandName={setBrandName}
-          domain={domain} setDomain={setDomain}
+          brandDescription={brandDescription} setBrandDescription={setBrandDescription}
+          geoGoals={geoGoals} setGeoGoals={setGeoGoals}
+          monitoredDomains={monitoredDomains} setMonitoredDomains={setMonitoredDomains}
           searchTerms={searchTerms} setSearchTerms={setSearchTerms}
+          monitoringPeriodDays={monitoringPeriodDays} setMonitoringPeriodDays={setMonitoringPeriodDays}
           sitemapUrl={sitemapUrl} setSitemapUrl={setSitemapUrl}
           maxPages={maxPages} setMaxPages={setMaxPages}
           keys={keys} updateKey={updateKey}
           credFileRef={credFileRef} importCreds={importCreds} credMsg={credMsg}
+          orgId={orgId} orgName={orgName} orgSecret={orgSecret}
+          onOrgCreated={onOrgCreated} onOrgConnected={onOrgConnected}
+          onOrgSync={onOrgSync} onOrgPull={onOrgPull} onOrgDisconnect={onOrgDisconnect}
         />
 
         {/* Done CTA */}
@@ -722,7 +842,7 @@ function KeyField({ label, keyName, keys, onUpdate, link, placeholder='•••
   )
 }
 
-function TermInput({ terms, onAdd, onRemove }) {
+function TermInput({ terms, onAdd, onRemove, placeholder='Add keyword, press Enter…' }) {
   const [input,setInput]=useState('')
   const add=()=>{ const t=input.trim(); if(!t||terms.includes(t)) return; onAdd(t); setInput('') }
   return (
@@ -730,7 +850,7 @@ function TermInput({ terms, onAdd, onRemove }) {
       <div className="flex gap-2 mb-2">
         <input value={input} onChange={e=>setInput(e.target.value)}
           onKeyDown={e=>e.key==='Enter'&&(e.preventDefault(),add())}
-          placeholder="Add keyword, press Enter…"
+          placeholder={placeholder}
           className="flex-1 border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"/>
         <button onClick={add}
           className="inline-flex items-center gap-1 bg-surface-alt border border-edge-dark text-sm font-medium text-ink-2 px-3 py-2 rounded-lg hover:text-ink hover:border-ink transition-colors">
@@ -750,89 +870,489 @@ function TermInput({ terms, onAdd, onRemove }) {
   )
 }
 
+function DomainInput({ domains, onAdd, onRemove }) {
+  const [input, setInput] = useState('')
+  const normalise = d => d.trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  const add = () => {
+    const d = normalise(input)
+    if (!d || domains.map(x => normalise(x)).includes(d)) return
+    onAdd(d); setInput('')
+  }
+  return (
+    <div>
+      <div className="flex gap-2 mb-2">
+        <input value={input} onChange={e => setInput(e.target.value)}
+          onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), add())}
+          placeholder="e.g. pradhan.is — press Enter"
+          className="flex-1 border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"
+          style={{ fontFamily: 'monospace', fontSize: '12px' }}/>
+        <button onClick={add}
+          className="inline-flex items-center gap-1 bg-surface-alt border border-edge-dark text-sm font-medium text-ink-2 px-3 py-2 rounded-lg hover:text-ink hover:border-ink transition-colors">
+          <Plus size={13}/>
+        </button>
+      </div>
+      {domains.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {domains.map(d => (
+            <span key={d} className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full" style={{ fontFamily: 'monospace' }}>
+              {d}<button onClick={() => onRemove(d)} className="text-teal-400 hover:text-teal-700 leading-none"><X size={10}/></button>
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function dlJson(data, filename) {
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
   a.download=filename; a.click(); URL.revokeObjectURL(a.href)
 }
 
-// ── Settings modal (gear icon → slide-in panel wrapping CollectConfig) ───────
+// ── Run page: config summary banner ──────────────────────────────────────────
 
-function SettingsModal({ open, onClose, brandName, setBrandName, domain, setDomain,
-  searchTerms, setSearchTerms, sitemapUrl, setSitemapUrl, maxPages, setMaxPages,
-  keys, updateKey, credFileRef, importCreds, credMsg }) {
-  if (!open) return null
+const SOURCE_KEYS = {
+  mentions: [
+    { key: 'newsapi',       label: 'NewsAPI' },
+    { key: 'brand24',       label: 'Brand24' },
+    { key: 'mention_token', label: 'Mention' },
+    { key: 'searchapi',     label: 'Google News' },
+  ],
+  geo: [
+    { key: 'firecrawl', label: 'Firecrawl' },
+    { key: 'searchapi', label: 'SearchAPI' },
+  ],
+  probes: [
+    { key: 'groq',       label: 'Groq' },
+    { key: 'tavily',     label: 'Tavily' },
+    { key: 'brave_search',label: 'Brave' },
+    { key: 'you_com',    label: 'You.com' },
+    { key: 'openai',     label: 'OpenAI' },
+    { key: 'anthropic',  label: 'Anthropic' },
+    { key: 'gemini',     label: 'Gemini' },
+    { key: 'perplexity', label: 'Perplexity' },
+  ],
+  serp: [
+    { key: 'searchapi', label: 'SearchAPI' },
+  ],
+}
+
+function RunConfigSummary({ tab, brandName, brandDescription, monitoredDomains, searchTerms, sitemapUrl, maxPages, keys, onEditConfig }) {
+  const relevantKeys = SOURCE_KEYS[tab] || []
+  const setKeys = relevantKeys.filter(s => keys[s.key] && keys[s.key].trim())
+  const freeAlways = tab === 'mentions' ? ['Reddit', 'HN', 'GDELT'] : tab === 'probes' ? ['Groq (free tier)'] : []
+
   return (
-    <>
-      <div onClick={onClose} className="fixed inset-0 bg-black/40 z-40" style={{ backdropFilter: 'blur(2px)' }}/>
-      <div className="fixed top-0 right-0 bottom-0 w-[560px] max-w-full bg-surface border-l border-edge z-50 flex flex-col"
-        style={{ boxShadow: '-4px 0 40px rgba(0,0,0,0.13)' }}>
-        {/* Header */}
-        <div className="flex items-center gap-3 px-6 py-4 border-b border-edge shrink-0 sticky top-0 bg-surface z-10">
-          <Settings size={15} className="text-accent"/>
-          <span className="text-sm font-semibold text-ink flex-1">Brand Configuration</span>
-          <button onClick={onClose} className="text-ink-3 hover:text-ink transition-colors p-1 -mr-1 rounded-lg">
-            <X size={17}/>
-          </button>
+    <div className="mb-5 rounded-xl border border-edge bg-surface-alt px-5 py-4 flex flex-wrap gap-x-8 gap-y-3 items-start">
+      {/* Brand */}
+      <div className="min-w-0">
+        <p className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 mb-1">Brand</p>
+        <p className="text-sm font-semibold text-ink truncate max-w-[200px]">{brandName}</p>
+        {brandDescription && <p className="text-xs text-ink-2 mt-0.5 max-w-[220px] line-clamp-2 leading-relaxed">{brandDescription}</p>}
+      </div>
+
+      {/* Keywords — mentions + probes + serp */}
+      {(tab === 'mentions' || tab === 'probes' || tab === 'serp') && (
+        <div>
+          <p className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 mb-1">Keywords</p>
+          <div className="flex flex-wrap gap-1">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20">{brandName}</span>
+            {(searchTerms || []).map(t => (
+              <span key={t} className="text-xs px-2 py-0.5 rounded-full bg-white border border-edge text-ink-2">{t}</span>
+            ))}
+          </div>
         </div>
-        {/* Privacy note */}
-        <div className="mx-5 mt-4 shrink-0 px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800 leading-relaxed">
-          API keys are stored only in your browser (localStorage) and sent only when fetching data — never stored server-side.
-          Reddit, Hacker News and GDELT are always free with no key required.
+      )}
+
+      {/* Domains — mentions + geo + probes */}
+      {(tab === 'mentions' || tab === 'geo' || tab === 'probes') && monitoredDomains && monitoredDomains.length > 0 && (
+        <div>
+          <p className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 mb-1">Domains</p>
+          <div className="flex flex-wrap gap-1">
+            {monitoredDomains.map(d => (
+              <span key={d} className="text-xs px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700" style={{ fontFamily: 'monospace' }}>{d}</span>
+            ))}
+          </div>
         </div>
-        {/* Scrollable content */}
-        <div className="flex-1 overflow-y-auto px-5 py-5">
-          <CollectConfig
-            brandName={brandName} setBrandName={setBrandName}
-            domain={domain} setDomain={setDomain}
-            searchTerms={searchTerms} setSearchTerms={setSearchTerms}
-            sitemapUrl={sitemapUrl} setSitemapUrl={setSitemapUrl}
-            maxPages={maxPages} setMaxPages={setMaxPages}
-            keys={keys} updateKey={updateKey}
-            credFileRef={credFileRef} importCreds={importCreds} credMsg={credMsg}
-          />
+      )}
+
+      {/* GEO scan params */}
+      {tab === 'geo' && (
+        <div>
+          <p className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 mb-1">Scan</p>
+          <p className="text-xs text-ink-2">{maxPages} pages</p>
+          {sitemapUrl && <p className="text-xs text-ink-3 mt-0.5 font-mono truncate max-w-[200px]">{sitemapUrl}</p>}
+        </div>
+      )}
+
+      {/* Sources */}
+      <div>
+        <p className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 mb-1">Sources</p>
+        <div className="flex flex-wrap gap-1">
+          {freeAlways.map(s => (
+            <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700">{s}</span>
+          ))}
+          {setKeys.map(s => (
+            <span key={s.key} className="text-xs px-2 py-0.5 rounded-full bg-white border border-edge text-ink-2">{s.label}</span>
+          ))}
+          {setKeys.length === 0 && freeAlways.length === 0 && (
+            <span className="text-xs text-ink-3">No sources configured</span>
+          )}
         </div>
       </div>
-    </>
+
+      {/* Edit link */}
+      <button
+        onClick={onEditConfig}
+        className="ml-auto self-start inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-accent-dark transition-colors shrink-0">
+        <Settings size={11}/>Edit config
+      </button>
+    </div>
   )
 }
 
 // ── COLLECT: Config tab ───────────────────────────────────────────────────────
 
-function CollectConfig({ brandName, setBrandName, domain, setDomain, searchTerms, setSearchTerms,
-  sitemapUrl, setSitemapUrl, maxPages, setMaxPages, keys, updateKey, credFileRef, importCreds, credMsg }) {
+// ── OrgPanel ──────────────────────────────────────────────────────────────────
+
+function OrgPanel({ orgId, orgName, orgSecret, onCreated, onConnected, onSync, onPull, onDisconnect }) {
+  const [mode,        setMode]        = useState('idle') // idle | creating | connecting
+  const [nameInput,   setNameInput]   = useState('')
+  const [secretInput, setSecretInput] = useState('')
+  const [loading,     setLoading]     = useState(false)
+  const [error,       setError]       = useState(null)
+  const [flash,       setFlash]       = useState(null)  // { msg, type:'ok'|'err' }
+  const [showSecret,  setShowSecret]  = useState(false)
+  const [syncStatus,  setSyncStatus]  = useState(null)  // 'syncing'|'pulling'|null
+
+  const connected = !!(orgId && orgSecret)
+
+  function showFlash(msg, type) {
+    setFlash({ msg, type })
+    setTimeout(function() { setFlash(null) }, 3500)
+  }
+
+  async function handleCreate() {
+    if (!nameInput.trim()) { setError('Organisation name is required.'); return }
+    setError(null); setLoading(true)
+    try {
+      const res  = await fetch('/api/org', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ name: nameInput.trim() }) })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Failed to create organisation')
+      setMode('idle'); setNameInput('')
+      onCreated({ id: data.id, name: data.name, secret: data.secretKey })
+      showFlash('Organisation created. Copy your secret key — it won\'t be shown again.', 'ok')
+    } catch (e) { setError(e.message) } finally { setLoading(false) }
+  }
+
+  async function handleConnect() {
+    if (!secretInput.trim()) { setError('Secret key is required.'); return }
+    setError(null); setLoading(true)
+    try {
+      const res  = await fetch('/api/org?secret=' + encodeURIComponent(secretInput.trim()))
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Organisation not found')
+      setMode('idle'); setSecretInput('')
+      onConnected({ id: data.id, name: data.name, secret: data.secretKey, settings: data.settings })
+      showFlash('Connected to ' + data.name + '. Settings pulled from org.', 'ok')
+    } catch (e) { setError(e.message) } finally { setLoading(false) }
+  }
+
+  async function handleSync() {
+    setSyncStatus('syncing')
+    try {
+      await onSync()
+      showFlash('Settings synced to org.', 'ok')
+    } catch (e) { showFlash(e.message || 'Sync failed.', 'err') }
+    finally { setSyncStatus(null) }
+  }
+
+  async function handlePull() {
+    setSyncStatus('pulling')
+    try {
+      await onPull()
+      showFlash('Settings pulled from org.', 'ok')
+    } catch (e) { showFlash(e.message || 'Pull failed.', 'err') }
+    finally { setSyncStatus(null) }
+  }
+
+  function copySecret() {
+    if (!orgSecret) return
+    navigator.clipboard.writeText(orgSecret).then(function() {
+      showFlash('Secret key copied.', 'ok')
+    })
+  }
+
+  const masked = orgSecret
+    ? orgSecret.slice(0, 8) + '••••••••••••••••' + orgSecret.slice(-4)
+    : ''
+
+  return (
+    <Panel>
+      <div className="flex items-center justify-between mb-1">
+        <PL><Building2 size={13} className="inline mr-1.5 opacity-60"/>Organisation</PL>
+        {connected && (
+          <span className="inline-flex items-center gap-1 text-2xs font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200">
+            <Check size={10}/> Connected
+          </span>
+        )}
+      </div>
+      <p className="text-xs text-ink-3 mb-4 leading-relaxed">
+        Sync configuration and API keys across devices. A secret key is generated on creation and never shown again — store it safely.
+      </p>
+
+      {/* Flash */}
+      {flash && (
+        <div className={'mb-3 px-3 py-2 rounded-lg text-xs font-medium ' + (flash.type==='ok' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200')}>
+          {flash.msg}
+        </div>
+      )}
+
+      {/* ── Connected state ── */}
+      {connected && (
+        <div className="space-y-3">
+          <div className="flex items-center gap-2 p-3 bg-surface-alt rounded-lg border border-edge">
+            <Building2 size={15} className="text-accent shrink-0"/>
+            <span className="text-sm font-semibold text-ink flex-1 truncate">{orgName}</span>
+            <span className="text-2xs font-mono text-ink-3 hidden sm:block">{masked}</span>
+          </div>
+
+          {/* Secret key row */}
+          <div className="flex items-center gap-2">
+            <KeyRound size={13} className="text-ink-3 shrink-0"/>
+            <code className="flex-1 text-2xs font-mono text-ink-2 bg-surface-alt border border-edge rounded-lg px-2.5 py-1.5 truncate">
+              {showSecret ? orgSecret : masked}
+            </code>
+            <button onClick={function() { setShowSecret(function(v){ return !v }) }}
+              className="p-1.5 rounded-lg border border-edge text-ink-3 hover:text-ink hover:border-ink-3 transition-colors"
+              title={showSecret ? 'Hide' : 'Show'}>
+              {showSecret ? <EyeOff size={13}/> : <Eye size={13}/>}
+            </button>
+            <button onClick={copySecret}
+              className="p-1.5 rounded-lg border border-edge text-ink-3 hover:text-ink hover:border-ink-3 transition-colors"
+              title="Copy secret key">
+              <Copy size={13}/>
+            </button>
+          </div>
+
+          {/* Actions */}
+          <div className="flex flex-wrap gap-2 pt-1">
+            <button onClick={handleSync} disabled={!!syncStatus}
+              className="inline-flex items-center gap-1.5 text-2xs font-semibold px-3 py-1.5 rounded-lg bg-accent text-white hover:opacity-90 transition-opacity disabled:opacity-50">
+              {syncStatus==='syncing' ? <Loader2 size={12} className="animate-spin"/> : <CloudUpload size={12}/>}
+              {syncStatus==='syncing' ? 'Syncing…' : 'Sync to org'}
+            </button>
+            <button onClick={handlePull} disabled={!!syncStatus}
+              className="inline-flex items-center gap-1.5 text-2xs font-semibold px-3 py-1.5 rounded-lg border border-edge text-ink-2 hover:border-ink-3 hover:text-ink transition-colors disabled:opacity-50">
+              {syncStatus==='pulling' ? <Loader2 size={12} className="animate-spin"/> : <CloudDownload size={12}/>}
+              {syncStatus==='pulling' ? 'Pulling…' : 'Pull from org'}
+            </button>
+            <button onClick={onDisconnect}
+              className="inline-flex items-center gap-1.5 text-2xs font-semibold px-3 py-1.5 rounded-lg border border-edge text-ink-3 hover:border-red-300 hover:text-red-600 transition-colors ml-auto">
+              <Unplug size={12}/> Disconnect
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── Not connected: idle ── */}
+      {!connected && mode === 'idle' && (
+        <div className="flex flex-wrap gap-2">
+          <button onClick={function() { setMode('creating'); setError(null) }}
+            className="inline-flex items-center gap-1.5 text-2xs font-semibold px-3 py-1.5 rounded-lg bg-accent text-white hover:opacity-90 transition-opacity">
+            <Plus size={12}/> Create organisation
+          </button>
+          <button onClick={function() { setMode('connecting'); setError(null) }}
+            className="inline-flex items-center gap-1.5 text-2xs font-semibold px-3 py-1.5 rounded-lg border border-edge text-ink-2 hover:border-ink-3 hover:text-ink transition-colors">
+            <KeyRound size={12}/> Connect existing
+          </button>
+        </div>
+      )}
+
+      {/* ── Create form ── */}
+      {!connected && mode === 'creating' && (
+        <div className="space-y-3">
+          <div>
+            <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Organisation name</label>
+            <input value={nameInput} onChange={function(e){ setNameInput(e.target.value) }}
+              onKeyDown={function(e){ if(e.key==='Enter') handleCreate() }}
+              placeholder="e.g. Acme Brand Team"
+              autoFocus
+              className="w-full border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"/>
+          </div>
+          {error && <p className="text-xs text-red-600">{error}</p>}
+          <div className="flex gap-2">
+            <button onClick={handleCreate} disabled={loading}
+              className="inline-flex items-center gap-1.5 text-2xs font-semibold px-3 py-1.5 rounded-lg bg-accent text-white hover:opacity-90 transition-opacity disabled:opacity-50">
+              {loading ? <><Loader2 size={12} className="animate-spin"/>Creating…</> : <><Check size={12}/>Create</>}
+            </button>
+            <button onClick={function() { setMode('idle'); setError(null); setNameInput('') }}
+              className="text-2xs font-semibold px-3 py-1.5 rounded-lg border border-edge text-ink-3 hover:text-ink transition-colors">
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── Connect form ── */}
+      {!connected && mode === 'connecting' && (
+        <div className="space-y-3">
+          <div>
+            <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Secret key</label>
+            <input value={secretInput} onChange={function(e){ setSecretInput(e.target.value) }}
+              onKeyDown={function(e){ if(e.key==='Enter') handleConnect() }}
+              placeholder="bmi_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              autoFocus
+              className="w-full border border-edge-dark rounded-lg px-3.5 py-2 text-sm font-mono text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"/>
+          </div>
+          {error && <p className="text-xs text-red-600">{error}</p>}
+          <div className="flex gap-2">
+            <button onClick={handleConnect} disabled={loading}
+              className="inline-flex items-center gap-1.5 text-2xs font-semibold px-3 py-1.5 rounded-lg bg-accent text-white hover:opacity-90 transition-opacity disabled:opacity-50">
+              {loading ? <><Loader2 size={12} className="animate-spin"/>Connecting…</> : <><Check size={12}/>Connect</>}
+            </button>
+            <button onClick={function() { setMode('idle'); setError(null); setSecretInput('') }}
+              className="text-2xs font-semibold px-3 py-1.5 rounded-lg border border-edge text-ink-3 hover:text-ink transition-colors">
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+    </Panel>
+  )
+}
+
+function CollectConfig({ brandName, setBrandName, brandDescription, setBrandDescription,
+  geoGoals, setGeoGoals, monitoredDomains, setMonitoredDomains,
+  searchTerms, setSearchTerms, monitoringPeriodDays, setMonitoringPeriodDays,
+  sitemapUrl, setSitemapUrl, maxPages, setMaxPages,
+  keys, updateKey, credFileRef, importCreds, credMsg,
+  orgId, orgName, orgSecret, onOrgCreated, onOrgConnected, onOrgSync, onOrgPull, onOrgDisconnect }) {
   const [showPaid, setShowPaid] = useState(false)
   return (
     <div className="space-y-5">
+
+      {/* ── Organisation ── */}
+      <OrgPanel
+        orgId={orgId} orgName={orgName} orgSecret={orgSecret}
+        onCreated={onOrgCreated} onConnected={onOrgConnected}
+        onSync={onOrgSync} onPull={onOrgPull} onDisconnect={onOrgDisconnect}/>
+
+      {/* ── Brand Identity ── */}
       <Panel>
-        <PL>Brand configuration</PL>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-          <div>
-            <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Brand Name *</label>
-            <input value={brandName} onChange={e=>setBrandName(e.target.value)}
-              placeholder="e.g. Santosh Pradhan"
-              className="w-full border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"/>
-          </div>
-          <div>
-            <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Domain</label>
-            <input value={domain} onChange={e=>setDomain(e.target.value)}
-              placeholder="e.g. pradhan.is"
-              className="w-full border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"/>
+        <PL>Brand identity</PL>
+        <p className="text-xs text-ink-3 mb-4 leading-relaxed">
+          Describe your brand so the tool can contextualise AI probe results and attribution.
+        </p>
+
+        <div className="mb-4">
+          <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Brand Name *</label>
+          <input value={brandName} onChange={e => setBrandName(e.target.value)}
+            placeholder="e.g. Santosh Pradhan"
+            className="w-full border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"/>
+        </div>
+
+        <div className="mb-4">
+          <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">
+            What does your brand do?
+            <span className="ml-1.5 font-normal normal-case text-ink-3">Used in AI probe prompts</span>
+          </label>
+          <textarea value={brandDescription} onChange={e => setBrandDescription(e.target.value)}
+            placeholder="e.g. MarTech Solutions Architect specialising in CDP implementation, Salesforce Marketing Cloud, and GDPR-compliant data activation for European enterprises."
+            rows={3}
+            className="w-full border border-edge-dark rounded-lg px-3.5 py-2.5 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition resize-none leading-relaxed"/>
+        </div>
+
+        <div>
+          <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">
+            GEO observation goals
+            <span className="ml-1.5 font-normal normal-case text-ink-3">What do you want to track?</span>
+          </label>
+          <textarea value={geoGoals} onChange={e => setGeoGoals(e.target.value)}
+            placeholder={'e.g. Am I cited when users ask about CDP in Europe? How do I rank vs competitors in AI search?'}
+            rows={3}
+            className="w-full border border-edge-dark rounded-lg px-3.5 py-2.5 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition resize-none leading-relaxed"/>
+        </div>
+      </Panel>
+
+      {/* ── Mentions & Sentiment ── */}
+      <Panel>
+        <PL>Mentions &amp; sentiment monitoring</PL>
+        <p className="text-xs text-ink-3 mb-4 leading-relaxed">
+          Configure what to monitor and for how long. All free sources (Reddit, Hacker News, GDELT) run automatically.
+        </p>
+
+        {/* Monitoring period */}
+        <div className="mb-5">
+          <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Monitoring window</label>
+          <p className="text-xs text-ink-3 mb-2">How far back to include mentions. Maximum 3 months.</p>
+          <div className="flex gap-2">
+            {[[30,'30 days'],[60,'60 days'],[90,'90 days (max)']].map(function(opt) {
+              const active = monitoringPeriodDays === opt[0]
+              return (
+                <button key={opt[0]} onClick={() => setMonitoringPeriodDays(opt[0])}
+                  className={'text-xs font-semibold px-3.5 py-2 rounded-lg border transition-colors ' + (active ? 'bg-accent text-white border-accent' : 'text-ink-2 border-edge hover:border-ink-3')}>
+                  {opt[1]}
+                </button>
+              )
+            })}
           </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+
+        {/* Keywords */}
+        <div className="mb-5">
+          <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1">Search keywords</label>
+          <p className="text-xs text-ink-3 mb-2">Searched across all sources. Brand name is always included. Max 4 additional keywords.</p>
+          <TermInput
+            terms={searchTerms}
+            placeholder="Add keyword or phrase, press Enter…"
+            onAdd={t => setSearchTerms(prev => prev.length < 4 ? [...prev, t] : prev)}
+            onRemove={t => setSearchTerms(prev => prev.filter(x => x !== t))}/>
+        </div>
+
+        {/* Monitored domains */}
+        <div className="mb-5">
+          <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1">Tracked domains</label>
+          <p className="text-xs text-ink-3 mb-2">Mentions are flagged when their URL or text references any of these domains. Selectable in the dashboard.</p>
+          <DomainInput
+            domains={monitoredDomains}
+            onAdd={d => setMonitoredDomains(prev => [...prev, d])}
+            onRemove={d => setMonitoredDomains(prev => prev.filter(x => x !== d))}/>
+        </div>
+
+        {/* Mention connectors */}
+        <div>
+          <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1">Paid connectors</label>
+          <p className="text-xs text-ink-3 mb-3">Optional. Add API keys to expand coverage beyond free sources.</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <KeyField label="NewsAPI"          keyName="newsapi"            keys={keys} onUpdate={updateKey} link="https://newsapi.org/register"/>
+            <KeyField label="Google News"      keyName="searchapi"          keys={keys} onUpdate={updateKey} link="https://www.searchapi.io"/>
+            <KeyField label="Brand24"          keyName="brand24"            keys={keys} onUpdate={updateKey} link="https://brand24.com"/>
+            <KeyField label="Mention Token"    keyName="mention_token"      keys={keys} onUpdate={updateKey} link="https://app.mention.com"/>
+            <KeyField label="Mention Account"  keyName="mention_account_id" keys={keys} onUpdate={updateKey}/>
+            <KeyField label="Reddit Subreddit" keyName="reddit_subreddit"   keys={keys} onUpdate={updateKey} type="text" placeholder="e.g. marketing"/>
+          </div>
+        </div>
+      </Panel>
+
+      {/* ── GEO scan settings ── */}
+      <Panel>
+        <PL>GEO scan settings</PL>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">
               Sitemap URL <span className="font-normal normal-case text-ink-3">(optional)</span>
             </label>
-            <input type="url" value={sitemapUrl} onChange={e=>setSitemapUrl(e.target.value)}
+            <input type="url" value={sitemapUrl} onChange={e => setSitemapUrl(e.target.value)}
               placeholder="https://example.com/sitemap.xml"
               className="w-full border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"
-              style={{fontFamily:'monospace',fontSize:'12px'}}/>
+              style={{ fontFamily: 'monospace', fontSize: '12px' }}/>
           </div>
           <div>
             <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Max pages (GEO scan)</label>
-            <select value={maxPages} onChange={e=>setMaxPages(Number(e.target.value))}
+            <select value={maxPages} onChange={e => setMaxPages(Number(e.target.value))}
               className="w-full border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink bg-white outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition">
               <option value={5}>5 pages — quick</option>
               <option value={10}>10 pages — lightweight</option>
@@ -840,10 +1360,6 @@ function CollectConfig({ brandName, setBrandName, domain, setDomain, searchTerms
               <option value={50}>50 pages — full scan</option>
             </select>
           </div>
-        </div>
-        <div>
-          <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Search terms</label>
-          <TermInput terms={searchTerms} onAdd={t=>setSearchTerms(prev=>[...prev,t])} onRemove={t=>setSearchTerms(prev=>prev.filter(x=>x!==t))}/>
         </div>
       </Panel>
 
@@ -919,7 +1435,7 @@ function CollectConfig({ brandName, setBrandName, domain, setDomain, searchTerms
           </button>
           <button
             onClick={()=>dlJson({
-              config: { brandName, domain, searchTerms, sitemapUrl, maxPages },
+              config: { brandName, brandDescription, geoGoals, monitoredDomains, searchTerms, monitoringPeriodDays, sitemapUrl, maxPages },
               keys:   Object.fromEntries(Object.entries(keys).filter(([,v])=>String(v).trim())),
             }, 'brand-intelligence-config.json')}
             disabled={!brandName.trim() && !Object.keys(keys).length}
@@ -936,22 +1452,13 @@ function CollectConfig({ brandName, setBrandName, domain, setDomain, searchTerms
 
 // ── COLLECT: Mentions tab ─────────────────────────────────────────────────────
 
-function CollectMentions({ brandName, domain, keys, mentionsData, mentionsLoading, mentionsError, fetchMentions, updateKey }) {
-  const [showPaid, setShowPaid] = useState(false)
+function CollectMentions({ brandName, brandDescription, monitoredDomains, searchTerms, keys, mentionsData, mentionsLoading, mentionsError, fetchMentions, onEditConfig }) {
   const canFetch = brandName.trim().length >= 2
   return (
     <div>
+      <RunConfigSummary tab="mentions" brandName={brandName} brandDescription={brandDescription}
+        monitoredDomains={monitoredDomains} searchTerms={searchTerms} keys={keys} onEditConfig={onEditConfig}/>
       <Panel className="mb-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-          <div>
-            <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Brand Name *</label>
-            <div className="w-full border border-edge rounded-lg px-3.5 py-2 text-sm text-ink bg-surface-alt">{brandName||<span className="text-ink-3">Not set — go to Config</span>}</div>
-          </div>
-          <div>
-            <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Domain</label>
-            <div className="w-full border border-edge rounded-lg px-3.5 py-2 text-sm text-ink bg-surface-alt">{domain||<span className="text-ink-3">Not set</span>}</div>
-          </div>
-        </div>
         {mentionsError && <div className="mb-4 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-2.5">{mentionsError}</div>}
         <div className="flex items-center gap-3 mb-4">
           <button onClick={fetchMentions} disabled={mentionsLoading||!canFetch}
@@ -963,24 +1470,9 @@ function CollectMentions({ brandName, domain, keys, mentionsData, mentionsLoadin
           {mentionsData && !mentionsLoading && <span className="text-xs text-ink-3">Last synced {new Date(mentionsData.syncedAt).toLocaleTimeString()}</span>}
           <span className="text-xs text-ink-3 ml-auto">Reddit, HN &amp; GDELT are free</span>
         </div>
-        <div className="border-t border-edge pt-3">
-          <button onClick={()=>setShowPaid(v=>!v)}
-            className="inline-flex items-center gap-1.5 text-xs text-ink-2 hover:text-ink transition-colors">
-            <ChevronDown size={12} style={{transform:showPaid?'rotate(180deg)':'none',transition:'transform .18s'}}/>
-            {showPaid?'Hide':'Add'} paid connectors
-          </button>
-          {showPaid && (
-            <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <KeyField label="NewsAPI"         keyName="newsapi"           keys={keys} onUpdate={updateKey} link="https://newsapi.org/register"/>
-              <KeyField label="Brand24"         keyName="brand24"           keys={keys} onUpdate={updateKey} link="https://brand24.com"/>
-              <KeyField label="Mention Token"   keyName="mention_token"     keys={keys} onUpdate={updateKey} link="https://app.mention.com"/>
-              <KeyField label="Reddit Subreddit"keyName="reddit_subreddit"  keys={keys} onUpdate={updateKey} type="text" placeholder="e.g. marketing"/>
-            </div>
-          )}
-        </div>
       </Panel>
       {mentionsData
-        ? <BrandMentions data={mentionsData} brandName={brandName.trim()} onRefresh={fetchMentions} refreshing={mentionsLoading}/>
+        ? <BrandMentions data={mentionsData} brandName={brandName.trim()} searchTerms={searchTerms} monitoredDomains={monitoredDomains} onRefresh={fetchMentions} refreshing={mentionsLoading}/>
         : !mentionsLoading && (
           <div className="border border-dashed border-edge-dark rounded-xl p-14 text-center">
             <Radio size={28} className="text-ink-3 mx-auto mb-3 opacity-40"/>
@@ -994,27 +1486,40 @@ function CollectMentions({ brandName, domain, keys, mentionsData, mentionsLoadin
 
 // ── COLLECT: GEO tab ──────────────────────────────────────────────────────────
 
-function CollectGeo({ domain, sitemapUrl, maxPages, keys, geoData, onGeoResult }) {
+function CollectGeo({ domain, sitemapUrl, maxPages, keys, geoData, onGeoResult, orgId }) {
   return (
     <GeoAnalysis domain={domain.trim()} sitemapUrl={sitemapUrl.trim()} maxPages={maxPages}
-      keys={keys} cachedData={geoData} onResult={onGeoResult}/>
+      keys={keys} cachedData={geoData} onResult={onGeoResult} orgId={orgId}/>
   )
 }
 
 // ── COLLECT: AI Probes tab ────────────────────────────────────────────────────
 
-function CollectProbes({ brandName, domain, searchTerms, keys, probesData, onProbesResult }) {
+function CollectProbes({ brandName, domain, searchTerms, keys, probesData, onProbesResult, orgId }) {
   return (
     <AiProbes brandName={brandName.trim()} domain={domain.trim()} searchTerms={searchTerms}
-      keys={keys} cachedData={probesData} onResult={onProbesResult}/>
+      keys={keys} cachedData={probesData} onResult={onProbesResult} orgId={orgId}/>
   )
 }
 
 // ── ANALYZE: Dark Funnel ──────────────────────────────────────────────────────
 
-function AnalyzeDarkFunnel({ mentionsData, pageFilter, hasConfig, onCollect }) {
-  const leadSignals = deriveLeadSignals(mentionsData)
-  const hasData     = !!leadSignals
+function AnalyzeDarkFunnel({ mentionsData, pageFilter, hasConfig, onCollect, brandName, searchTerms, monitoredDomains }) {
+  const allKeywords = [brandName].concat(searchTerms||[]).filter(Boolean)
+
+  const [filterChannel,   setFilterChannel]   = useState('')
+  const [filterSentiment, setFilterSentiment] = useState('')
+  const [selectedKws,     setSelectedKws]     = useState([])
+  const [kwMode,          setKwMode]          = useState('any')
+  const [selectedDomains, setSelectedDomains] = useState([])
+
+  const filteredMentions = filterMentionsList(
+    mentionsData?.mentions, filterChannel, filterSentiment, selectedKws, kwMode, selectedDomains
+  )
+  const filteredData = mentionsData ? Object.assign({}, mentionsData, { mentions: filteredMentions }) : mentionsData
+
+  const leadSignals = deriveLeadSignals(filteredData)
+  const hasData     = !!(mentionsData?.mentions?.length)
 
   const topics  = filterByPage(leadSignals || D_FUNNEL_TOPICS, pageFilter)
   const totLeads = topics.reduce((s,t)=>s+(t.leads||t.mentions||0), 0)
@@ -1026,6 +1531,13 @@ function AnalyzeDarkFunnel({ mentionsData, pageFilter, hasConfig, onCollect }) {
           : "Leads and revenue attributed to AI Chatbot and SERP AI touchpoints."} />
       <DataRequired hasData={hasConfig && hasData} configMissing={!hasConfig}
         collectLabel="Mentions" collectHint="Run a Mentions scan to derive lead signals from brand mentions." onCollect={onCollect}>
+        <AnalysisFilterBar
+          allKeywords={allKeywords} monitoredDomains={monitoredDomains||[]} mentionsData={mentionsData}
+          filterChannel={filterChannel} setFilterChannel={setFilterChannel}
+          filterSentiment={filterSentiment} setFilterSentiment={setFilterSentiment}
+          selectedKws={selectedKws} setSelectedKws={setSelectedKws}
+          kwMode={kwMode} setKwMode={setKwMode}
+          selectedDomains={selectedDomains} setSelectedDomains={setSelectedDomains} />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
           <StatCard icon={Users}        label="Lead signals"   value={totLeads}                              trend={+18} color={C.accent}   />
           <StatCard icon={DollarSign}   label="Pipeline est."  value={hasData?'Connect CRM':fmtEur(51500)}  trend={hasData?undefined:+24} color={C.positive}  />
@@ -1111,20 +1623,33 @@ const TF_PRESETS = [
   { label:'All', num:0,   unit:'days'   },
 ]
 
-function AnalyzeSentiment({ mentionsData, hasConfig, onCollect }) {
+function AnalyzeSentiment({ mentionsData, hasConfig, onCollect, brandName, searchTerms, monitoredDomains }) {
+  const allKeywords = [brandName].concat(searchTerms||[]).filter(Boolean)
+
   const [tfNum,       setTfNum]       = useState(30)
   const [tfUnit,      setTfUnit]      = useState('days')
   const [customNum,   setCustomNum]   = useState('')
   const [customUnit,  setCustomUnit]  = useState('days')
-  const [selChannels, setSelChannels] = useState([])
+
+  const [filterChannel,   setFilterChannel]   = useState('')
+  const [filterSentiment, setFilterSentiment] = useState('')
+  const [selectedKws,     setSelectedKws]     = useState([])
+  const [kwMode,          setKwMode]          = useState('any')
+  const [selectedDomains, setSelectedDomains] = useState([])
 
   const cutoffDays   = tfToDays(tfNum, tfUnit)
-  const allChannels  = extractChannels(mentionsData)
-  const real         = deriveSentiment(mentionsData, cutoffDays, selChannels)
+
+  // pre-filter mentions before sentiment derivation
+  const filteredMentions = filterMentionsList(
+    mentionsData?.mentions, filterChannel, filterSentiment, selectedKws, kwMode, selectedDomains
+  )
+  const filteredData = mentionsData ? Object.assign({}, mentionsData, { mentions: filteredMentions }) : mentionsData
+
+  const real         = deriveSentiment(filteredData, cutoffDays, [])
   const hasData      = !!real
   const dummyPeriod  = tfNum<=7?'7d':tfNum<=30?'30d':tfNum<=84?'12w':'6m'
   const data         = real || D_SENTIMENT[dummyPeriod]
-  const chReal       = deriveSentimentChannels(mentionsData, cutoffDays)
+  const chReal       = deriveSentimentChannels(filteredData, cutoffDays)
   const chData       = chReal || D_CHANNELS
 
   const last     = data[data.length-1]
@@ -1140,9 +1665,6 @@ function AnalyzeSentiment({ mentionsData, hasConfig, onCollect }) {
     const n = parseInt(customNum, 10)
     if (n > 0) { setTfNum(n); setTfUnit(customUnit) }
   }
-  function toggleChannel(ch) {
-    setSelChannels(prev => prev.includes(ch) ? prev.filter(c=>c!==ch) : [...prev, ch])
-  }
   const activePreset = TF_PRESETS.find(p => p.num===tfNum && p.unit===tfUnit)
 
   return (
@@ -1152,9 +1674,8 @@ function AnalyzeSentiment({ mentionsData, hasConfig, onCollect }) {
       <DataRequired hasData={hasConfig && hasData} configMissing={!hasConfig}
         collectLabel="Mentions" collectHint="Fetch brand mentions to see real sentiment trends." onCollect={onCollect}>
 
-        {/* ── Controls ── */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-5 p-3 bg-surface-alt rounded-xl border border-edge">
-          {/* Timeframe presets */}
+        {/* ── Timeframe ── */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-3 p-3 bg-surface-alt rounded-xl border border-edge">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-2xs font-semibold text-ink-3 uppercase tracking-[0.06em]">Timeframe</span>
             <div className="flex gap-1">
@@ -1183,24 +1704,16 @@ function AnalyzeSentiment({ mentionsData, hasConfig, onCollect }) {
               </button>
             </div>
           </div>
-
-          {/* Channel filter — only when real data has channels */}
-          {allChannels.length > 0 && (
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-2xs font-semibold text-ink-3 uppercase tracking-[0.06em]">Channels</span>
-              <button onClick={()=>setSelChannels([])}
-                className={'text-2xs font-semibold px-2.5 py-1 rounded-lg border transition-all '+(selChannels.length===0?'bg-ink text-white border-ink':'text-ink-2 border-edge hover:border-ink-3')}>
-                All
-              </button>
-              {allChannels.map(ch=>(
-                <button key={ch} onClick={()=>toggleChannel(ch)}
-                  className={'text-2xs font-semibold px-2.5 py-1 rounded-lg border transition-all '+(selChannels.includes(ch)?'bg-accent text-white border-accent':'text-ink-2 border-edge hover:border-ink-3')}>
-                  {ch}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
+
+        {/* ── Filters ── */}
+        <AnalysisFilterBar
+          allKeywords={allKeywords} monitoredDomains={monitoredDomains||[]} mentionsData={mentionsData}
+          filterChannel={filterChannel} setFilterChannel={setFilterChannel}
+          filterSentiment={filterSentiment} setFilterSentiment={setFilterSentiment}
+          selectedKws={selectedKws} setSelectedKws={setSelectedKws}
+          kwMode={kwMode} setKwMode={setKwMode}
+          selectedDomains={selectedDomains} setSelectedDomains={setSelectedDomains} />
 
         {/* ── KPI row ── */}
         <div className="grid grid-cols-3 gap-3 mb-5">
@@ -1217,7 +1730,8 @@ function AnalyzeSentiment({ mentionsData, hasConfig, onCollect }) {
             </PL>
             <span className="text-2xs text-ink-3">
               {tfNum > 0 ? 'Last '+tfNum+' '+tfUnit : 'All time'}
-              {selChannels.length > 0 ? ' — '+selChannels.join(', ') : ''}
+              {filterChannel ? ' — '+filterChannel : ''}
+              {selectedKws.length > 0 ? ' — '+selectedKws.join(', ') : ''}
             </span>
           </div>
           <ResponsiveContainer width="100%" height={240}>
@@ -1866,7 +2380,6 @@ export default function BrandIntelligence() {
   const router = useRouter()
 
   const [ready,        setReady]        = useState(false)
-  const [settingsOpen, setSettingsOpen] = useState(false)
   const [configView,   setConfigView]   = useState(false)
   const [dataOpen,     setDataOpen]     = useState(false)
   const [collectTab,   setCollectTab]   = useState('mentions')
@@ -1874,13 +2387,21 @@ export default function BrandIntelligence() {
   const [pageFilter,   setPageFilter]   = useState('')
   const [filterInput,  setFilterInput]  = useState('')
 
-  // Config
-  const [brandName,    setBrandName]    = useState('')
-  const [domain,       setDomain]       = useState('')
-  const [searchTerms,  setSearchTerms]  = useState([])
-  const [sitemapUrl,   setSitemapUrl]   = useState('')
-  const [maxPages,     setMaxPages]     = useState(25)
-  const [keys,         setKeys]         = useState({})
+  // Org
+  const [orgId,     setOrgId]     = useState(null)
+  const [orgName,   setOrgName]   = useState('')
+  const [orgSecret, setOrgSecret] = useState('')
+
+  // Config — domain replaced by monitoredDomains[]
+  const [brandName,            setBrandName]            = useState('')
+  const [brandDescription,     setBrandDescription]     = useState('')
+  const [geoGoals,             setGeoGoals]             = useState('')
+  const [monitoredDomains,     setMonitoredDomains]     = useState([])
+  const [searchTerms,          setSearchTerms]          = useState([])
+  const [monitoringPeriodDays, setMonitoringPeriodDays] = useState(90)
+  const [sitemapUrl,           setSitemapUrl]           = useState('')
+  const [maxPages,             setMaxPages]             = useState(25)
+  const [keys,                 setKeys]                 = useState({})
 
   // Collected data
   const [mentionsData,    setMentionsData]    = useState(null)
@@ -1896,17 +2417,47 @@ export default function BrandIntelligence() {
   // Persist config on change
   useEffect(() => {
     if (!ready) return
-    localStorage.setItem('bm_config', JSON.stringify({ brandName, domain, searchTerms, sitemapUrl, maxPages }))
-  }, [brandName, domain, searchTerms, sitemapUrl, maxPages, ready])
+    localStorage.setItem('bm_config', JSON.stringify({ brandName, brandDescription, geoGoals, monitoredDomains, searchTerms, monitoringPeriodDays, sitemapUrl, maxPages }))
+  }, [brandName, brandDescription, geoGoals, monitoredDomains, searchTerms, monitoringPeriodDays, sitemapUrl, maxPages, ready])
+
+  // Persist org on change
+  useEffect(() => {
+    if (!ready) return
+    if (orgId) {
+      localStorage.setItem('bm_org', JSON.stringify({ id: orgId, name: orgName, secret: orgSecret }))
+    } else {
+      localStorage.removeItem('bm_org')
+    }
+  }, [orgId, orgName, orgSecret, ready])
+
+  // Load missing result types from DB cache when org is connected (cross-device sync)
+  const cacheLoadedRef = useRef(false)
+  useEffect(() => {
+    if (!ready || !orgId || cacheLoadedRef.current) return
+    cacheLoadedRef.current = true
+    loadOrgCache(orgId)
+  }, [ready, orgId])
 
   // Hydrate from localStorage
   useEffect(() => {
     try {
       const cfg = JSON.parse(localStorage.getItem('bm_config') || 'null')
-      if (cfg) { setBrandName(cfg.brandName||''); setDomain(cfg.domain||''); setSearchTerms(cfg.searchTerms||[])
-        setSitemapUrl(cfg.sitemapUrl||''); if (cfg.maxPages) setMaxPages(cfg.maxPages) }
+      if (cfg) {
+        setBrandName(cfg.brandName || '')
+        setBrandDescription(cfg.brandDescription || '')
+        setGeoGoals(cfg.geoGoals || '')
+        setMonitoredDomains(Array.isArray(cfg.monitoredDomains) ? cfg.monitoredDomains : (cfg.domain ? [cfg.domain] : []))
+        setSearchTerms(cfg.searchTerms || [])
+        if (cfg.monitoringPeriodDays) setMonitoringPeriodDays(cfg.monitoringPeriodDays)
+        setSitemapUrl(cfg.sitemapUrl || '')
+        if (cfg.maxPages) setMaxPages(cfg.maxPages)
+      }
       const k = JSON.parse(localStorage.getItem('bm_keys') || '{}')
       setKeys(k)
+      const org = JSON.parse(localStorage.getItem('bm_org') || 'null')
+      if (org && org.id && org.secret) {
+        setOrgId(org.id); setOrgName(org.name || ''); setOrgSecret(org.secret)
+      }
       const r = JSON.parse(localStorage.getItem('bm_results') || 'null'); if (r) setMentionsData(r)
       const g = JSON.parse(localStorage.getItem('bm_geo')     || 'null'); if (g) setGeoData(g)
       const p = JSON.parse(localStorage.getItem('bm_probes')  || 'null'); if (p) setProbesData(p)
@@ -1943,18 +2494,25 @@ export default function BrandIntelligence() {
 
         // Restore config fields when present
         let configCount = 0
-        if (rawConfig.brandName  !== undefined) { setBrandName(rawConfig.brandName);   configCount++ }
-        if (rawConfig.domain     !== undefined) { setDomain(rawConfig.domain);         configCount++ }
-        if (Array.isArray(rawConfig.searchTerms))  { setSearchTerms(rawConfig.searchTerms); configCount++ }
-        if (rawConfig.sitemapUrl !== undefined) { setSitemapUrl(rawConfig.sitemapUrl); configCount++ }
-        if (rawConfig.maxPages   !== undefined) { setMaxPages(Number(rawConfig.maxPages) || 10); configCount++ }
+        if (rawConfig.brandName        !== undefined) { setBrandName(rawConfig.brandName);               configCount++ }
+        if (rawConfig.brandDescription !== undefined) { setBrandDescription(rawConfig.brandDescription); configCount++ }
+        if (rawConfig.geoGoals         !== undefined) { setGeoGoals(rawConfig.geoGoals);                 configCount++ }
+        if (Array.isArray(rawConfig.monitoredDomains)) { setMonitoredDomains(rawConfig.monitoredDomains); configCount++ }
+        else if (rawConfig.domain      !== undefined) { setMonitoredDomains(rawConfig.domain ? [rawConfig.domain] : []); configCount++ }
+        if (Array.isArray(rawConfig.searchTerms))       { setSearchTerms(rawConfig.searchTerms); configCount++ }
+        if (rawConfig.monitoringPeriodDays !== undefined){ setMonitoringPeriodDays(Number(rawConfig.monitoringPeriodDays) || 90); configCount++ }
+        if (rawConfig.sitemapUrl       !== undefined)    { setSitemapUrl(rawConfig.sitemapUrl); configCount++ }
+        if (rawConfig.maxPages         !== undefined)    { setMaxPages(Number(rawConfig.maxPages) || 10); configCount++ }
         if (configCount > 0) {
           const next = {
-            brandName:   rawConfig.brandName   ?? brandName,
-            domain:      rawConfig.domain      ?? domain,
-            searchTerms: rawConfig.searchTerms ?? searchTerms,
-            sitemapUrl:  rawConfig.sitemapUrl  ?? sitemapUrl,
-            maxPages:    rawConfig.maxPages    ?? maxPages,
+            brandName:            rawConfig.brandName            ?? brandName,
+            brandDescription:     rawConfig.brandDescription     ?? brandDescription,
+            geoGoals:             rawConfig.geoGoals             ?? geoGoals,
+            monitoredDomains:     rawConfig.monitoredDomains     ?? monitoredDomains,
+            searchTerms:          rawConfig.searchTerms          ?? searchTerms,
+            monitoringPeriodDays: rawConfig.monitoringPeriodDays ?? monitoringPeriodDays,
+            sitemapUrl:           rawConfig.sitemapUrl           ?? sitemapUrl,
+            maxPages:             rawConfig.maxPages             ?? maxPages,
           }
           localStorage.setItem('bm_config', JSON.stringify(next))
         }
@@ -1970,21 +2528,125 @@ export default function BrandIntelligence() {
     reader.readAsText(file); e.target.value = ''
   }
 
+  // ── Org handlers ─────────────────────────────────────────────────────────────
+
+  // Build the settings bag that gets synced to the org
+  function buildOrgSettings() {
+    return {
+      version:              1,
+      brandName,
+      brandDescription,
+      geoGoals,
+      monitoredDomains,
+      searchTerms,
+      monitoringPeriodDays,
+      sitemapUrl,
+      maxPages,
+      keys,
+    }
+  }
+
+  // Apply settings bag pulled from org to local state
+  function applyOrgSettings(s) {
+    if (!s) return
+    if (s.brandName            !== undefined) setBrandName(s.brandName)
+    if (s.brandDescription     !== undefined) setBrandDescription(s.brandDescription)
+    if (s.geoGoals             !== undefined) setGeoGoals(s.geoGoals)
+    if (Array.isArray(s.monitoredDomains))    setMonitoredDomains(s.monitoredDomains)
+    if (Array.isArray(s.searchTerms))         setSearchTerms(s.searchTerms)
+    if (s.monitoringPeriodDays !== undefined) setMonitoringPeriodDays(Number(s.monitoringPeriodDays) || 90)
+    if (s.sitemapUrl           !== undefined) setSitemapUrl(s.sitemapUrl)
+    if (s.maxPages             !== undefined) setMaxPages(Number(s.maxPages) || 25)
+    if (s.keys && typeof s.keys === 'object') {
+      const merged = Object.assign({}, keys, s.keys)
+      setKeys(merged)
+      localStorage.setItem('bm_keys', JSON.stringify(merged))
+    }
+  }
+
+  function handleOrgCreated(org) {
+    setOrgId(org.id); setOrgName(org.name); setOrgSecret(org.secret)
+  }
+
+  async function handleOrgConnected(org) {
+    setOrgId(org.id); setOrgName(org.name); setOrgSecret(org.secret)
+    applyOrgSettings(org.settings)
+    await loadOrgCache(org.id)
+  }
+
+  async function handleOrgSync() {
+    const res  = await fetch('/api/org', { method:'PUT', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ secret: orgSecret, settings: buildOrgSettings() }) })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error || 'Sync failed')
+  }
+
+  async function handleOrgPull() {
+    const res  = await fetch('/api/org?secret=' + encodeURIComponent(orgSecret))
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error || 'Pull failed')
+    applyOrgSettings(data.settings)
+  }
+
+  function handleOrgDisconnect() {
+    setOrgId(null); setOrgName(''); setOrgSecret('')
+  }
+
+  // ── DB cache helpers ─────────────────────────────────────────────────────────
+
+  async function persistToCache(type, payload) {
+    if (!orgId) return
+    try {
+      await fetch('/api/brand-cache', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orgId: orgId, type: type, payload: payload }),
+      })
+    } catch (_) {}
+  }
+
+  async function loadOrgCache(id) {
+    if (!id) return
+    try {
+      const res  = await fetch('/api/brand-cache?orgId=' + id + '&types=mentions,geo,probes,serp')
+      if (!res.ok) return
+      const data = await res.json()
+      if (data.mentions && !mentionsData) {
+        setMentionsData(data.mentions)
+        localStorage.setItem('bm_results', JSON.stringify(data.mentions))
+      }
+      if (data.geo && !geoData) {
+        setGeoData(data.geo)
+        localStorage.setItem('bm_geo', JSON.stringify(data.geo))
+      }
+      if (data.probes && !probesData) {
+        setProbesData(data.probes)
+        localStorage.setItem('bm_probes', JSON.stringify(data.probes))
+      }
+      if (data.serp && !serpData) {
+        setSerpData(data.serp)
+        localStorage.setItem('bm_serp', JSON.stringify(data.serp))
+      }
+    } catch (_) {}
+  }
+
+  // ── Fetch mentions ────────────────────────────────────────────────────────────
+
   const fetchMentions = async () => {
     setMentionsLoading(true); setMentionsError(null)
-    localStorage.setItem('bm_config', JSON.stringify({ brandName, domain, searchTerms, sitemapUrl, maxPages }))
+    localStorage.setItem('bm_config', JSON.stringify({ brandName, brandDescription, geoGoals, monitoredDomains, searchTerms, monitoringPeriodDays, sitemapUrl, maxPages }))
     try {
       const res  = await fetch('/api/brand-mentions', { method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ brandName:brandName.trim(), domain:domain.trim(), searchTerms, keys }) })
+        body: JSON.stringify({ brandName:brandName.trim(), monitoredDomains, searchTerms, monitoringPeriodDays, keys, orgId: orgId || null }) })
       const data = await res.json()
       if (!res.ok || data.error) throw new Error(data.error||'Request failed')
       setMentionsData(data); localStorage.setItem('bm_results', JSON.stringify(data))
     } catch (e) { setMentionsError(e.message) } finally { setMentionsLoading(false) }
   }
 
-  const onGeoResult    = d => { setGeoData(d);    localStorage.setItem('bm_geo',    JSON.stringify(d)) }
-  const onProbesResult = d => { setProbesData(d); localStorage.setItem('bm_probes', JSON.stringify(d)) }
-  const onSerpResult   = d => { setSerpData(d);   localStorage.setItem('bm_serp',   JSON.stringify(d)) }
+  const onGeoResult    = d => { setGeoData(d);    localStorage.setItem('bm_geo',    JSON.stringify(d)); persistToCache('geo',     d) }
+  const onProbesResult = d => { setProbesData(d); localStorage.setItem('bm_probes', JSON.stringify(d)); persistToCache('probes',  d) }
+  const onSerpResult   = d => { setSerpData(d);   localStorage.setItem('bm_serp',   JSON.stringify(d)); persistToCache('serp',    d) }
 
   // Data status
   const dataStatus = { mentions:!!mentionsData, geo:!!geoData, probes:!!probesData, serp:!!serpData }
@@ -2048,29 +2710,23 @@ export default function BrandIntelligence() {
       </Head>
       <style>{BM_VARS}</style>
 
-      {/* ── Settings modal (always available, overlays everything) ── */}
-      <SettingsModal
-        open={settingsOpen} onClose={() => setSettingsOpen(false)}
-        brandName={brandName} setBrandName={setBrandName}
-        domain={domain} setDomain={setDomain}
-        searchTerms={searchTerms} setSearchTerms={setSearchTerms}
-        sitemapUrl={sitemapUrl} setSitemapUrl={setSitemapUrl}
-        maxPages={maxPages} setMaxPages={setMaxPages}
-        keys={keys} updateKey={updateKey}
-        credFileRef={credFileRef} importCreds={importCreds} credMsg={credMsg}
-      />
-
       {/* ── Full-page config (new users clicking onboarding CTAs) ── */}
       {configView && (
         <ConfigPage
           onBack={() => navigateTo(hasConfig ? 'analyse' : 'landing')}
           brandName={brandName} setBrandName={setBrandName}
-          domain={domain} setDomain={setDomain}
+          brandDescription={brandDescription} setBrandDescription={setBrandDescription}
+          geoGoals={geoGoals} setGeoGoals={setGeoGoals}
+          monitoredDomains={monitoredDomains} setMonitoredDomains={setMonitoredDomains}
           searchTerms={searchTerms} setSearchTerms={setSearchTerms}
+          monitoringPeriodDays={monitoringPeriodDays} setMonitoringPeriodDays={setMonitoringPeriodDays}
           sitemapUrl={sitemapUrl} setSitemapUrl={setSitemapUrl}
           maxPages={maxPages} setMaxPages={setMaxPages}
           keys={keys} updateKey={updateKey}
           credFileRef={credFileRef} importCreds={importCreds} credMsg={credMsg}
+          orgId={orgId} orgName={orgName} orgSecret={orgSecret}
+          onOrgCreated={handleOrgCreated} onOrgConnected={handleOrgConnected}
+          onOrgSync={handleOrgSync} onOrgPull={handleOrgPull} onOrgDisconnect={handleOrgDisconnect}
         />
       )}
 
@@ -2092,7 +2748,7 @@ export default function BrandIntelligence() {
               {/* Brand + domain chip */}
               <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accent/8 text-accent border border-accent/20 max-w-[260px] truncate">
                 {brandName}
-                {domain && <span className="text-accent/50 font-normal text-2xs shrink-0">{'· ' + domain}</span>}
+                {monitoredDomains[0] && <span className="text-accent/50 font-normal text-2xs shrink-0">{'· ' + monitoredDomains[0]}</span>}
               </span>
 
               <div className="ml-auto flex items-center gap-2">
@@ -2119,7 +2775,7 @@ export default function BrandIntelligence() {
 
                 {/* Settings gear */}
                 <button
-                  onClick={() => setSettingsOpen(true)}
+                  onClick={() => navigateTo('config')}
                   title="Brand configuration &amp; API keys"
                   className="p-2 rounded-lg border border-edge text-ink-2 hover:text-accent hover:border-accent/40 transition-colors">
                   <Settings size={14}/>
@@ -2180,17 +2836,17 @@ export default function BrandIntelligence() {
             {dataOpen && (
               <>
                 <div style={{display:collectTab==='mentions'?'block':'none'}}>
-                  <CollectMentions brandName={brandName} domain={domain} keys={keys} mentionsData={mentionsData}
+                  <CollectMentions brandName={brandName} monitoredDomains={monitoredDomains} searchTerms={searchTerms} keys={keys} mentionsData={mentionsData}
                     mentionsLoading={mentionsLoading} mentionsError={mentionsError} fetchMentions={fetchMentions} updateKey={updateKey}/>
                 </div>
                 <div style={{display:collectTab==='geo'    ?'block':'none'}}>
-                  <CollectGeo domain={domain} sitemapUrl={sitemapUrl} maxPages={maxPages} keys={keys} geoData={geoData} onGeoResult={onGeoResult}/>
+                  <CollectGeo domain={monitoredDomains[0] || ''} sitemapUrl={sitemapUrl} maxPages={maxPages} keys={keys} geoData={geoData} onGeoResult={onGeoResult} orgId={orgId}/>
                 </div>
                 <div style={{display:collectTab==='probes' ?'block':'none'}}>
-                  <CollectProbes brandName={brandName} domain={domain} searchTerms={searchTerms} keys={keys} probesData={probesData} onProbesResult={onProbesResult}/>
+                  <CollectProbes brandName={brandName} domain={monitoredDomains[0] || ''} searchTerms={searchTerms} keys={keys} probesData={probesData} onProbesResult={onProbesResult} orgId={orgId}/>
                 </div>
                 <div style={{display:collectTab==='serp'   ?'block':'none'}}>
-                  <SerpResults brandName={brandName.trim()} searchTerms={searchTerms} keys={keys} cachedData={serpData} onResult={onSerpResult}/>
+                  <SerpResults brandName={brandName.trim()} searchTerms={searchTerms} keys={keys} cachedData={serpData} onResult={onSerpResult} orgId={orgId}/>
                 </div>
                 <div style={{display:collectTab==='playbook'?'block':'none'}}>
                   <Playbook geoData={geoData} brandName={brandName.trim()}/>
@@ -2203,18 +2859,20 @@ export default function BrandIntelligence() {
               <>
                 <div style={{display:analyzeTab==='darkfunnel'?'block':'none'}}>
                   <AnalyzeDarkFunnel mentionsData={mentionsData} pageFilter={pageFilter} hasConfig={hasConfig}
-                    onCollect={() => goCollect('mentions')}/>
+                    onCollect={() => goCollect('mentions')}
+                    brandName={brandName} searchTerms={searchTerms} monitoredDomains={monitoredDomains}/>
                 </div>
                 <div style={{display:analyzeTab==='sentiment' ?'block':'none'}}>
                   <AnalyzeSentiment mentionsData={mentionsData} hasConfig={hasConfig}
-                    onCollect={() => goCollect('mentions')}/>
+                    onCollect={() => goCollect('mentions')}
+                    brandName={brandName} searchTerms={searchTerms} monitoredDomains={monitoredDomains}/>
                 </div>
                 <div style={{display:analyzeTab==='grounding' ?'block':'none'}}>
                   <AnalyzeGrounding probesData={probesData} serpData={serpData} pageFilter={pageFilter} hasConfig={hasConfig}
                     onCollect={() => goCollect('probes')}/>
                 </div>
                 <div style={{display:analyzeTab==='citations' ?'block':'none'}}>
-                  <AnalyzeCitations probesData={probesData} serpData={serpData} domain={domain} pageFilter={pageFilter} hasConfig={hasConfig}
+                  <AnalyzeCitations probesData={probesData} serpData={serpData} domain={monitoredDomains[0] || ''} pageFilter={pageFilter} hasConfig={hasConfig}
                     onCollect={() => goCollect('probes')}/>
                 </div>
                 <div style={{display:analyzeTab==='pages'     ?'block':'none'}}>

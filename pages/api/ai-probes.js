@@ -3,6 +3,8 @@
  * Accepts AI engine keys from request body.
  */
 
+import { getServerClient } from '../../lib/supabase-server'
+
 // ─── Prompt builders ───────────────────────────────────────────────────────
 
 function buildPrompts(brandName, domain, searchTerms) {
@@ -250,7 +252,7 @@ const ENGINE_LABELS = {
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
-  const { brandName, domain, searchTerms = [], keys = {} } = req.body || {}
+  const { brandName, domain, searchTerms = [], keys = {}, orgId = null } = req.body || {}
 
   if (!brandName) return res.status(400).json({ error: 'brandName is required' })
 
@@ -296,6 +298,29 @@ export default async function handler(req, res) {
       })
     )
   )
+
+  if (orgId) {
+    try {
+      const db = getServerClient()
+      if (db) {
+        const cited        = results.filter(r => r.brandMentioned).length
+        const total        = results.length
+        const citationRate = total > 0 ? Math.round((cited / total) * 10000) / 100 : 0
+        const runDate      = new Date().toISOString().slice(0, 10)
+
+        // Append run to time-series table — upserts if already ran today
+        await db.from('brand_probe_runs').upsert({
+          org_id:        orgId,
+          run_date:      runDate,
+          results:       results,
+          cited_count:   cited,
+          total_count:   total,
+          citation_rate: citationRate,
+          brand_name:    brandName,
+        }, { onConflict: 'org_id,run_date' })
+      }
+    } catch (_) {}
+  }
 
   return res.status(200).json({
     results,

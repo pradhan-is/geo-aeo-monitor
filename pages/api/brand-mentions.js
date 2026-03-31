@@ -1,10 +1,19 @@
 /**
- * Brand Monitor API — stateless, no DB, no auth.
- * Accepts POST { brandName, domain, searchTerms, keys }
- * Fetches from free engines (Reddit, HN, GDELT) always.
+ * Brand Monitor API
+ * Accepts POST { brandName, brandDescription, geoGoals, monitoredDomains, searchTerms,
+ *                keys, monitoringPeriodDays, configId? }
+ * Fetches from free engines (Reddit, HN, GDELT) always — for brandName + all searchTerms.
  * Fetches from paid engines if API keys are provided.
- * Returns { mentions, analytics, errors, syncedAt }
+ * Each result carries matched_domain: string|null when its URL references a monitored domain.
+ * Returns { mentions, analytics, errors, syncedAt, syncId? }
+ *
+ * When configId is provided and Supabase is configured, results are persisted:
+ *   - Mentions are upserted into brand_mentions (deduplicated by config_id + url)
+ *   - A brand_syncs record is created with analytics + mention count
  */
+
+import { getServerClient } from '../../lib/supabase-server'
+import { expiresAt }       from '../../lib/cache-ttl'
 
 function detectSentiment(text, brandName) {
   const lower = text.toLowerCase()
@@ -19,6 +28,16 @@ function detectSentiment(text, brandName) {
   return pos > neg ? 'positive' : neg > pos ? 'negative' : 'neutral'
 }
 
+function normaliseDomain(d) {
+  return (d || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').trim()
+}
+
+function findMatchedDomain(url, snippet, domains) {
+  if (!domains.length) return null
+  const haystack = ((url || '') + ' ' + (snippet || '')).toLowerCase()
+  return domains.find(d => d && haystack.includes(d)) || null
+}
+
 function channelFor(key) {
   const map = {
     newsapi:'news', currentsapi:'news', thenewsapi:'news', gdelt:'news', google_news:'news',
@@ -29,47 +48,83 @@ function channelFor(key) {
   return map[key] || 'web'
 }
 
-async function fetchReddit(brandName, subreddit) {
-  const q = encodeURIComponent(brandName)
+function mentionContains(title, body, query) {
+  const haystack = ((title || '') + ' ' + (body || '')).toLowerCase()
+  return haystack.includes(query.toLowerCase())
+}
+
+async function fetchReddit(query, subreddit) {
+  // Use exact-phrase quoting so Reddit matches the literal brand/keyword string
+  const q = encodeURIComponent('"' + query + '"')
   const sub = subreddit ? `/r/${subreddit}` : ''
-  const url = `https://www.reddit.com${sub}/search.json?q=${q}&sort=new&limit=25&restrict_sr=${subreddit ? 'true' : 'false'}`
+  const url = `https://www.reddit.com${sub}/search.json?q=${q}&sort=relevance&limit=25&restrict_sr=${subreddit ? 'true' : 'false'}&type=link,self`
   const res = await fetch(url, { headers: { 'User-Agent': 'BrandMonitor/1.0' } })
   if (!res.ok) throw new Error(`Reddit ${res.status}`)
   const data = await res.json()
-  return (data.data?.children || []).map(c => ({
-    connector_key: 'reddit',
-    source_name: `r/${c.data.subreddit}`,
-    channel: 'social',
-    title: c.data.title || '',
-    url: `https://www.reddit.com${c.data.permalink}`,
-    snippet: (c.data.selftext || '').slice(0, 300),
-    author: `u/${c.data.author}`,
-    published_at: Math.floor(c.data.created_utc),
-    reach: c.data.ups,
-  }))
+  return (data.data?.children || [])
+    .map(c => ({
+      connector_key: 'reddit',
+      source_name: `r/${c.data.subreddit}`,
+      channel: 'social',
+      title: c.data.title || '',
+      url: `https://www.reddit.com${c.data.permalink}`,
+      snippet: (c.data.selftext || '').slice(0, 300),
+      author: `u/${c.data.author}`,
+      published_at: Math.floor(c.data.created_utc),
+      reach: c.data.ups,
+      matched_query: query,
+    }))
+    // Only keep posts where the query appears in title or body
+    .filter(r => mentionContains(r.title, r.snippet, query))
 }
 
-async function fetchHackerNews(brandName) {
-  const q = encodeURIComponent(brandName)
-  const url = `https://hn.algolia.com/api/v1/search_by_date?query=${q}&tags=(story,comment)&hitsPerPage=20`
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`HackerNews ${res.status}`)
-  const data = await res.json()
-  return (data.hits || []).map(h => ({
-    connector_key: 'hackernews',
-    source_name: 'Hacker News',
-    channel: 'forum',
-    title: h.title || (h.comment_text || '').slice(0, 80),
-    url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
-    snippet: (h.comment_text || '').slice(0, 300),
-    author: h.author || '',
-    published_at: h.created_at_i || Math.floor(Date.now() / 1000),
-    reach: h.points,
-  }))
+async function fetchHackerNews(query) {
+  // Use relevance-ranked search (not date-first) and require exact phrase match
+  const q = encodeURIComponent('"' + query + '"')
+  // Search stories and comments separately — story titles are separate from comment text
+  const [storiesRes, commentsRes] = await Promise.all([
+    fetch(`https://hn.algolia.com/api/v1/search?query=${q}&tags=story&hitsPerPage=15`),
+    fetch(`https://hn.algolia.com/api/v1/search?query=${q}&tags=comment&hitsPerPage=10`),
+  ])
+  if (!storiesRes.ok) throw new Error(`HackerNews stories ${storiesRes.status}`)
+  if (!commentsRes.ok) throw new Error(`HackerNews comments ${commentsRes.status}`)
+  const [storiesData, commentsData] = await Promise.all([storiesRes.json(), commentsRes.json()])
+
+  const stories = (storiesData.hits || [])
+    .filter(h => mentionContains(h.title, h.story_text, query))
+    .map(h => ({
+      connector_key: 'hackernews',
+      source_name: 'Hacker News',
+      channel: 'forum',
+      title: h.title || '',
+      url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+      snippet: (h.story_text || '').slice(0, 300),
+      author: h.author || '',
+      published_at: h.created_at_i || Math.floor(Date.now() / 1000),
+      reach: h.points,
+      matched_query: query,
+    }))
+
+  const comments = (commentsData.hits || [])
+    .filter(h => mentionContains(h.story_title, h.comment_text, query))
+    .map(h => ({
+      connector_key: 'hackernews',
+      source_name: 'Hacker News',
+      channel: 'forum',
+      title: h.story_title || (h.comment_text || '').slice(0, 80),
+      url: `https://news.ycombinator.com/item?id=${h.objectID}`,
+      snippet: (h.comment_text || '').slice(0, 300),
+      author: h.author || '',
+      published_at: h.created_at_i || Math.floor(Date.now() / 1000),
+      reach: h.points,
+      matched_query: query,
+    }))
+
+  return [...stories, ...comments]
 }
 
-async function fetchGDELT(brandName) {
-  const q = encodeURIComponent(`"${brandName}"`)
+async function fetchGDELT(query) {
+  const q = encodeURIComponent(`"${query}"`)
   const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=artlist&maxrecords=20&format=json&sort=DateDesc`
   const res = await fetch(url)
   if (!res.ok) throw new Error(`GDELT ${res.status}`)
@@ -86,11 +141,12 @@ async function fetchGDELT(brandName) {
       ? Math.floor(new Date(a.seendate.replace(/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/, '$1-$2-$3T$4:$5:$6')).getTime() / 1000)
       : Math.floor(Date.now() / 1000),
     reach: null,
+    matched_query: query,
   }))
 }
 
-async function fetchNewsAPI(apiKey, brandName) {
-  const q = encodeURIComponent(`"${brandName}"`)
+async function fetchNewsAPI(apiKey, query) {
+  const q = encodeURIComponent(`"${query}"`)
   const url = `https://newsapi.org/v2/everything?q=${q}&sortBy=publishedAt&pageSize=20&apiKey=${apiKey}`
   const res = await fetch(url)
   if (!res.ok) throw new Error(`NewsAPI ${res.status}: ${(await res.text()).slice(0, 120)}`)
@@ -105,11 +161,12 @@ async function fetchNewsAPI(apiKey, brandName) {
     author: a.author || '',
     published_at: a.publishedAt ? Math.floor(new Date(a.publishedAt).getTime() / 1000) : Math.floor(Date.now() / 1000),
     reach: null,
+    matched_query: query,
   }))
 }
 
-async function fetchCurrentsAPI(apiKey, brandName) {
-  const q = encodeURIComponent(brandName)
+async function fetchCurrentsAPI(apiKey, query) {
+  const q = encodeURIComponent(query)
   const url = `https://api.currentsapi.services/v1/search?keywords=${q}&language=en&apiKey=${apiKey}`
   const res = await fetch(url)
   if (!res.ok) throw new Error(`CurrentsAPI ${res.status}: ${(await res.text()).slice(0, 120)}`)
@@ -124,11 +181,12 @@ async function fetchCurrentsAPI(apiKey, brandName) {
     author: Array.isArray(a.author) ? a.author.join(', ') : (a.author || ''),
     published_at: a.published ? Math.floor(new Date(a.published).getTime() / 1000) : Math.floor(Date.now() / 1000),
     reach: null,
+    matched_query: query,
   }))
 }
 
-async function fetchTheNewsAPI(apiKey, brandName) {
-  const q = encodeURIComponent(brandName)
+async function fetchTheNewsAPI(apiKey, query) {
+  const q = encodeURIComponent(query)
   const url = `https://api.thenewsapi.com/v1/news/all?search=${q}&language=en&api_token=${apiKey}&limit=20`
   const res = await fetch(url)
   if (!res.ok) throw new Error(`TheNewsAPI ${res.status}: ${(await res.text()).slice(0, 120)}`)
@@ -143,6 +201,7 @@ async function fetchTheNewsAPI(apiKey, brandName) {
     author: '',
     published_at: a.published_at ? Math.floor(new Date(a.published_at).getTime() / 1000) : Math.floor(Date.now() / 1000),
     reach: null,
+    matched_query: query,
   }))
 }
 
@@ -165,6 +224,7 @@ async function fetchBrand24(apiKey, brandName) {
       author: m.author || '',
       published_at: m.added ? Math.floor(new Date(m.added).getTime() / 1000) : Math.floor(Date.now() / 1000),
       reach: m.reach || null,
+      matched_query: brandName,
     }))
 }
 
@@ -191,6 +251,7 @@ async function fetchMention(token, accountId, brandName) {
     author: m.author_name || '',
     published_at: m.published_at ? Math.floor(new Date(m.published_at).getTime() / 1000) : Math.floor(Date.now() / 1000),
     reach: m.reach || null,
+    matched_query: brandName,
   }))
 }
 
@@ -211,6 +272,7 @@ async function fetchBrandwatch(token, projectId, brandName) {
     author: m.author || '',
     published_at: m.date ? Math.floor(new Date(m.date).getTime() / 1000) : Math.floor(Date.now() / 1000),
     reach: m.reach || null,
+    matched_query: brandName,
   }))
 }
 
@@ -232,6 +294,7 @@ async function fetchMeltwater(apiKey, brandName) {
     author: m.author_name || '',
     published_at: m.publish_date ? Math.floor(new Date(m.publish_date).getTime() / 1000) : Math.floor(Date.now() / 1000),
     reach: m.reach || null,
+    matched_query: brandName,
   }))
 }
 
@@ -251,6 +314,7 @@ async function fetchCision(token, brandName) {
     author: m.author || '',
     published_at: m.publishDate ? Math.floor(new Date(m.publishDate).getTime() / 1000) : Math.floor(Date.now() / 1000),
     reach: m.reach || null,
+    matched_query: brandName,
   }))
 }
 
@@ -266,10 +330,10 @@ function parseRelativeDate(dateStr) {
   return Math.floor((now - n * (ms[m[2]] || 0)) / 1000)
 }
 
-async function fetchGoogleNews(apiKey, brandName, domain) {
-  const queries = [brandName]
-  // If domain provided, also search for articles referencing the brand site
-  if (domain) queries.push('"' + domain + '"')
+async function fetchGoogleNews(apiKey, query, domains) {
+  const queries = [query]
+  // Also search for each monitored domain to find coverage
+  domains.forEach(d => { if (d) queries.push('"' + d + '"') })
 
   const seen = new Set()
   const results = []
@@ -288,7 +352,6 @@ async function fetchGoogleNews(apiKey, brandName, domain) {
     if (!res.ok) throw new Error('SearchAPI Google News ' + res.status + ': ' + (await res.text()).slice(0, 120))
     const data = await res.json()
 
-    // SearchAPI Google News returns organic_results or news_results
     const articles = data.organic_results || data.news_results || []
     for (const a of articles) {
       const link = a.link || a.url || ''
@@ -304,87 +367,113 @@ async function fetchGoogleNews(apiKey, brandName, domain) {
         author:        '',
         published_at:  parseRelativeDate(a.date || a.published_date || ''),
         reach:         null,
-        // flag articles found via the domain URL query
-        via_domain_url: q !== brandName,
+        matched_query: q,
       })
     }
   }
   return results
 }
 
-function buildAnalytics(mentions) {
+function buildAnalytics(mentions, periodDays) {
   const chMap = {}
   const sentMap = {}
   const srcMap = {}
   const dayMap = {}
-
-  const now = Date.now()
-  const thirtyDaysAgo = Math.floor((now - 30 * 24 * 60 * 60 * 1000) / 1000)
+  const queryMap = {}
+  const domainMap = {}
 
   mentions.forEach(m => {
     chMap[m.channel] = (chMap[m.channel] || 0) + 1
     sentMap[m.sentiment] = (sentMap[m.sentiment] || 0) + 1
     srcMap[m.source_name] = (srcMap[m.source_name] || 0) + 1
-    if (m.published_at >= thirtyDaysAgo) {
-      const day = new Date(m.published_at * 1000).toISOString().slice(0, 10)
-      dayMap[day] = (dayMap[day] || 0) + 1
-    }
+    if (m.matched_query) queryMap[m.matched_query] = (queryMap[m.matched_query] || 0) + 1
+    if (m.matched_domain) domainMap[m.matched_domain] = (domainMap[m.matched_domain] || 0) + 1
+    const day = new Date(m.published_at * 1000).toISOString().slice(0, 10)
+    dayMap[day] = (dayMap[day] || 0) + 1
   })
 
-  // Fill 30-day trend with all days
+  const now = Date.now()
   const trend = []
-  for (let i = 29; i >= 0; i--) {
+  for (let i = periodDays - 1; i >= 0; i--) {
     const d = new Date(now - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
     trend.push({ day: d, n: dayMap[d] || 0 })
   }
 
   return {
-    channels: Object.entries(chMap).sort((a, b) => b[1] - a[1]).map(([channel, n]) => ({ channel, n })),
+    channels:   Object.entries(chMap).sort((a, b) => b[1] - a[1]).map(([channel, n]) => ({ channel, n })),
     sentiments: Object.entries(sentMap).map(([sentiment, n]) => ({ sentiment, n })),
     trend,
     topSources: Object.entries(srcMap).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([source_name, n]) => ({ source_name, n })),
+    byQuery:    Object.entries(queryMap).sort((a, b) => b[1] - a[1]).map(([query, n]) => ({ query, n })),
+    byDomain:   Object.entries(domainMap).sort((a, b) => b[1] - a[1]).map(([domain, n]) => ({ domain, n })),
   }
 }
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
-  const { brandName, domain = '', searchTerms = [], keys = {} } = req.body || {}
+  const {
+    brandName,
+    monitoredDomains = [],
+    domain = '',
+    searchTerms = [],
+    keys = {},
+    monitoringPeriodDays = 90,
+    configId = null,
+    orgId    = null,
+  } = req.body || {}
   if (!brandName?.trim()) return res.status(400).json({ error: 'brandName is required' })
+  const periodDays = Math.min(Math.max(parseInt(monitoringPeriodDays, 10) || 90, 30), 90)
+
+  // Build normalised domain list (support both new monitoredDomains[] and legacy single domain)
+  const allDomains = [...new Set([
+    ...(Array.isArray(monitoredDomains) ? monitoredDomains : []),
+    ...(domain ? [domain] : []),
+  ].map(normaliseDomain).filter(Boolean))]
+
+  // All queries: brandName first, then each searchTerm — cap at 5 to avoid rate-limiting
+  const allQueries = [...new Set([brandName.trim(), ...searchTerms.map(t => t.trim())].filter(Boolean))].slice(0, 5)
 
   const errors = []
   const raw = []
   const add = arr => r => arr.push(...r)
   const err = engine => e => errors.push({ engine, error: String(e) })
 
-  const freeJobs = [
-    fetchReddit(brandName, keys.reddit_subreddit).then(add(raw)).catch(err('reddit')),
-    fetchHackerNews(brandName).then(add(raw)).catch(err('hackernews')),
-    fetchGDELT(brandName).then(add(raw)).catch(err('gdelt')),
-  ]
+  // Free sources — run for every query
+  const freeJobs = allQueries.flatMap(q => [
+    fetchReddit(q, keys.reddit_subreddit).then(add(raw)).catch(err('reddit:' + q)),
+    fetchHackerNews(q).then(add(raw)).catch(err('hackernews:' + q)),
+    fetchGDELT(q).then(add(raw)).catch(err('gdelt:' + q)),
+  ])
 
+  // Paid sources — run for brandName only (they have their own internal matching)
   const paidJobs = []
-  if (keys.searchapi)     paidJobs.push(fetchGoogleNews(keys.searchapi, brandName, domain).then(add(raw)).catch(err('google_news')))
-  if (keys.newsapi)       paidJobs.push(fetchNewsAPI(keys.newsapi, brandName).then(add(raw)).catch(err('newsapi')))
-  if (keys.currentsapi)   paidJobs.push(fetchCurrentsAPI(keys.currentsapi, brandName).then(add(raw)).catch(err('currentsapi')))
-  if (keys.thenewsapi)    paidJobs.push(fetchTheNewsAPI(keys.thenewsapi, brandName).then(add(raw)).catch(err('thenewsapi')))
-  if (keys.brand24)       paidJobs.push(fetchBrand24(keys.brand24, brandName).then(add(raw)).catch(err('brand24')))
+  if (keys.searchapi)     paidJobs.push(fetchGoogleNews(keys.searchapi, brandName.trim(), allDomains).then(add(raw)).catch(err('google_news')))
+  if (keys.newsapi)       paidJobs.push(fetchNewsAPI(keys.newsapi, brandName.trim()).then(add(raw)).catch(err('newsapi')))
+  if (keys.currentsapi)   paidJobs.push(fetchCurrentsAPI(keys.currentsapi, brandName.trim()).then(add(raw)).catch(err('currentsapi')))
+  if (keys.thenewsapi)    paidJobs.push(fetchTheNewsAPI(keys.thenewsapi, brandName.trim()).then(add(raw)).catch(err('thenewsapi')))
+  if (keys.brand24)       paidJobs.push(fetchBrand24(keys.brand24, brandName.trim()).then(add(raw)).catch(err('brand24')))
   if (keys.mention_token && keys.mention_account_id)
-    paidJobs.push(fetchMention(keys.mention_token, keys.mention_account_id, brandName).then(add(raw)).catch(err('mention')))
+    paidJobs.push(fetchMention(keys.mention_token, keys.mention_account_id, brandName.trim()).then(add(raw)).catch(err('mention')))
   if (keys.brandwatch_token && keys.brandwatch_project_id)
-    paidJobs.push(fetchBrandwatch(keys.brandwatch_token, keys.brandwatch_project_id, brandName).then(add(raw)).catch(err('brandwatch')))
-  if (keys.meltwater)     paidJobs.push(fetchMeltwater(keys.meltwater, brandName).then(add(raw)).catch(err('meltwater')))
-  if (keys.cision)        paidJobs.push(fetchCision(keys.cision, brandName).then(add(raw)).catch(err('cision')))
+    paidJobs.push(fetchBrandwatch(keys.brandwatch_token, keys.brandwatch_project_id, brandName.trim()).then(add(raw)).catch(err('brandwatch')))
+  if (keys.meltwater)     paidJobs.push(fetchMeltwater(keys.meltwater, brandName.trim()).then(add(raw)).catch(err('meltwater')))
+  if (keys.cision)        paidJobs.push(fetchCision(keys.cision, brandName.trim()).then(add(raw)).catch(err('cision')))
 
   await Promise.all([...freeJobs, ...paidJobs])
 
-  // Deduplicate by URL
+  // Cutoff timestamp — drop anything older than the monitoring period
+  const cutoffTs = Math.floor((Date.now() - periodDays * 24 * 60 * 60 * 1000) / 1000)
+
+  // Deduplicate by URL, annotate matched_domain
   const seen = new Set()
   const deduped = []
   let id = 0
   for (const r of raw) {
     if (!r.url || seen.has(r.url)) continue
     seen.add(r.url)
+    const ts = r.published_at || Math.floor(Date.now() / 1000)
+    if (ts < cutoffTs) continue  // outside monitoring window
     const text = `${r.title || ''} ${r.snippet || ''}`
     deduped.push({
       id: String(++id),
@@ -396,18 +485,114 @@ export default async function handler(req, res) {
       snippet: (r.snippet || '').slice(0, 1000),
       author: r.author || '',
       sentiment: detectSentiment(text, brandName),
-      published_at: r.published_at || Math.floor(Date.now() / 1000),
+      published_at: ts,
       reach: r.reach ?? null,
-      via_domain_url: r.via_domain_url || false,
+      matched_query: r.matched_query || brandName,
+      matched_domain: findMatchedDomain(r.url, r.snippet, allDomains),
     })
   }
 
   deduped.sort((a, b) => b.published_at - a.published_at)
 
+  const analytics  = buildAnalytics(deduped, periodDays)
+  const syncedAt   = new Date().toISOString()
+  let   syncId     = null
+
+  // ── Persist to Supabase (fire-and-forget) ───────────────────────────────────
+  const db = getServerClient()
+
+  // Org-based path: upsert mentions directly by (org_id, url)
+  if (orgId && db && deduped.length > 0) {
+    try {
+      const rows = deduped.map(function(m) {
+        return {
+          org_id:         orgId,
+          connector_key:  m.connector_key,
+          source_name:    m.source_name,
+          channel:        m.channel,
+          title:          m.title,
+          url:            m.url,
+          snippet:        m.snippet,
+          author:         m.author,
+          sentiment:      m.sentiment,
+          published_at:   m.published_at,
+          reach:          m.reach,
+          matched_query:  m.matched_query,
+          matched_domain: m.matched_domain,
+        }
+      })
+      for (let i = 0; i < rows.length; i += 200) {
+        await db
+          .from('brand_mentions')
+          .upsert(rows.slice(i, i + 200), { onConflict: 'org_id,url', ignoreDuplicates: false })
+      }
+    } catch (_) {}
+  }
+
+  // Config-based path (legacy): create sync record + upsert mentions by (config_id, url)
+  if (configId && db) {
+    try {
+      const { data: syncRow, error: syncErr } = await db
+        .from('brand_syncs')
+        .insert({
+          config_id:     configId,
+          period_days:   periodDays,
+          mention_count: deduped.length,
+          analytics,
+          errors,
+        })
+        .select('id')
+        .single()
+
+      if (!syncErr && syncRow) {
+        syncId = syncRow.id
+        if (deduped.length > 0) {
+          const rows = deduped.map(function(m) {
+            return {
+              config_id:      configId,
+              sync_id:        syncId,
+              connector_key:  m.connector_key,
+              source_name:    m.source_name,
+              channel:        m.channel,
+              title:          m.title,
+              url:            m.url,
+              snippet:        m.snippet,
+              author:         m.author,
+              sentiment:      m.sentiment,
+              published_at:   m.published_at,
+              reach:          m.reach,
+              matched_query:  m.matched_query,
+              matched_domain: m.matched_domain,
+            }
+          })
+          for (let i = 0; i < rows.length; i += 200) {
+            await db
+              .from('brand_mentions')
+              .upsert(rows.slice(i, i + 200), { onConflict: 'config_id,url', ignoreDuplicates: false })
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  // Update brand_cache summary for TTL-based loading
+  if (orgId && db) {
+    try {
+      await db.from('brand_cache').upsert({
+        org_id: orgId, result_type: 'mentions', cache_key: 'default',
+        payload: { mentions: deduped, analytics, periodDays, errors, syncedAt },
+        fetched_at: new Date().toISOString(),
+        expires_at: expiresAt('mentions').toISOString(),
+      }, { onConflict: 'org_id,result_type,cache_key' })
+    } catch (_) {}
+  }
+
   return res.status(200).json({
     mentions: deduped,
-    analytics: buildAnalytics(deduped),
+    analytics,
+    periodDays,
     errors,
-    syncedAt: new Date().toISOString(),
+    syncedAt,
+    syncId,
   })
 }

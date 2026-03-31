@@ -3,6 +3,8 @@
  * Accepts firecrawlKey from request body.
  */
 
+import { getServerClient } from '../../lib/supabase-server'
+
 // ─── GEO Scoring Engine ────────────────────────────────────────────────────
 
 function scorePageContent(url, title, description, markdown, brandDomain) {
@@ -235,6 +237,7 @@ export default async function handler(req, res) {
     maxPages           = 50,
     sitemapUrlOverride = '',
     keys               = {},
+    orgId              = null,
   } = req.body || {}
 
   const firecrawlKey = keys?.firecrawl || ''
@@ -426,6 +429,31 @@ export default async function handler(req, res) {
   const optimized = results.filter(r => r.category === 'optimized').slice(0, 100)
   const needsWork  = results.filter(r => r.category === 'needs-work').sort((a, b) => a.geoScore - b.geoScore).slice(0, 100)
   const total      = results.length
+
+  // Fire-and-forget incremental save — never blocks the response
+  if (orgId && results.length > 0) {
+    try {
+      const db = getServerClient()
+      if (db) {
+        // Upsert each page by (org_id, url) — re-auditing updates the score in-place
+        const pageRows = results.map(r => ({
+          org_id:          orgId,
+          url:             r.url,
+          title:           r.title,
+          geo_score:       r.geoScore,
+          signals:         r.signals,
+          strengths:       r.strengths,
+          weaknesses:      r.weaknesses,
+          category:        r.category,
+          word_count:      r.wordCount,
+          content_preview: r.contentPreview,
+          audited_at:      new Date().toISOString(),
+        }))
+        await db.from('brand_geo_pages')
+          .upsert(pageRows, { onConflict: 'org_id,url' })
+      }
+    } catch (_) {}
+  }
 
   return res.status(200).json({
     domain,

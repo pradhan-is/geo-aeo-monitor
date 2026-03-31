@@ -46,7 +46,7 @@ function SentimentPill({ sentiment }) {
   return <span style={{ fontSize: 11, fontWeight: 600, padding: '3px 8px', borderRadius: 20, background: c.bg, color: c.color }}>{c.label}</span>
 }
 
-export default function AiProbes({ brandName, domain, searchTerms, keys, cachedData, onResult }) {
+export default function AiProbes({ brandName, domain, searchTerms, keys, cachedData, onResult, orgId }) {
   const configuredEngines = Object.entries(ENGINE_META).filter(([key]) => keys?.[key]?.trim()).map(([key]) => key)
   const [running, setRunning] = useState(false)
   const [probes,  setProbes]  = useState(cachedData?.results || [])
@@ -60,7 +60,7 @@ export default function AiProbes({ brandName, domain, searchTerms, keys, cachedD
       const res  = await fetch('/api/ai-probes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ brandName, domain, searchTerms, keys }),
+        body: JSON.stringify({ brandName, domain, searchTerms, keys, orgId: orgId || null }),
       })
       const data = await res.json()
       if (data.error) { setError(data.error); return }

@@ -396,7 +396,7 @@ function GeoStartPrompt({ domain, sitemapUrl, maxPages, hasKey, onRun }) {
 
 // ─── Main Component ────────────────────────────────────────────────────────
 
-export default function GeoAnalysis({ domain, sitemapUrl, maxPages = 25, keys, cachedData, onResult }) {
+export default function GeoAnalysis({ domain, sitemapUrl, maxPages = 25, keys, cachedData, onResult, orgId }) {
   const hasKey = Boolean(keys?.firecrawl?.trim())
   const [state,       setState]       = useState(cachedData ? 'done' : 'idle')
   const [geoData,     setGeoData]     = useState(cachedData || null)
@@ -411,7 +411,7 @@ export default function GeoAnalysis({ domain, sitemapUrl, maxPages = 25, keys, c
       const res  = await fetch('/api/geo-analysis', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ domain, maxPages, sitemapUrlOverride: sitemapUrl || '', keys }),
+        body: JSON.stringify({ domain, maxPages, sitemapUrlOverride: sitemapUrl || '', keys, orgId: orgId || null }),
       })
       const data = await res.json()
       if (data.debug) setDebugInfo(data.debug)

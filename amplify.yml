@@ -1,4 +1,14 @@
 version: 1
+# ─────────────────────────────────────────────────────────────────────────────
+# Required environment variables — set in Amplify Console:
+#   App settings → Environment variables
+#
+#   NEXT_PUBLIC_SUPABASE_URL              Supabase project URL
+#   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY  Supabase Publishable key (browser-safe)
+#   SUPABASE_SECRET_KEY                   Supabase Secret key (server-only)
+#
+# All three are found in Supabase Dashboard → Project Settings → API.
+# ─────────────────────────────────────────────────────────────────────────────
 frontend:
   phases:
     preBuild:

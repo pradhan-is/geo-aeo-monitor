@@ -5,10 +5,12 @@
  * related questions, related searches, and raw response for the JSON viewer.
  */
 
+import { getServerClient } from '../../lib/supabase-server'
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
-  const { searchTerms = [], keys = {} } = req.body || {}
+  const { searchTerms = [], keys = {}, orgId = null } = req.body || {}
   const apiKey = keys?.searchapi || ''
 
   if (!apiKey) {
@@ -141,11 +143,40 @@ export default async function handler(req, res) {
     })
   )
 
-  return res.status(200).json({
+  const responsePayload = {
     terms:      terms.filter(t => !t.error),
     errors:     terms.filter(t => t.error),
     results:    organic,       // kept for backward-compat CSV export
     searchTerms,
     fetchedAt:  new Date().toISOString(),
-  })
+  }
+
+  if (orgId) {
+    try {
+      const db = getServerClient()
+      if (db) {
+        const runDate      = new Date().toISOString().slice(0, 10)
+        const mentionCount = organic.length
+        const aiOvCount    = responsePayload.terms.filter(t => t.aiOverview).length
+
+        // Strip _raw from each term before storing — keeps row sizes manageable
+        const termsForDb = responsePayload.terms.map(t => {
+          const { _raw, ...rest } = t
+          return rest
+        })
+
+        // Append run to time-series table — upserts if already ran today
+        await db.from('brand_serp_runs').upsert({
+          org_id:            orgId,
+          run_date:          runDate,
+          terms:             termsForDb,
+          mention_count:     mentionCount,
+          ai_overview_count: aiOvCount,
+          search_terms:      searchTerms,
+        }, { onConflict: 'org_id,run_date' })
+      }
+    } catch (_) {}
+  }
+
+  return res.status(200).json(responsePayload)
 }

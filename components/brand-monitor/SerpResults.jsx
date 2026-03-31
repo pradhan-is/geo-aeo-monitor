@@ -364,7 +364,7 @@ function TermBlock({ term, view }) {
   )
 }
 
-export default function SerpResults({ brandName, searchTerms, keys, cachedData, onResult }) {
+export default function SerpResults({ brandName, searchTerms, keys, cachedData, onResult, orgId }) {
   const hasKey   = Boolean(keys?.searchapi?.trim())
   const hasTerms = searchTerms?.length > 0
 
@@ -383,7 +383,7 @@ export default function SerpResults({ brandName, searchTerms, keys, cachedData, 
       const res  = await fetch('/api/serp-results', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ searchTerms, keys }),
+        body: JSON.stringify({ searchTerms, keys, orgId: orgId || null }),
       })
       const data = await res.json()
       if (data.error) { setFetchError(data.error); return }
