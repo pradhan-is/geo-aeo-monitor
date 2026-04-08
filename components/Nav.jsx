@@ -222,7 +222,7 @@ const Nav = () => {
             ))}
             <a
               className="text-sm text-accent hover:text-accent-dark transition-colors"
-              href="https://www.linkedin.com/in/pradhan-is"
+              href="https://www.linkedin.com/in/abccorp"
               target="_blank"
               rel="noreferrer noopener"
             >
@@ -276,7 +276,7 @@ const Nav = () => {
             ))}
             <a
               className="text-sm text-accent"
-              href="https://www.linkedin.com/in/pradhan-is"
+              href="https://www.linkedin.com/in/abccorp"
               target="_blank"
               rel="noreferrer noopener"
             >

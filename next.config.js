@@ -7,18 +7,7 @@ const nextConfig = {
     SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
   },
   async redirects() {
-    return [
-      {
-        source: '/applications',
-        destination: '/products',
-        permanent: true,
-      },
-      {
-        source: '/open-source-martech',
-        destination: '/stack-builder',
-        permanent: true,
-      },
-    ]
+    return []
   },
 }
 

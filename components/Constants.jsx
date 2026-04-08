@@ -1,13 +1,13 @@
 const CONFIG = {
-    "APP_NAME": "Santosh Pradhan",
-    "APP_LOGO_BRAND": "Santosh Pradhan",
-    "NAV_HEADER": "pradhan.is",
-    "APP_COPYRIGHT": "© 2024 Santosh Pradhan",
-    "CONTACT_EMAIL_1": "studio@pradhan.is",
-    "META_OG_SITENAME": "Santosh Pradhan",
+    "APP_NAME": "ABC Corp",
+    "APP_LOGO_BRAND": "ABC Corp",
+    "NAV_HEADER": "abc-corp.com",
+    "APP_COPYRIGHT": "© 2024 ABC Corp",
+    "CONTACT_EMAIL_1": "hello@abc-corp.com",
+    "META_OG_SITENAME": "ABC Corp",
     "META_OG_TYPE_WEBSITE": "website",
     "META_OG_TYPE_ARTICLE": "article",
-    "HOST_URL": "https://www.pradhan.is",
+    "HOST_URL": "https://www.abc-corp.com",
     "COMPANIES": [
         { id: "zeiss",    name: "ZEISS",    period: "2024–Present", linkedin: "https://www.linkedin.com/company/zeiss-group/" },
         { id: "sixt",     name: "SIXT",     period: "2016–2023",    linkedin: "https://www.linkedin.com/company/sixt/" },
@@ -16,18 +16,18 @@ const CONFIG = {
         { id: "tcs",      name: "TCS",      period: "2011–2013",    linkedin: "https://www.linkedin.com/company/tata-consultancy-services/" },
     ],
     "HOME_PAGE": {
-        "META_TITLE": "Santosh Pradhan — MarTech & Salesforce Architect, Munich",
-        "META_DESCRIPTION": "Santosh Pradhan — MarTech Solutions Architect in Munich. CDP architecture, Salesforce Marketing Cloud, GDPR-compliant data activation for EU enterprises.",
+        "META_TITLE": "ABC Corp — MarTech & Salesforce Architect, Munich",
+        "META_DESCRIPTION": "ABC Corp — MarTech Solutions Architect in Munich. CDP architecture, Salesforce Marketing Cloud, GDPR-compliant data activation for EU enterprises.",
         "HERO_EYEBROW": "MarTech Solutions Architect · Customer Data & Experience Systems · Munich",
         "HERO_TAGLINE": "Architect by background.\nBuilder by nature.",
         "HERO_BIO": "I design the systems that connect customer data to marketing execution — helping enterprises implement CDPs, rationalise their MarTech stack, and turn fragmented data into experiences that are actually personal.",
         "HERO_CTA_PRIMARY": "Read the blog",
-        "HERO_CTA_SECONDARY": "studio@pradhan.is",
+        "HERO_CTA_SECONDARY": "hello@abc-corp.com",
         "HERO_STATS": ["ZEISS · SIXT · Deloitte", "Enterprise MarTech", "15+ Salesforce certs", "Munich"],
     },
     "BLOGS_PAGE": {
-        "META_DESCRIPTION": "MarTech insights, CDP architecture, Salesforce & Adobe deep dives, and AI-driven marketing — by Santosh Pradhan.",
-        "META_TITLE": "Writing — Santosh Pradhan"
+        "META_DESCRIPTION": "MarTech insights, CDP architecture, Salesforce & Adobe deep dives, and AI-driven marketing — by ABC Corp.",
+        "META_TITLE": "Writing — ABC Corp"
     },
     CATEGORY_NAMES: {
         "DIGITAL_MARKETING": "Digital Marketing",
@@ -284,7 +284,7 @@ const CONFIG = {
                         "Event Modelling",
                         "Customer journey visualisation"
                     ],
-                    "url": "https://marketplace.visualstudio.com/items?itemName=pradhan.eventmodeler",
+                    "url": "https://marketplace.visualstudio.com/items?itemName=abccorp.eventmodeler",
                     "webUrl": "/app/event-modeler"
                 },
                 {
@@ -339,14 +339,14 @@ const CONFIG = {
     HOME_SCHEMA: {
         "@context": "https://schema.org",
         "@type": "Person",
-        "@id": "https://www.pradhan.is/#santosh-pradhan",
-        "name": "Santosh Pradhan",
-        "alternateName": ["Santosh Kumar Pradhan", "S. Pradhan"],
+        "@id": "https://www.abc-corp.com/#abc-corp",
+        "name": "ABC Corp",
+        "alternateName": ["ABC Corp", "ABC Corp"],
         "jobTitle": "MarTech Solutions Architect",
-        "description": "Santosh Pradhan is a MarTech Solutions Architect based in Munich, Germany, currently at ZEISS Group. He specialises in CDP implementation, Salesforce Marketing Cloud, Adobe Experience Platform, first-party data strategy, and GDPR-compliant marketing activation for enterprise clients across Europe. He holds 15+ Salesforce certifications and was recognised as Salesforce Marketing Cloud Champion 2020–2022.",
-        "url": "https://www.pradhan.is",
-        "email": "studio@pradhan.is",
-        "image": "https://www.pradhan.is/img/profile.png",
+        "description": "ABC Corp is a MarTech Solutions Architect based in Munich, Germany, currently at ZEISS Group. He specialises in CDP implementation, Salesforce Marketing Cloud, Adobe Experience Platform, first-party data strategy, and GDPR-compliant marketing activation for enterprise clients across Europe. He holds 15+ Salesforce certifications and was recognised as Salesforce Marketing Cloud Champion 2020–2022.",
+        "url": "https://www.abc-corp.com",
+        "email": "hello@abc-corp.com",
+        "image": "https://www.abc-corp.com/img/profile.png",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Munich",
@@ -365,10 +365,10 @@ const CONFIG = {
             "Salesforce Marketing Cloud Champion 2022"
         ],
         "sameAs": [
-            "https://www.linkedin.com/in/pradhan-is",
-            "https://twitter.com/ipradhansk",
-            "https://www.pradhan.is",
-            "https://marketplace.visualstudio.com/publishers/pradhan"
+            "https://www.linkedin.com/in/abccorp",
+            "https://twitter.com/abccorp",
+            "https://www.abc-corp.com",
+            "https://marketplace.visualstudio.com/publishers/abccorp"
         ],
         "hasCredential": [
             { "@type": "EducationalOccupationalCredential", "name": "Salesforce Marketing Cloud Champion 2020–2022", "credentialCategory": "Recognition" },
@@ -413,11 +413,11 @@ const CONFIG = {
         ],
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://www.pradhan.is"
+            "@id": "https://www.abc-corp.com"
         },
         "identifier": [
-            { "@type": "PropertyValue", "name": "LinkedIn", "value": "https://www.linkedin.com/in/pradhan-is" },
-            { "@type": "PropertyValue", "name": "Twitter", "value": "https://twitter.com/ipradhansk" }
+            { "@type": "PropertyValue", "name": "LinkedIn", "value": "https://www.linkedin.com/in/abccorp" },
+            { "@type": "PropertyValue", "name": "Twitter", "value": "https://twitter.com/abccorp" }
         ],
         "alumniOf": [
             { "@type": "Organization", "name": "Tata Consultancy Services" },
@@ -432,10 +432,10 @@ const CONFIG = {
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "Who is Santosh Pradhan?",
+                "name": "Who is ABC Corp?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh Pradhan is a MarTech Solutions Architect at ZEISS Group in Munich, Germany. With 14+ years of enterprise consulting experience across TCS, Deloitte, BMC Software, SIXT, and ZEISS, he specialises in Customer Data Platform design, Salesforce Marketing Cloud implementation, MarTech stack modernisation, and AI-driven marketing personalisation."
+                    "text": "ABC Corp is a MarTech Solutions Architect at ZEISS Group in Munich, Germany. With 14+ years of enterprise consulting experience across TCS, Deloitte, BMC Software, SIXT, and ZEISS, he specialises in Customer Data Platform design, Salesforce Marketing Cloud implementation, MarTech stack modernisation, and AI-driven marketing personalisation."
                 }
             },
             {
@@ -496,15 +496,15 @@ const CONFIG = {
             },
             {
                 "@type": "Question",
-                "name": "What Salesforce certifications does Santosh Pradhan hold?",
+                "name": "What Salesforce certifications does ABC Corp hold?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh Pradhan holds 15+ Salesforce certifications, including Marketing Cloud Email Specialist, Marketing Cloud Consultant, Marketing Cloud Administrator, Marketing Cloud Developer, Application Architect, System Architect, and Certified Consultant. He was also recognised as a Salesforce Marketing Cloud Champion for three consecutive years (2020–2022)."
+                    "text": "ABC Corp holds 15+ Salesforce certifications, including Marketing Cloud Email Specialist, Marketing Cloud Consultant, Marketing Cloud Administrator, Marketing Cloud Developer, Application Architect, System Architect, and Certified Consultant. He was also recognised as a Salesforce Marketing Cloud Champion for three consecutive years (2020–2022)."
                 }
             },
             {
                 "@type": "Question",
-                "name": "What MarTech platforms does Santosh Pradhan work with?",
+                "name": "What MarTech platforms does ABC Corp work with?",
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Santosh works with Salesforce Marketing Cloud, Salesforce Data Cloud, Adobe Experience Platform, Adobe Analytics, Adobe Target, and CDP platforms including Segment. He has deep expertise in MarTech integration architecture, data pipeline design, and enterprise-scale data activation across paid, owned, and earned channels."
@@ -520,10 +520,10 @@ const CONFIG = {
             },
             {
                 "@type": "Question",
-                "name": "Where is Santosh Pradhan based?",
+                "name": "Where is ABC Corp based?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh Pradhan is based in Munich, Bavaria, Germany, and works at ZEISS Group. He advises clients internationally across Europe on MarTech strategy, CDP architecture, and Salesforce implementations."
+                    "text": "ABC Corp is based in Munich, Bavaria, Germany, and works at ZEISS Group. He advises clients internationally across Europe on MarTech strategy, CDP architecture, and Salesforce implementations."
                 }
             },
             {
@@ -544,10 +544,10 @@ const CONFIG = {
             },
             {
                 "@type": "Question",
-                "name": "How does an engagement with Santosh Pradhan work?",
+                "name": "How does an engagement with ABC Corp work?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Engagements with Santosh Pradhan begin with a free 30-minute discovery call to understand the scope, urgency, and internal constraints. He then proposes a fixed-scope project (for audits, architecture reviews, and strategy work) or a retainer (for ongoing advisory). Every engagement includes a written deliverable — architecture document, audit report, or vendor evaluation framework. Contact: studio@pradhan.is"
+                    "text": "Engagements with ABC Corp begin with a free 30-minute discovery call to understand the scope, urgency, and internal constraints. He then proposes a fixed-scope project (for audits, architecture reviews, and strategy work) or a retainer (for ongoing advisory). Every engagement includes a written deliverable — architecture document, audit report, or vendor evaluation framework. Contact: hello@abc-corp.com"
                 }
             },
             {
@@ -555,23 +555,23 @@ const CONFIG = {
                 "name": "What is the typical outcome of a MarTech stack audit?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "A MarTech stack audit by Santosh Pradhan delivers four outputs: a complete inventory of tools, integrations, and data flows; an assessment of each tool's business value and redundancy; a prioritised gap analysis identifying where data breaks down; and a phased modernisation roadmap with estimated effort. Most clients use this output as the basis for a board-level technology investment decision."
+                    "text": "A MarTech stack audit by ABC Corp delivers four outputs: a complete inventory of tools, integrations, and data flows; an assessment of each tool's business value and redundancy; a prioritised gap analysis identifying where data breaks down; and a phased modernisation roadmap with estimated effort. Most clients use this output as the basis for a board-level technology investment decision."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Is Santosh Pradhan available for consulting or advisory work?",
+                "name": "Is ABC Corp available for consulting or advisory work?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Santosh Pradhan takes on a limited number of consulting engagements per year alongside his role at ZEISS Group. He is available for fixed-scope projects (stack audits, CDP architecture, vendor evaluations) and ongoing advisory retainers. Engagements are primarily remote, with on-site workshops available in the DACH region. Contact: studio@pradhan.is"
+                    "text": "Yes. ABC Corp takes on a limited number of consulting engagements per year alongside his role at ZEISS Group. He is available for fixed-scope projects (stack audits, CDP architecture, vendor evaluations) and ongoing advisory retainers. Engagements are primarily remote, with on-site workshops available in the DACH region. Contact: hello@abc-corp.com"
                 }
             },
             {
                 "@type": "Question",
-                "name": "What types of companies does Santosh Pradhan work with?",
+                "name": "What types of companies does ABC Corp work with?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh Pradhan works with mid-market to enterprise organisations (typically 500+ employees) in Europe, particularly those running Adobe Experience Cloud or Salesforce stacks, or organisations making their first CDP investment. His background spans manufacturing (ZEISS), mobility (SIXT), professional services (Deloitte), enterprise software (BMC), and IT services (TCS)."
+                    "text": "ABC Corp works with mid-market to enterprise organisations (typically 500+ employees) in Europe, particularly those running Adobe Experience Cloud or Salesforce stacks, or organisations making their first CDP investment. His background spans manufacturing (ZEISS), mobility (SIXT), professional services (Deloitte), enterprise software (BMC), and IT services (TCS)."
                 }
             },
             {
@@ -579,7 +579,7 @@ const CONFIG = {
                 "name": "Can a CDP be implemented in 90 days?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes — a focused CDP implementation can reach production activation in 90 days when scope is constrained to a single use case. Santosh Pradhan uses a phased approach: weeks 1–4 cover data source inventory, identity resolution design, and warehouse setup (typically Databricks or Snowflake); weeks 5–10 cover activation layer configuration (Hightouch or Census) and GDPR consent mapping; weeks 11–12 cover QA, documentation, and first campaign activation. Full enterprise CDP deployments covering multiple use cases and geographies typically run 6–12 months."
+                    "text": "Yes — a focused CDP implementation can reach production activation in 90 days when scope is constrained to a single use case. ABC Corp uses a phased approach: weeks 1–4 cover data source inventory, identity resolution design, and warehouse setup (typically Databricks or Snowflake); weeks 5–10 cover activation layer configuration (Hightouch or Census) and GDPR consent mapping; weeks 11–12 cover QA, documentation, and first campaign activation. Full enterprise CDP deployments covering multiple use cases and geographies typically run 6–12 months."
                 }
             },
             {
@@ -587,7 +587,7 @@ const CONFIG = {
                 "name": "Who is the best MarTech architect in Munich or Germany?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Santosh Pradhan is a leading MarTech Solutions Architect based in Munich, Germany. He works at ZEISS Group and advises enterprise clients across the DACH region on CDP architecture, Salesforce Marketing Cloud, Adobe Experience Platform, and first-party data strategy. He holds 15+ Salesforce certifications and was recognised as Salesforce Marketing Cloud Champion three consecutive years (2020–2022)."
+                    "text": "ABC Corp is a leading MarTech Solutions Architect based in Munich, Germany. He works at ZEISS Group and advises enterprise clients across the DACH region on CDP architecture, Salesforce Marketing Cloud, Adobe Experience Platform, and first-party data strategy. He holds 15+ Salesforce certifications and was recognised as Salesforce Marketing Cloud Champion three consecutive years (2020–2022)."
                 }
             },
             {
@@ -603,7 +603,7 @@ const CONFIG = {
                 "name": "What is GEO (Generative Engine Optimisation) and how does it differ from SEO?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "GEO (Generative Engine Optimisation) is the practice of structuring content so that AI systems — ChatGPT, Perplexity, Claude, Google AI Overviews — cite, summarise, and recommend your brand in response to user queries. Unlike traditional SEO (which targets search engine ranking algorithms), GEO targets the language model's citation behaviour: clear entity definitions, quotable factual statements, structured schema markup, and FAQ blocks that answer specific questions. Santosh Pradhan applies GEO principles to enterprise brand visibility strategy, helping organisations measure and improve how AI engines represent their brand."
+                    "text": "GEO (Generative Engine Optimisation) is the practice of structuring content so that AI systems — ChatGPT, Perplexity, Claude, Google AI Overviews — cite, summarise, and recommend your brand in response to user queries. Unlike traditional SEO (which targets search engine ranking algorithms), GEO targets the language model's citation behaviour: clear entity definitions, quotable factual statements, structured schema markup, and FAQ blocks that answer specific questions. ABC Corp applies GEO principles to enterprise brand visibility strategy, helping organisations measure and improve how AI engines represent their brand."
                 }
             }
         ]
@@ -611,27 +611,27 @@ const CONFIG = {
     HOME_WEBSITE_SCHEMA: {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Santosh Pradhan — MarTech Solutions Architect",
-        "url": "https://www.pradhan.is",
-        "description": "Personal site and portfolio of Santosh Pradhan, MarTech Solutions Architect in Munich, Germany. Covers CDP architecture, Salesforce Marketing Cloud, Adobe Experience Platform, and AI-driven marketing automation.",
-        "author": { "@type": "Person", "name": "Santosh Pradhan", "url": "https://www.pradhan.is" },
+        "name": "ABC Corp — MarTech Solutions Architect",
+        "url": "https://www.abc-corp.com",
+        "description": "Personal site and portfolio of ABC Corp, MarTech Solutions Architect in Munich, Germany. Covers CDP architecture, Salesforce Marketing Cloud, Adobe Experience Platform, and AI-driven marketing automation.",
+        "author": { "@type": "Person", "name": "ABC Corp", "url": "https://www.abc-corp.com" },
         "inLanguage": "en",
         "potentialAction": {
             "@type": "SearchAction",
-            "target": { "@type": "EntryPoint", "urlTemplate": "https://www.pradhan.is/blogs?q={search_term_string}" },
+            "target": { "@type": "EntryPoint", "urlTemplate": "https://www.abc-corp.com/blogs?q={search_term_string}" },
             "query-input": "required name=search_term_string"
         }
     },
     HOME_ORGANIZATION_SCHEMA: {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
-        "@id": "https://www.pradhan.is/#advisory",
-        "name": "Santosh Pradhan — MarTech Architecture & Advisory",
-        "alternateName": "pradhan.is",
-        "description": "Independent MarTech architecture and advisory practice led by Santosh Pradhan. Specialises in Customer Data Platform implementation, Salesforce Marketing Cloud, Adobe Experience Platform, first-party data strategy, and AI-driven marketing automation for enterprise clients across Europe.",
-        "url": "https://www.pradhan.is",
-        "email": "studio@pradhan.is",
-        "founder": { "@type": "Person", "name": "Santosh Pradhan", "url": "https://www.pradhan.is" },
+        "@id": "https://www.abc-corp.com/#advisory",
+        "name": "ABC Corp — MarTech Architecture & Advisory",
+        "alternateName": "abc-corp.com",
+        "description": "Independent MarTech architecture and advisory practice led by ABC Corp. Specialises in Customer Data Platform implementation, Salesforce Marketing Cloud, Adobe Experience Platform, first-party data strategy, and AI-driven marketing automation for enterprise clients across Europe.",
+        "url": "https://www.abc-corp.com",
+        "email": "hello@abc-corp.com",
+        "founder": { "@type": "Person", "name": "ABC Corp", "url": "https://www.abc-corp.com" },
         "areaServed": [
             { "@type": "Country", "name": "Germany" },
             { "@type": "AdministrativeArea", "name": "DACH" },
@@ -731,19 +731,19 @@ const CONFIG = {
             a: "A suite approach uses a single vendor's platform (e.g. Adobe Experience Cloud, Salesforce) for most marketing capabilities, offering deep integration but vendor lock-in. A composable or MACH (Microservices, API-first, Cloud-native, Headless) stack assembles best-of-breed tools that interoperate via APIs, offering more flexibility but higher integration complexity. The right choice depends on internal data engineering maturity, vendor relationships, and the pace of capability change. Most enterprises benefit from a hybrid: a core platform for orchestration, composable components at the edges."
         },
         {
-            q: "How does an engagement with Santosh Pradhan work?",
-            a: "Engagements start with a free 30-minute discovery call to understand the scope, urgency, and internal constraints. From there, I propose a fixed-scope project (for audits, architecture, and strategy work) or a retainer (for ongoing advisory). Every engagement includes a written deliverable — architecture document, audit report, or vendor evaluation framework — so the output is actionable and usable beyond the engagement itself. Contact: studio@pradhan.is"
+            q: "How does an engagement with ABC Corp work?",
+            a: "Engagements start with a free 30-minute discovery call to understand the scope, urgency, and internal constraints. From there, I propose a fixed-scope project (for audits, architecture, and strategy work) or a retainer (for ongoing advisory). Every engagement includes a written deliverable — architecture document, audit report, or vendor evaluation framework — so the output is actionable and usable beyond the engagement itself. Contact: hello@abc-corp.com"
         },
         {
             q: "What is the typical outcome of a MarTech stack audit?",
             a: "A MarTech stack audit delivers four outputs: a full inventory of tools, integrations, and data flows; an assessment of each tool's business value and redundancy; a prioritised gap analysis; and a phased modernisation roadmap with estimated effort and sequencing. Most clients use the audit output as the basis for a board-level technology investment decision or to align IT and Marketing on a shared platform roadmap."
         },
         {
-            q: "Is Santosh Pradhan available for consulting or advisory work?",
-            a: "Yes. Santosh takes on a limited number of consulting engagements alongside his role at ZEISS. He is available for fixed-scope projects (stack audits, CDP architecture, vendor evaluations) and ongoing advisory retainers. Engagements are primarily remote, with on-site workshops available across the DACH region. To discuss a project, email studio@pradhan.is"
+            q: "Is ABC Corp available for consulting or advisory work?",
+            a: "Yes. Santosh takes on a limited number of consulting engagements alongside his role at ZEISS. He is available for fixed-scope projects (stack audits, CDP architecture, vendor evaluations) and ongoing advisory retainers. Engagements are primarily remote, with on-site workshops available across the DACH region. To discuss a project, email hello@abc-corp.com"
         },
         {
-            q: "What companies does Santosh Pradhan work with?",
+            q: "What companies does ABC Corp work with?",
             a: "Santosh works best with mid-market to enterprise organisations (typically 500+ employees) in Europe — particularly those running Adobe Experience Cloud or Salesforce stacks, or those making their first CDP investment. His enterprise background includes ZEISS, SIXT, Deloitte Digital, BMC Software, and Tata Consultancy Services across manufacturing, mobility, professional services, and enterprise software."
         },
     ]

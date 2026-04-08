@@ -16,29 +16,29 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <Link href="/">
-              <a className="text-sm font-semibold tracking-tight text-ink">pradhan.is</a>
+              <a className="text-sm font-semibold tracking-tight text-ink">abc-corp.com</a>
             </Link>
             <p className="mt-2 text-sm text-ink-2 leading-relaxed">
-              Santosh Pradhan — MarTech Solutions Architect<br />
+              ABC Corp — MarTech Solutions Architect<br />
               Munich, Germany
             </p>
             <div className="flex gap-4 mt-4">
               <a
-                href="https://www.linkedin.com/in/pradhan-is"
+                href="https://www.linkedin.com/in/abccorp"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="text-xs text-ink-3 hover:text-accent transition-colors"
                 aria-label="LinkedIn"
               >LinkedIn</a>
               <a
-                href="https://www.twitter.com/ipradhansk"
+                href="https://www.twitter.com/abccorp"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="text-xs text-ink-3 hover:text-accent transition-colors"
                 aria-label="Twitter"
               >Twitter</a>
               <a
-                href="https://marketplace.visualstudio.com/publishers/pradhan"
+                href="https://marketplace.visualstudio.com/publishers/abccorp"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="text-xs text-ink-3 hover:text-accent transition-colors"
@@ -65,8 +65,8 @@ const Footer = () => {
           <div>
             <h4 className="text-2xs font-bold uppercase tracking-[0.1em] text-ink-3 mb-4">Contact</h4>
             <p className="text-sm text-ink-2 leading-relaxed">
-              <a href="mailto:studio@pradhan.is" className="hover:text-accent transition-colors">
-                studio@pradhan.is
+              <a href="mailto:studio@abc-corp.com" className="hover:text-accent transition-colors">
+                studio@abc-corp.com
               </a>
               <br />
               Munich, Bavaria, Germany
@@ -76,7 +76,7 @@ const Footer = () => {
 
         <div className="border-t border-edge mt-10 pt-6">
           <p className="text-xs text-ink-3">
-            © {new Date().getFullYear()} Santosh Pradhan. All Rights Reserved.
+            © {new Date().getFullYear()} ABC Corp. All Rights Reserved.
           </p>
         </div>
       </div>

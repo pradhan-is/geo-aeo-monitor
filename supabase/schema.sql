@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────────────────────
--- pradhan.is — Brand Intelligence — Supabase Schema
+-- geo-aeo-monitor — Brand Intelligence — Supabase Schema
 -- Run this in Supabase SQL Editor (Database → SQL Editor → New query)
 -- ─────────────────────────────────────────────────────────────────────────────
 

@@ -138,7 +138,7 @@ const D_SERP_TERMS = [
     totalCited: 5,
     citations: [
       { rank:1, title:'MarTech Consultant Guide 2025 — Forrester',    link:'https://forrester.com/martech-guide',        domain:'forrester.com',  isBrand:false, organicPos:3 },
-      { rank:2, title:'MarTech Solutions Architect Munich — pradhan.is',link:'https://pradhan.is/blog/martech-stack-2025',domain:'pradhan.is',     isBrand:true,  organicPos:1 },
+      { rank:2, title:'MarTech Solutions Architect Munich — abc-corp.com',link:'https://www.abc-corp.com/blog/martech-stack-2025',domain:'abc-corp.com',     isBrand:true,  organicPos:1 },
       { rank:3, title:'Top 10 MarTech Consultants — G2',              link:'https://g2.com/martech-consultants',         domain:'g2.com',         isBrand:false, organicPos:5 },
       { rank:4, title:'Adobe Experience Cloud Overview — Adobe',      link:'https://business.adobe.com/products',        domain:'business.adobe.com', isBrand:false, organicPos:null },
       { rank:5, title:'MarTech Alliance Consultants Directory',        link:'https://martechalliance.com/directory',      domain:'martechalliance.com', isBrand:false, organicPos:8 },
@@ -150,7 +150,7 @@ const D_SERP_TERMS = [
     brandRank: 1,
     totalCited: 4,
     citations: [
-      { rank:1, title:'Adobe Experience Platform Deep Dive — pradhan.is',link:'https://pradhan.is/blog/adobe-cdp-guide', domain:'pradhan.is',   isBrand:true,  organicPos:2 },
+      { rank:1, title:'Adobe Experience Platform Deep Dive — abc-corp.com',link:'https://www.abc-corp.com/blog/adobe-cdp-guide', domain:'abc-corp.com',   isBrand:true,  organicPos:2 },
       { rank:2, title:'AEP Documentation — Adobe Docs',                  link:'https://experienceleague.adobe.com',       domain:'experienceleague.adobe.com', isBrand:false, organicPos:1 },
       { rank:3, title:'AEP vs CDP Comparison — Gartner',                 link:'https://gartner.com/aep-review',           domain:'gartner.com',  isBrand:false, organicPos:6 },
       { rank:4, title:'AEP Implementation Best Practices — Accenture',   link:'https://accenture.com/aep-guide',          domain:'accenture.com',isBrand:false, organicPos:null },
@@ -883,7 +883,7 @@ function DomainInput({ domains, onAdd, onRemove }) {
       <div className="flex gap-2 mb-2">
         <input value={input} onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), add())}
-          placeholder="e.g. pradhan.is — press Enter"
+          placeholder="e.g. abc-corp.com — press Enter"
           className="flex-1 border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"
           style={{ fontFamily: 'monospace', fontSize: '12px' }}/>
         <button onClick={add}
@@ -1250,7 +1250,7 @@ function CollectConfig({ brandName, setBrandName, brandDescription, setBrandDesc
         <div className="mb-4">
           <label className="text-2xs font-bold uppercase tracking-[0.08em] text-ink-3 block mb-1.5">Brand Name *</label>
           <input value={brandName} onChange={e => setBrandName(e.target.value)}
-            placeholder="e.g. Santosh Pradhan"
+            placeholder="e.g. ABC Corp"
             className="w-full border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition"/>
         </div>
 
@@ -2273,7 +2273,7 @@ function AnalyzePageAnalyzer() {
         <PL>Enter a page URL or path</PL>
         <div className="flex gap-2">
           <input ref={ref} value={url} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>e.key==='Enter'&&analyze()}
-            placeholder="https://pradhan.is/blog/martech-stack-2025"
+            placeholder="https://www.abc-corp.com/blog/martech-stack-2025"
             className="flex-1 border border-edge-dark rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-3 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition font-mono"/>
           <button onClick={analyze} disabled={loading}
             className="inline-flex items-center gap-2 bg-accent text-white text-sm font-medium px-5 py-2 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 shrink-0">
@@ -2704,10 +2704,10 @@ export default function BrandIntelligence() {
   return (
     <div className="min-h-screen flex flex-col bg-surface">
       <Head>
-        <title>Brand Intelligence — Santosh Pradhan</title>
+        <title>Brand Intelligence — ABC Corp</title>
         <meta name="description" content="Unified brand monitoring and GEO analytics: AI citations, SERP AI rankings, brand sentiment, dark funnel signals and page optimization." />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://www.pradhan.is/app/brand-intelligence" />
+        <link rel="canonical" href="https://www.abc-corp.com/app/brand-intelligence" />
       </Head>
       <style>{BM_VARS}</style>
 
@@ -2891,8 +2891,8 @@ export default function BrandIntelligence() {
             <div className="container">
               <p className="text-2xs text-ink-3 text-center">
                 Built by{' '}
-                <a href="https://pradhan.is" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-medium">
-                  Santosh Pradhan
+                <a href="https://www.abc-corp.com" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-medium">
+                  ABC Corp
                 </a>
                 {' '}· MarTech Solutions Architect, Munich &nbsp;·&nbsp; Open-source GEO analytics
               </p>
